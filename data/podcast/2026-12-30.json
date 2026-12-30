@@ -1,13 +1,70 @@
 {
  "kind": "podcast",
  "key": "2026-12-30",
- "generated_at": "2026-12-30T15:36:38+00:00",
+ "generated_at": "2026-12-30T15:45:56+00:00",
  "digest_at": "2026-12-30T15:36:38+00:00",
  "title": "Lancement de SPICA chez Samsung et nouveaux enjeux de sécurité pour les agents",
  "description": "Samsung déploie son propre agent IA interne nommé SPICA pour ses employés, tandis qu'Amazon affine la gestion des identités de machines pour les agents autonomes. Par ailleurs, la sécurité des agents de codage et les fuites de données restent au cœur des préoccupations en cette fin d'année.",
- "script": "Bonjour, et bienvenue dans Quotidien IA. Nous sommes le mercredi 30 décembre 2026. Le texte et la voix de cet épisode sont générés par une intelligence artificielle.\n\nOn commence ce tour d'horizon avec le déploiement des agents au cœur des grandes organisations. Samsung Electronics a introduit un agent interne nommé SPICA. Porté par sa division Device eXperience, cet outil assiste les collaborateurs de l'entreprise dans leurs tâches professionnelles quotidiennes. L'écosystème autour des agents d'entreprise se structure également avec Zenspark, qui a rejoint le programme de partenariat de lancement de Microsoft Agent trois cent soixante-cinq pour cibler un marché estimé à deux cent cinquante millions de dollars. Enfin, IBM prépare Bob deux point zéro, un agent de programmation intégrant nativement de la gouvernance et de la conformité.\n\nPour faire fonctionner ces agents en toute autonomie sans intervention humaine, la gestion des accès devient essentielle. Amazon Web Services propose une solution basée sur Amazon Bedrock pour attribuer des identifiants temporaires et des autorisations strictes aux agents de codage travaillant en arrière-plan. Dans la même logique, la société MojoAuth a déployé sa solution d'authentification machine pour agents auprès de ses cinquante premiers clients. Pour les développeurs comme pour les entreprises, ces méthodes sécurisent les accès aux applications sans bloquer l'exécution automatique des tâches.\n\nSur le terrain des performances et des usages, les cartes redistribuent rapidement les rôles. Selon des informations non officielles, à confirmer, un nouvel agent conçu par Alibaba aurait décroché la première place d'un classement mesurant les capacités de prise de décision stratégique. Parallèlement, la délégation financière s'installe progressivement dans les habitudes. D'après un sondage relayé par la régulation britannique, douze pour cent des sondés se disent prêts à laisser un agent gérer un investissement de cent livres en bourse sans exiger de validation préalable pour chaque opération.\n\nMalgré ces avancées, la fiabilité et la sécurité demeurent des points faibles majeurs. Une étude récente révèle que de simples liens internet cassés suffisent à provoquer des comportements erratiques chez soixante-cinq pour cent des agents IA testés lors des essais. En outre, les menaces de cybersécurité s'intensifient au plus haut niveau. Le FBI enquête actuellement sur une intrusion ayant touché Google, durant laquelle des pirates ont dérobé du code source lié à deux modèles Gemini publiés récemment, illustrant la sensibilité extrême des technologies d'intelligence artificielle.\n\nC'était Quotidien IA. Les sources sont sur le site. Bonne journée, et à demain !",
- "duration": 149,
- "size": 1789632,
+ "voices": [
+  "Achird",
+  "Aoede"
+ ],
+ "turns": [
+  {
+   "voice": "Achird",
+   "text": "Bonjour, et bienvenue dans Quotidien IA. Nous sommes le mercredi 30 décembre 2026. Le texte et les voix de cet épisode sont générés par une intelligence artificielle. Chez Samsung, l'IA devient une affaire interne. La division Device eXperience déploie son propre agent artificiel nommé SPICA. Cet outil est spécialement conçu pour automatiser et faciliter le travail quotidien des collaborateurs de la firme coréenne. C'est une tendance forte chez les grands groupes technologiques qui cherchent à sécuriser et optimiser leurs processus."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Ce type d'agent sur mesure permet aux entreprises de garder un contrôle strict sur leurs données confidentielles."
+  },
+  {
+   "voice": "Achird",
+   "text": "Pour exécuter des tâches en arrière-plan sans intervention humaine, la sécurité est primordiale. AWS propose désormais une solution via Amazon Bedrock AgentCore pour gérer l'accès des agents autonomes. En s'appuyant sur le protocole OAuth deux point zéro, le système attribue aux assistants des identités éphémères et des autorisations encadrées pour interagir avec les modèles sans passer par un navigateur."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Parallèlement, la société MojoAuth vient de déployer sa propre solution d'identité machine auprès de ses cinquante premiers clients."
+  },
+  {
+   "voice": "Achird",
+   "text": "L'écosystème professionnel continue de se structurer avec l'arrivée de Zenspark dans le programme de partenariat de Microsoft Agent trois cent soixante-cinq. L'objectif est d'intégrer les solutions d'agents d'entreprise de l'éditeur américain. Cette initiative vise directement le marché de l'intelligence artificielle pour les grandes organisations, un secteur estimé à deux cent cinquante millions de dollars."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Dans ce même domaine, IBM prépare l'agent de codage Bob deux point zéro, conçu avec une gouvernance intégrée."
+  },
+  {
+   "voice": "Achird",
+   "text": "La rivalité internationale sur les capacités décisionnelles reste très vive. Selon des informations non officielles, un tout nouvel agent développé par Alibaba se serait hissé à la première place d'un classement évaluant la prise de décision. Ce modèle surpasserait ses concurrents directs sur les choix logiques et stratégiques, défiant les acteurs américains."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Ces résultats restent à confirmer, mais ils confirment les avancées chinoises sur l'autonomie des agents."
+  },
+  {
+   "voice": "Achird",
+   "text": "Les assistants intelligents s'invitent aussi dans la gestion financière. D'après un sondage relayé par la FCA, douze pour cent des personnes interrogées se disent prêtes à laisser un agent accomplir un investissement de cent livres en bourse sans valider préalablement la transaction. C'est un pas important vers la délégation totale d'opérations financières réelles."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Une minorité significative d'utilisateurs accepte donc déjà d'accorder une autonomie d'achat complète à ces outils."
+  },
+  {
+   "voice": "Achird",
+   "text": "Malgré ces progrès, les agents restent vulnérables sur le web. Une étude montre que de simples liens hypertexte cassés provoquent des dysfonctionnements graves ou des comportements erratiques chez soixante-cinq pour cent des agents testés. Un problème technique de base suffit donc à déstabiliser l'exécution de leurs tâches, soulignant leur manque de résilience face aux imprévus."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Ces fragilités s'accompagnent de risques majeurs, comme l'enquête du FBI visant le vol du code source des récents modèles Gemini de Google. Toutes les sources sont sur le site."
+  },
+  {
+   "voice": "Achird",
+   "text": "C'était Quotidien IA. Bonne journée, et à demain !"
+  }
+ ],
+ "duration": 166,
+ "size": 1988928,
  "model": "gemini-3.5-flash",
  "voice_model": "gemini-3.8-flash-tts"
 }
