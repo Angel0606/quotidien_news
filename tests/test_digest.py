@@ -194,3 +194,15 @@ def test_llm_switches_model_when_overloaded():
     client = LLM({"models": ["a", "b"], "base_url": "https://x"}, "k", session)
     assert client.chat_json("s", "u", retries=1, wait=0) == {"ok": True}
     assert session.models == ["a", "a", "b"] and client.model == "b"
+
+
+def test_llm_stops_when_time_is_up():
+    class Never:
+        headers = {}
+
+        def post(self, *args, **kwargs):
+            raise AssertionError("aucun appel attendu")
+
+    llm = LLM({"base_url": "https://x", "models": ["a", "b"], "budget": 5}, "cle", Never())
+    with pytest.raises(LLMError, match="temps imparti"):
+        llm.chat_json("s", "u")

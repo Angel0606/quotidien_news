@@ -17,7 +17,7 @@ tts_models:
   - gemini-3.8-flash-tts
   - gemini-3.8-flash-lite-tts
   - gemini-3.1-flash-tts-preview
-timeout: 300
+timeout: 120 # secondes par modèle (normalement moins de 30)
 
 bitrate: 96 # kbit/s (minimum conseillé pour Spotify)
 keep_episodes: 60 # les plus anciens sont supprimés (environ 2 Mo par épisode)

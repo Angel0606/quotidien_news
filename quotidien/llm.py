@@ -39,6 +39,8 @@ class LLM:
         self.models = [m for m in models if m]
         self.model = self.models[0]  # modèle qui a répondu en dernier
         self.url = cfg["base_url"].rstrip("/") + "/chat/completions"
+        # Temps total accordé à la rédaction par passage : au-delà, le passage suivant réessaiera.
+        self.deadline = time.monotonic() + float(cfg.get("budget", 720))
         self.session = session or requests.Session()
         self.session.headers.update({"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
 
@@ -67,10 +69,14 @@ class LLM:
         }
         last_error = ""
         for attempt in range(retries + 1):
-            if attempt:
-                time.sleep(wait * attempt)
+            pause = wait * attempt
+            left = self.deadline - time.monotonic() - pause
+            if left < 10:
+                raise LLMError(last_error or "temps imparti épuisé")
+            if pause:
+                time.sleep(pause)
             try:
-                response = self.session.post(self.url, json=payload, timeout=int(self.cfg.get("timeout", 180)))
+                response = self.session.post(self.url, json=payload, timeout=min(left, float(self.cfg.get("timeout", 180))))
             except requests.RequestException as exc:
                 last_error = f"réseau : {type(exc).__name__}"
                 continue

@@ -113,7 +113,7 @@ def speak(text: str, cfg: dict[str, Any], api_key: str, session: requests.Sessio
                 GEMINI_URL.format(model=model),
                 json=payload,
                 headers={"x-goog-api-key": api_key},
-                timeout=int(cfg.get("timeout", 300)),
+                timeout=int(cfg.get("timeout", 120)),
             )
             if response.status_code != 200:
                 raise PodcastError(f"HTTP {response.status_code}")
