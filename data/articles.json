@@ -1,6 +1,126 @@
 {
  "version": 1,
  "articles": {
+  "292bf4b3ca381620": {
+   "id": "292bf4b3ca381620",
+   "title": "Dropbox transforms product launch process with AWS Quick",
+   "link": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+   "summary": "Learn how Dropbox used AWS Quick to automate product launch readiness. The Launch Readiness Content Orchestration Platform (LRCOP) replaces a 40-hour manual process of compiling release notes, FAQs, and support guides from more than 20 systems with an AI pipeline built on AWS Quick Flows and Knowledge Bases that non-technical teams own.",
+   "published": "2026-12-30T16:32:47+00:00",
+   "source": "AWS (machine learning)",
+   "publisher": "AWS (machine learning)",
+   "category": "officiel",
+   "weight": 1,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 6,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "dcde6eacf21410e4": {
+   "id": "dcde6eacf21410e4",
+   "title": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+   "link": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+   "summary": "Recap of the first AWS Quick User Group meetup in India and the APAC region, held in Bengaluru on October 13, 2026. Ninety-nine attendees, most seeing agentic AI for the first time, each built a working app in one afternoon. See how a consultant uses AWS Quick each week, what beginners built, and how to start with the free web version and the self-paced workshop.",
+   "published": "2026-12-30T16:30:52+00:00",
+   "source": "AWS (machine learning)",
+   "publisher": "AWS (machine learning)",
+   "category": "officiel",
+   "weight": 1,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 4,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "94069f65f59e5172": {
+   "id": "94069f65f59e5172",
+   "title": "Meta AI Chief Referred To People As 'Stupid' During a Private Event About AI Progress. He's Apologizing.",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONE9ibERHYVJQSDE3T2FaZ3F0ODRMYlBmcE9KdjhZbHFnSlEtc0FxUWd0Rk92bG1TeVZUM2JvN0U0LTc1Tl81TlVUM04zUndwS3g2bWNaWnJIZHk4WWRfemNycnJjUGhSMkN4a2J3alp2VFotX3RlUG5GaGRRTVQyZi1CN2N0WmNQT0FnT25jdw?oc=5",
+   "summary": "",
+   "published": "2026-12-30T16:28:39+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "International Business Times",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "bf09a92f4140d3ae": {
+   "id": "bf09a92f4140d3ae",
+   "title": "Meta AI chief apologizes for disparaging humans",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPZ1kwNkhoX1U3MjJwRWNubzV3NEVzN05BZnNoRi1VY2JnLUM2TXRzUkJqQnFpQUxmVVpSTUJuZ1FkeHlIVUYtOUtaa0h0RkMxWUg0SXhCYWlVQ1dmY3ZDNl82aFNCd3pPSFIzMXQ2cWppWmgxMnNsb0FfNU5WVFlOa05UaWlUeGNCWmlNQkxSLUxXU0FqZG1GM1JsYUVMeEI5Y2U5emtaMGI4b013MnlUSHRjMmVlcnlfYkFXNUZR?oc=5",
+   "summary": "",
+   "published": "2026-12-30T16:23:00+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "CNN",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "d469b66f3fd4254e": {
+   "id": "d469b66f3fd4254e",
+   "title": "Meta AI chief Alexandr Wang apologizes for ‘humans are so stupid’ remarks in leaked audio",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5IQnRQTlVDZHlBaUgtWEVaZTVtZkxCX2s3X2drdTRTMFVmaTVnRFBIckpHNHBUd0NEYUZfZXR5enI5Sm50TkVhQ0tXYkg0WVN2ckZlTGdSc0lKOXhVRlNXeVkxaWFtd3Q4YmhZeE80ekc3NVNPVVh1XzlR?oc=5",
+   "summary": "",
+   "published": "2026-12-30T16:15:08+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Crypto Briefing",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "3d7ac5fb1ead6f09": {
    "id": "3d7ac5fb1ead6f09",
    "title": "Meta's AI chief apologises for offensive remarks at private event",
@@ -123,6 +243,30 @@
     "code",
     "cyber"
    ]
+  },
+  "a9ca051bc5eab233": {
+   "id": "a9ca051bc5eab233",
+   "title": "Palo Alto, Anthropic, and NRG All Rise",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQaHVJdk8xMUc1VWJjTVEyRDFHYkVSVlR1eHN4SDNDOUJEeWJockVpOHN5UU5CeXpQVmRySTQ4eVZnRWZvNkJmQVZ0aU5zSW91RkZPM2hXNDlDcHBOY2JxMXBJQkxvamdob1RUMFMxNGhSbzFuenRYSzU3U25rUHVjag?oc=5",
+   "summary": "",
+   "published": "2026-12-30T16:02:20+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "Yahoo Finance",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
   },
   "38fd1b18e82518e6": {
    "id": "38fd1b18e82518e6",
@@ -311,8 +455,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T16:18:26+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "Seeking Alpha",
+     "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOc1ZXVlBPSU04VGxkXzVILWZKSTFjMVpBd0xMbndITEpfWVdnZjg1cU0wRjFsVFY0aktoeHFXNTZJcnphQTMyank5SUxERFl6Si00YXQwak1CUlNOSFZMWk1Cc3hPYWhJLTRabUxnN1VhdFN1Vl9ZSWZUdVNDZ0x3VVpMQVVlM212b2JHRUhZNmhaSk1qR2dqd2NuOGNsejF6S2IycHBMa0JjdEpYSFBfZkpoRy05ajA?oc=5"
+    }
+   ],
+   "score": 3,
    "theme": null,
    "launch": false,
    "new_agent": false,
@@ -507,11 +656,16 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T16:18:26+00:00",
-   "also": [],
-   "score": 6,
+   "also": [
+    {
+     "publisher": "The Detroit News",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNS05kR0JtQVJWMXpmd0tZN1FUQ2lOUHpCR2NoTmxxZVJJSUlmZHAtNG55dERmVUd3NDlqeDNSOUZKalEyVnF3VXl0R2Z0clViNW1OampYa1V6bGtWaTR5RjIybS1xZnNRRG9mNDJ0YW5pem5za0xJUUljdTZLM1VVZHFocDN6ODBmdGRvbGlzYjdTQmNkQUpTcEtTajY3cVh4dnFvR19IZXE2aktWUExMZUtRNzF1MnBmN0lwREd0OEFhM0Mydkt5SnZnQ3psdw?oc=5"
+    }
+   ],
+   "score": 7,
    "theme": null,
-   "launch": false,
-   "new_agent": false,
+   "launch": true,
+   "new_agent": true,
    "known": null,
    "released": null,
    "update": false,
@@ -987,9 +1141,13 @@
     {
      "publisher": "The Globe and Mail",
      "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPOGdtRkVRV1RCWHhjaTZxZExiRmVmZFdZT0pneUY1aGFqLWtqVzFHWmlqdzlvN0NsNy1rWWpINmhweVNGSFBPdUtNcDV5c3ZkQ185ekFGNzg2MllGbHdHSUxvSFM4bXJoLThYWUhJSGlTVldjdTRRNDB0WWUzcTM0cjdkQ28xNFotbl9jZk5zTzBobkszNkRMbEpQTlB0Y05PRzUzTVUxZ2NnX1owRV90WXJLeHZneWFwVmd4ZzlHOXBDUFJ4S1dpTzlBRkFTSUdIMHNfNFhJeVFMSVd4c2RiMUxYcEs1T0RteW5ESkM1c3pJeGpnOTFSMg?oc=5"
+    },
+    {
+     "publisher": "Cecil Daily",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNWGpyVDd5Nmh1Y0hZdjFCUW9QZFVjRFJIMmY2bXRuSzdIbmVmV2ZhRlZvbXAyd0tSMDIxRm1xdTZOY1YtcTJwMFdkU2hEU0RXM0ZLbS0yYXc4SnFHYjJJMzB4RmpjZkdvTWlVeXVRY2tMRGVPbU9ydUpkS0pNT1JCM25xcUE4OWtpbEZPV2dJWUZKaHJLc05lMi1mb3BXU2djNURJTW53MG54RWNwa3ZhQjhMTHRqeW16T2xyZ2x0Wm5iNGtwZUFGRzJBRjR4XzdzOEtXWEhqNWxkZlFBbWNDVF8zcFlwYUd4SkUxSS1tdUE?oc=5"
     }
    ],
-   "score": 4,
+   "score": 5,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -1652,9 +1810,13 @@
     {
      "publisher": "AOL.com",
      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE9nM09LRWZHdk1SLV82XzBQZVV0Y05kUXNfNS1BRGZCQWphYkFBSGdsQVBTQ19FOTAwaGxsWHBOSzBVZkhYbnlmT1FRaHNja2x2UFNkQkVhVE1ZWnJKNmxFeU9lbGRYT3BSd04xVGY3X2pmeTVWQ3dSNnR4dw?oc=5"
+    },
+    {
+     "publisher": "Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOd3ZNc2xXd09PLWpRS2xIa3FIWnVFcjRINGQ4VzliQXctalZYMDc2bnhaalBMcXQyR2lEVUZ5VVBmVHo4UnpXaktnamZtUndHMUVMMXZmVkduZHlLQU5ZTXJGUllSdm9UbXhnaWRtcHBRZFlSTkU1bXF0MlFRRkNDOEpSMGVDb1VWSkpJRVhPNmlWTXlSbkdV?oc=5"
     }
    ],
-   "score": 3,
+   "score": 4,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -4214,6 +4376,26 @@
     {
      "publisher": "Largs and Millport News",
      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPZ29qTUNaQ3ZERjZ4c090UnJXT0R0Z09oakZndDdsb010VFltVGV5UlhTZFZibkJJXzVwenJzUVRZR1F3RFdUVU1DX2p1OEc4dWlVWjFtWDFEbk1sbzBPSm03cWFtZDNxSml2U1haM1ZxWTJ0elpiM0RjX0JXSWd6RVR3UFB4T2RaQTFCT1hURFhXUlRpQ3poYXpHdWJPZG1vVFZQa0ZOblA3eG0xZWNF?oc=5"
+    },
+    {
+     "publisher": "Los Angeles Daily News",
+     "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4xVWp2bGpIQ202b2pySmhSOWNQRU5iM0NIY3NpenZHS0xKa01CMGtZSEtIanU0bFJUQXRfeTNmYnA1MGlRcHoxRzBLbEJXU3Q1M0lmY002TkxFVndURXVzT1lfN1ZzYkk?oc=5"
+    },
+    {
+     "publisher": "The News-Item",
+     "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNczR0eHRGbHpMVXhpRlJuSXdlTlJKTFdyWVV4X0htZnZhQW51T0E4aGVkZGhVOFBUNHpxMkpZSXQ2TEwySHFOQnZSdDhBc21YWXZkNmdqSlBUYUY5enFpaW95TURSVXIweTRDXzIzd1FXZEUzUTBySjVCSWVXblNJeUhEWi1WcnNLdkxwNEhNbjhabU5fajMzZ0lwZUl1OGthYndYRDhXX3ZqSnNhUmNnVWVsUENNa2ROVWdJN2RNaHYwMF8zZlFJOHVEWXZJYVhaOTlqMFRnU1dLMUhVVHhSbQ?oc=5"
+    },
+    {
+     "publisher": "Kokomo Tribune",
+     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNbzhHbDZ5aU9kOG50SlVOQzhUTG42bGRVc1RUazZPWWUxc0s2dWNSMFVkQWk3czNYeHlXR2psbmV3dHVEUXQzZ2FlejFNVFNfdFlNUjllQm94RDA2dXB6Z3J5WnF6ZjBUcUVNZmVicDBjSjlaWmM2T0RsaFBydHBPVTdqM3h0dHZYRlhkdzMyTG82SS1fRGZIWTRZMzFQS056TDM5MFRKWWJ6bFVMUG5BUlJ4MVI1cDhHaUtFSDBBc3k5NjllM2tTU1pmLVlCNm9sWGJmVXQxRjBrdWtmRm9lQTAyY1A5OE5GZDVhdUpOcno2ZUVWRWc?oc=5"
+    },
+    {
+     "publisher": "Canon City Daily Record",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBqdks2R1BLdlBoemEzUklQMzZiMm83NDlvOXc4RWd3YXdhMkZfRlU1eE1zQlBEYWsxZDY0R2d5QXJtQ05qODB5aGNJelR1V1hBMGNCRzE0elo2cFUwQlQ2S0xJX1Z4M2ZpbUgtay03YmNwZzFsRmc?oc=5"
+    },
+    {
+     "publisher": "Trentonian",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5GNTNuUTRvdTZXT1VuTTk3TE5NNW5wbjVPdW5SeUVlbkZ6X2NYNFVaZ3ZVbVNHRlV2LTlCYm9rMGNUU25UendQaVh5YjRubDEyeld2b0ktRUh2S3dsVHZVU0N1OW40c1Rf?oc=5"
     }
    ],
    "score": 5,
@@ -6696,6 +6878,30 @@
    "update": false,
    "stale": false,
    "theme": null
+  },
+  "b03f3d9466246cda": {
+   "id": "b03f3d9466246cda",
+   "title": "Protein in urine can signal kidney damage: 7 ways to reduce the risk",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNDdGck9iSl85NS05S2N5V3Q2MFNHNWxsS0ZuWW1odENRbzFUejJTcnJMbGh3VlQwaUhOMHhZb0JSelNrNjk2eWtMN2U4VjRBanBmdlYzdFdzbVZlMFJrenQ1S25jQVdxSll1QmZaZUxXQlJ0Y1NjMUR0MUM0TkJMTnhUUjA5X2phc19PWms4RzY4SldXLTg3MEd1Q0JGYkZDaWZOaGlhc01lbzBRbHhuSUZRWnBGUWJjTDJ3eEFJTzhsbDlnQUM40gHOAUFVX3lxTE1mdDhjYno3d3o1SU9tNDBkdG02OWs4T01aWWxxUHhYekxzWDBfanBuc0QyRlM3cHNBZDR4cEE3cDlZSUw5TF9KMWxvNGVSLWpVU3haUnhLdmcydVROcFFhNjhPQzN6dGNackk3SC1EOVlpdjlDb3VDUEZOSzJNbEZ4SVVMaGVnRDd2a0FUd29uQ05VVTEzR2VDZXVwYWppOG1Dbm1FdTVXTk9YYmtjdHZtVlE4d1RxR0o1Y0JnUDVkbnRYQ1F5LW5UNVNoWjB3?oc=5",
+   "summary": "",
+   "published": "2026-12-30T05:27:03+00:00",
+   "source": "IA et biologie (Google News)",
+   "publisher": "The Indian Express",
+   "category": "bio",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
   },
   "1506fa1069aaab26": {
    "id": "1506fa1069aaab26",
@@ -16215,12 +16421,12 @@
    "published": "2026-12-29T08:02:30+00:00",
    "source": "ScienceDaily (IA)",
    "publisher": "ScienceDaily (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 2,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -16229,9 +16435,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "37d155ac6dd90bc6": {
    "id": "37d155ac6dd90bc6",
@@ -16936,6 +17140,30 @@
    "tags": [
     "loi"
    ]
+  },
+  "513478d93544b2da": {
+   "id": "513478d93544b2da",
+   "title": "A seductive but dangerous Muse: Meta's AI agent is a taste of what's to come, says RUTH SUNDERLAND",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOcS1nM0d6R3g5dHUyRkxDUHY5X3hMeEtOQlBiSVRjXzAtLW1lMk1Sell1UjNLSDc4V1ZWeXh4b1VYTnRXVkQ3NTdnaEFRN2dUSDNaWlZIYlJUQ3lpYjVza0d3THVLV1FYSEEzV3lOdmtwRkxQNVFBQVNCUEMwV3pYZjNoNXcxUTdvVEZycVlielFzdWQ0WmNId0NIYUkzVnVPWUdKQWtmcnVONHY3RXJDVVlSWFJJTHY5aFkzdUxhWFdCY3RwdDNpRDdMQWIzUjJUdWYzQzVkTzNNQnUxdWc?oc=5",
+   "summary": "",
+   "published": "2026-12-29T06:00:49+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "This is Money",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 5,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": "Meta Muse",
+   "released": "2026-09-08",
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
   },
   "c71527e3d7699502": {
    "id": "c71527e3d7699502",
@@ -19039,9 +19267,13 @@
     {
      "publisher": "RFI",
      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNcXQ3V0wteEFISG9MN2IzY0JKRElQZE9nT2dDYnBlaGc5VGJzZEh0SUdHTDhUVWhIaDJoUEljaVdHOE5Wc0ZvNXZ0LWtBY2lfUkJuUVFTSmFQSXBqTVJrU3JWWkh3Wkh4M1lHVV9nNWxTSnRpNzlzMHBuMXBXSGw0VmQxdGthci1wMlBUTlJnOUlNbzc5S0MxQXNXOFdyTHpGMW5HbHhpU0h6djFjT0hqQVlRVlE0YzZRMGFMd1lzQ3lnTl9CN0dPcFhvbDQwekxs?oc=5"
+    },
+    {
+     "publisher": "AOL.co.uk",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNeHZDX0duREJXYURQcC1VWHBVcU1Md2paeS1ZWkFSRDhZS1ZISkJTYXMxYkllcnUtSG5xMWFaempxclp1cWdiX3QyUEVzLU9HNk04d2gzX2VHeFJlVGhWZmJtTTdCX2Q2SVMwMGtDQUt0T1ZnUC1ES0JRQW9PQ3JPRUh6ek9MSzJWQnUzVWFwbGdsYWloZWR1UWx3UQ?oc=5"
     }
    ],
-   "score": 1,
+   "score": 2,
    "theme": "cyber",
    "launch": false,
    "new_agent": false,
@@ -28223,12 +28455,12 @@
    "published": "2026-12-24T11:11:57+00:00",
    "source": "ScienceDaily (IA)",
    "publisher": "ScienceDaily (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -28237,9 +28469,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "985c5a384c11ff7a": {
    "id": "985c5a384c11ff7a",
@@ -29416,6 +29646,30 @@
    "update": false,
    "stale": false,
    "theme": null
+  },
+  "3994522b57cb19d5": {
+   "id": "3994522b57cb19d5",
+   "title": "Nature Paper Estimates Over 100,000 Hallucinated Citations",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOT1lPdWxyOXdlV3BuQlRxakNYenkwWjBEVWVmU2tRbmxKb3lvaHJQRUR5TVQwaUk0WnVJVnFmVDFGUVVhNjZfX0V2dXZvd0VrbjRFekZwM1ViTUo2RTJOZUU1alRwY1oxOS1MZ01tdHVfLTZFYW1MX2g5SzR1Qk1FMDFJRzFORVU?oc=5",
+   "summary": "",
+   "published": "2026-12-23T20:54:01+00:00",
+   "source": "Prompting (Google News)",
+   "publisher": "Unite.AI",
+   "category": "prompting",
+   "weight": 0,
+   "first_seen": "2026-12-30T16:37:19+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
   },
   "1033a41aa2e01d49": {
    "id": "1033a41aa2e01d49",
@@ -31830,12 +32084,12 @@
    "published": "2026-12-22T10:00:00+00:00",
    "source": "MIT News (IA)",
    "publisher": "MIT News (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -31844,9 +32098,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "0ac3f123658cef4c": {
    "id": "0ac3f123658cef4c",
@@ -31978,12 +32230,12 @@
    "published": "2026-12-22T03:47:23+00:00",
    "source": "ScienceDaily (IA)",
    "publisher": "ScienceDaily (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -31992,9 +32244,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "f152510a41c092c5": {
    "id": "f152510a41c092c5",
@@ -33747,12 +33997,12 @@
    "published": "2026-12-18T12:53:19+00:00",
    "source": "ScienceDaily (IA)",
    "publisher": "ScienceDaily (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -33761,9 +34011,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "7937d54a3be5daec": {
    "id": "7937d54a3be5daec",
@@ -33799,12 +34047,12 @@
    "published": "2026-12-18T10:47:39+00:00",
    "source": "ScienceDaily (IA)",
    "publisher": "ScienceDaily (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -33813,9 +34061,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "612ec66ab53b4a3e": {
    "id": "612ec66ab53b4a3e",
@@ -34455,12 +34701,12 @@
    "published": "2026-12-17T21:00:00+00:00",
    "source": "MIT News (IA)",
    "publisher": "MIT News (IA)",
-   "category": "bio",
+   "category": "actu",
    "weight": 1,
    "first_seen": "2026-12-30T16:18:26+00:00",
    "also": [],
    "score": 1,
-   "theme": "bio",
+   "theme": null,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -34469,9 +34715,7 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": [
-    "bio"
-   ]
+   "tags": []
   },
   "826ff95d406e8277": {
    "id": "826ff95d406e8277",
@@ -35389,6 +35633,7 @@
   "031d077566734d0f": "2026-12-30T15:00:53+00:00",
   "0331ac1ada79264f": "2026-12-30T16:18:26+00:00",
   "036b9b53adfe9987": "2026-12-30T07:33:27+00:00",
+  "03745f32ade12c2e": "2026-12-30T16:37:19+00:00",
   "03a6920f747cbb6f": "2026-12-30T15:00:53+00:00",
   "03dc65bd66ef51da": "2026-12-30T16:18:26+00:00",
   "04135fc602cfb681": "2026-12-30T08:14:05+00:00",
@@ -35444,6 +35689,7 @@
   "0c831028f6107eff": "2026-12-30T07:17:56+00:00",
   "0c9c288b24f3417a": "2026-12-30T15:00:53+00:00",
   "0cabc5ecc8e47413": "2026-12-30T07:17:56+00:00",
+  "0cabfa4443146b46": "2026-12-30T16:37:19+00:00",
   "0cee3d3b840c444e": "2026-12-30T08:14:05+00:00",
   "0cf00cf5a797c459": "2026-12-30T15:45:56+00:00",
   "0d5fe7efccfa01e2": "2026-12-30T16:18:26+00:00",
@@ -35634,6 +35880,7 @@
   "28eae78656a764c8": "2026-12-30T07:17:56+00:00",
   "2908eb2159dbb46e": "2026-12-30T07:17:56+00:00",
   "291044bf3434edf0": "2026-12-30T16:18:26+00:00",
+  "292bf4b3ca381620": "2026-12-30T16:37:19+00:00",
   "2934ca1cd1193ceb": "2026-12-30T08:14:05+00:00",
   "2942a3b25bc36c39": "2026-12-30T15:00:53+00:00",
   "298423fe83858716": "2026-12-30T15:00:53+00:00",
@@ -35690,6 +35937,7 @@
   "32f35ff3db5dbf63": "2026-12-30T07:17:56+00:00",
   "330d95eb94a7d084": "2026-12-30T16:18:26+00:00",
   "334c099fc350ae24": "2026-12-30T07:17:56+00:00",
+  "33791a398d762e25": "2026-12-30T16:37:19+00:00",
   "33bcc13ffa3ae8da": "2026-12-30T16:18:26+00:00",
   "34387ea886267d84": "2026-12-30T07:17:56+00:00",
   "3442ba73943c97ea": "2026-12-30T08:14:05+00:00",
@@ -35724,6 +35972,7 @@
   "392d91b162001c0e": "2026-12-30T07:17:56+00:00",
   "394392c66488ffa2": "2026-12-30T16:18:26+00:00",
   "394918179be14404": "2026-12-30T07:17:56+00:00",
+  "3994522b57cb19d5": "2026-12-30T16:37:19+00:00",
   "39e3d5d604b00a3a": "2026-12-30T07:17:56+00:00",
   "39e75f42473e3f9d": "2026-12-30T07:17:56+00:00",
   "39ff2c49abc57426": "2026-12-30T07:33:27+00:00",
@@ -35783,6 +36032,7 @@
   "42c27b1718857fc4": "2026-12-30T07:17:56+00:00",
   "42f899085b9ba023": "2026-12-30T07:17:56+00:00",
   "4370c708615bc4e1": "2026-12-30T16:18:26+00:00",
+  "43aa67e39c4e2768": "2026-12-30T16:37:19+00:00",
   "43b7df70d43618af": "2026-12-30T07:17:56+00:00",
   "43c7162b38246f3e": "2026-12-30T15:09:32+00:00",
   "43e230f7a4ea072f": "2026-12-30T15:22:55+00:00",
@@ -35811,6 +36061,7 @@
   "46487da0d21b0667": "2026-12-30T16:18:26+00:00",
   "465031c9088d5d88": "2026-12-30T07:17:56+00:00",
   "466db88afb323358": "2026-12-30T07:17:56+00:00",
+  "46813dd661a06a57": "2026-12-30T16:37:19+00:00",
   "4688f3f9d3ee7ea2": "2026-12-30T07:17:56+00:00",
   "4697c6f3aaf05d4a": "2026-12-30T08:14:05+00:00",
   "46a97e8f06f7244f": "2026-12-30T07:17:56+00:00",
@@ -35868,6 +36119,7 @@
   "509e0c9cc7b2c329": "2026-12-30T07:33:27+00:00",
   "50a65d3427910549": "2026-12-30T15:00:53+00:00",
   "50c6a8647b8a86d2": "2026-12-30T16:18:26+00:00",
+  "513478d93544b2da": "2026-12-30T16:37:19+00:00",
   "513e75eb2b4dc87d": "2026-12-30T15:00:53+00:00",
   "51792dbb71571bf7": "2026-12-30T07:17:56+00:00",
   "51a72dac3f70890f": "2026-12-30T16:18:26+00:00",
@@ -35977,6 +36229,7 @@
   "640485546442d12b": "2026-12-30T16:18:26+00:00",
   "6413b53402629c75": "2026-12-30T16:18:26+00:00",
   "6421f08524e84c37": "2026-12-30T07:49:58+00:00",
+  "6458d329a7557df7": "2026-12-30T16:37:19+00:00",
   "64ba3d4d023b8101": "2026-12-30T16:18:26+00:00",
   "64c7edf321923038": "2026-12-30T16:18:26+00:00",
   "64ebc72ed8fedc6c": "2026-12-30T07:17:56+00:00",
@@ -36277,6 +36530,7 @@
   "93c2b252164c66ca": "2026-12-30T07:17:56+00:00",
   "93ccb07a32de25d8": "2026-12-30T07:49:58+00:00",
   "93d483a5877841e1": "2026-12-30T07:17:56+00:00",
+  "94069f65f59e5172": "2026-12-30T16:37:19+00:00",
   "941d26c31b84c051": "2026-12-30T07:17:56+00:00",
   "942c4c3d63e8b4e2": "2026-12-30T07:17:56+00:00",
   "9448b046012972b3": "2026-12-30T15:00:53+00:00",
@@ -36286,6 +36540,7 @@
   "94ecbdbcd09f834d": "2026-12-30T16:18:26+00:00",
   "94f3096e0239ff7d": "2026-12-30T16:18:26+00:00",
   "9536f9f14d7960b7": "2026-12-30T07:17:56+00:00",
+  "9545bd5e94852205": "2026-12-30T16:37:19+00:00",
   "95a0925d6849c867": "2026-12-30T07:17:56+00:00",
   "95bef9adee485814": "2026-12-30T07:57:29+00:00",
   "95c7cd921847106c": "2026-12-30T08:14:05+00:00",
@@ -36315,6 +36570,7 @@
   "99a61b81dfbcad16": "2026-12-30T08:14:05+00:00",
   "9a04ba91114bd44a": "2026-12-30T07:17:56+00:00",
   "9a1e48027e237cad": "2026-12-30T16:18:26+00:00",
+  "9a5a1f80332173ad": "2026-12-30T16:37:19+00:00",
   "9a7046979dc065a5": "2026-12-30T07:17:56+00:00",
   "9a993e0382efde1b": "2026-12-30T16:18:26+00:00",
   "9b1468dbda70f5dc": "2026-12-30T16:18:26+00:00",
@@ -36384,6 +36640,7 @@
   "a5afb46d3620af15": "2026-12-30T07:17:56+00:00",
   "a5d7fb7571500ff8": "2026-12-30T07:17:56+00:00",
   "a64486ce1ebbbbab": "2026-12-30T15:00:53+00:00",
+  "a65f8b60995fbdfc": "2026-12-30T16:37:19+00:00",
   "a6812960d4e8a9c5": "2026-12-30T08:14:05+00:00",
   "a6928a19d4837b26": "2026-12-30T16:18:26+00:00",
   "a72f981ae3ebe632": "2026-12-30T07:17:56+00:00",
@@ -36404,6 +36661,7 @@
   "a99740df3c85ce40": "2026-12-30T16:18:26+00:00",
   "a9a5fa1c2bd3e9e0": "2026-12-30T07:17:56+00:00",
   "a9af53e030850fd3": "2026-12-30T16:18:26+00:00",
+  "a9ca051bc5eab233": "2026-12-30T16:37:19+00:00",
   "aa26a47e86b0c116": "2026-12-30T16:18:26+00:00",
   "aa2c5546fd5b3328": "2026-12-30T16:18:26+00:00",
   "aa49d92f9e6d6712": "2026-12-30T07:17:56+00:00",
@@ -36444,6 +36702,7 @@
   "affa135c375f11ad": "2026-12-30T16:18:26+00:00",
   "b00a6b1603abbc47": "2026-12-30T16:18:26+00:00",
   "b0383381971fbc62": "2026-12-30T15:00:53+00:00",
+  "b03f3d9466246cda": "2026-12-30T16:37:19+00:00",
   "b074f1c23288545a": "2026-12-30T07:17:56+00:00",
   "b085071e2fb1a9f9": "2026-12-30T07:17:56+00:00",
   "b0a2d38bb5697392": "2026-12-30T07:17:56+00:00",
@@ -36540,6 +36799,7 @@
   "bea83766cc75a549": "2026-12-30T07:17:56+00:00",
   "bee5b5c04bf7f437": "2026-12-30T07:17:56+00:00",
   "beebbcb868ef235c": "2026-12-30T07:17:56+00:00",
+  "bf09a92f4140d3ae": "2026-12-30T16:37:19+00:00",
   "bf1bd690de42b0aa": "2026-12-30T07:34:53+00:00",
   "bf35d1f636cd3a9d": "2026-12-30T07:17:56+00:00",
   "bf5699d105b321bc": "2026-12-30T08:14:05+00:00",
@@ -36653,6 +36913,7 @@
   "d3b28e8256f008c2": "2026-12-30T07:17:56+00:00",
   "d40bcf5df6ca43e4": "2026-12-30T07:17:56+00:00",
   "d445ba1af9b50186": "2026-12-30T16:18:26+00:00",
+  "d469b66f3fd4254e": "2026-12-30T16:37:19+00:00",
   "d46ff5b4f6a045a5": "2026-12-30T07:17:56+00:00",
   "d49eb90dfdd98f13": "2026-12-30T15:00:53+00:00",
   "d50e6ade99a86662": "2026-12-30T07:17:56+00:00",
@@ -36704,6 +36965,7 @@
   "dc332342686a8ceb": "2026-12-30T16:18:26+00:00",
   "dc4efb87ed777aa6": "2026-12-30T16:18:26+00:00",
   "dcaf136fafe11de5": "2026-12-30T07:17:56+00:00",
+  "dcde6eacf21410e4": "2026-12-30T16:37:19+00:00",
   "dd3f745eee11472c": "2026-12-30T16:18:26+00:00",
   "dd507541dbc4927d": "2026-12-30T07:17:56+00:00",
   "dd6ac20ad572dd0f": "2026-12-30T16:18:26+00:00",
@@ -36730,6 +36992,7 @@
   "e1e767d9d672e484": "2026-12-30T07:17:56+00:00",
   "e2064b9c76cf59b9": "2026-12-30T07:17:56+00:00",
   "e20e8e6d2815b72c": "2026-12-30T07:17:56+00:00",
+  "e245b88e1a5334cc": "2026-12-30T16:37:19+00:00",
   "e246cba92672fb91": "2026-12-30T16:18:26+00:00",
   "e274d1ee3a888ef0": "2026-12-30T08:14:05+00:00",
   "e28dfb6645747886": "2026-12-30T16:18:26+00:00",
@@ -36770,6 +37033,7 @@
   "e70bb89fcec334ab": "2026-12-30T15:22:55+00:00",
   "e71aa85e3d614b0b": "2026-12-30T08:14:05+00:00",
   "e722c88d7a9dd364": "2026-12-30T16:18:26+00:00",
+  "e74da6d409a4a4e1": "2026-12-30T16:37:19+00:00",
   "e79898ef7711360a": "2026-12-30T16:18:26+00:00",
   "e7a59a2f5f2d9571": "2026-12-30T16:18:26+00:00",
   "e7a736f6eef840d6": "2026-12-30T16:18:26+00:00",
@@ -36824,6 +37088,7 @@
   "ec9fe076dd0f3f7e": "2026-12-30T16:18:26+00:00",
   "ecf88f98c14db600": "2026-12-30T07:17:56+00:00",
   "ed3277483352af75": "2026-12-30T16:18:26+00:00",
+  "ed7ac928b87d8c16": "2026-12-30T16:37:19+00:00",
   "ed8a2d4320c45386": "2026-12-30T08:56:29+00:00",
   "ed909532bdb4bf11": "2026-12-30T16:18:26+00:00",
   "eda6de869103d425": "2026-12-30T07:17:56+00:00",
