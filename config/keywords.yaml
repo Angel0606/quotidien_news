@@ -82,6 +82,53 @@ survey_terms:
   - classement
   - baromètre
 
+# Articles sur l'art de bien écrire ses prompts (page « Prompting »).
+# Expressions précises : comptent quelle que soit la source.
+prompting_terms:
+  - prompt engineering
+  - prompt engineer
+  - prompting
+  - context engineering
+  - system prompt
+  - system prompts
+  - few-shot
+  - chain of thought
+  - chain-of-thought
+  - meta-prompt
+  - better prompts
+  - good prompts
+  - write prompts
+  - writing prompts
+  - how to prompt
+  - prompt tips
+  - prompt template
+  - prompt templates
+  - prompt guide
+  - tips and prompts
+  - prompts and tips
+  - ingénierie de prompt
+  - ingénierie du contexte
+  - meilleurs prompts
+  - bons prompts
+  - vos prompts
+  - écrire un prompt
+  - rédiger un prompt
+  - prompt parfait
+# Mots vagues : comptent seulement dans les sources de la catégorie « prompting ».
+prompting_weak_terms:
+  - prompt
+  - prompts
+  - tips
+  - astuces
+  - conseils
+# … sauf s'il s'agit d'attaques (rubrique sécurité, pas conseils d'écriture).
+prompting_exclude:
+  - prompt injection
+  - prompt injections
+  - injection de prompt
+  - jailbreak
+  - jailbreaks
+
 # Grands acteurs : bonus de score s'ils sont cités dans le titre
 # (pour faire ressortir les lancements qui comptent parmi les petites annonces).
 major_players:

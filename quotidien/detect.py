@@ -24,6 +24,9 @@ class Rules:
     survey: re.Pattern[str]
     ai: re.Pattern[str]
     major: re.Pattern[str]
+    prompting: re.Pattern[str]
+    prompting_exclude: re.Pattern[str]
+    prompting_weak: re.Pattern[str]
     tags: dict[str, re.Pattern[str]]
     known: re.Pattern[str]
     known_names: dict[str, str]  # nom en minuscules -> nom affiché
@@ -48,6 +51,9 @@ def load_rules(keywords: dict[str, Any], agents: dict[str, Any]) -> Rules:
         survey=terms_pattern(keywords.get("survey_terms", [])),
         ai=terms_pattern(keywords.get("ai_terms", [])),
         major=terms_pattern(keywords.get("major_players", [])),
+        prompting=terms_pattern(keywords.get("prompting_terms", [])),
+        prompting_exclude=terms_pattern(keywords.get("prompting_exclude", [])),
+        prompting_weak=terms_pattern(keywords.get("prompting_weak_terms", [])),
         tags={tag: terms_pattern(words) for tag, words in (keywords.get("tags") or {}).items()},
         known=terms_pattern(list(known_names)),
         known_names=known_names,
@@ -61,6 +67,19 @@ def _known_name(rules: Rules, title: str) -> str | None:
         return None
     key = re.sub(r"\s+", " ", match.group(0)).lower()
     return rules.known_names.get(key, match.group(0))
+
+
+def _is_prompting(article: dict[str, Any], rules: Rules, text: str) -> bool:
+    """Conseils pour bien écrire ses prompts (pas les attaques par prompt)."""
+    if rules.prompting_exclude.search(text):
+        return False
+    title = article["title"]
+    if rules.prompting.search(title):
+        return True
+    if article.get("category") != "prompting":
+        return False
+    # Source spécialisée : une source fiable (poids > 0) suffit, sinon il faut au moins un mot du domaine.
+    return article.get("weight", 1) > 0 or bool(rules.prompting_weak.search(title))
 
 
 def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
@@ -101,6 +120,7 @@ def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
         "new_agent": launch and known is None,
         "known": known,
         "survey": bool(rules.survey.search(title)) and rules.is_ai(text),
+        "prompting": _is_prompting(article, rules, text),
         "tags": [tag for tag, pattern in rules.tags.items() if pattern.search(text)],
     }
 

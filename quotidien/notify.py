@@ -103,3 +103,34 @@ def open_issues(
         article["issue"] = response.json().get("number")
         opened += 1
     return opened
+
+
+def send_model_alerts(
+    events: list[dict[str, Any]],
+    now: datetime,
+    topic: str,
+    max_alerts: int = 2,
+    site_url: str = "",
+    session: requests.Session | None = None,
+) -> int:
+    """Alerte pour chaque modèle entré dans le top. Marque les événements envoyés."""
+    session = session or requests.Session()
+    sent = 0
+    recent = [e for e in events if not e.get("notified") and now - datetime.fromisoformat(e["date"]) <= timedelta(hours=48)]
+    for event in recent[:max_alerts]:
+        payload = {
+            "topic": topic,
+            "title": "Nouveau modèle dans le top 10",
+            "message": f"{event['name']} ({event['creator']}) entre {event['rank']}e avec un indice de {event['index']}.",
+            "click": f"{site_url}modeles.html",
+            "tags": ["trophy"],
+            "priority": 4,
+        }
+        try:
+            session.post(NTFY_URL, json=payload, timeout=15).raise_for_status()
+        except requests.RequestException as exc:
+            print(f"  ! ntfy : échec pour {event['name']} ({exc})")
+            continue
+        event["notified"] = now.isoformat(timespec="seconds")
+        sent += 1
+    return sent

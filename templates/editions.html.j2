@@ -10,6 +10,7 @@
 <p class="filters">
   <a href="#digests">Digests IA <span>{{ counts.digests }}</span></a>
   <a href="#revues">Revues de la semaine <span>{{ counts.reviews }}</span></a>
+  <a href="#fiches">Fiches prompting <span>{{ counts.sheets }}</span></a>
   <a href="archives/index.html">Veille brute par semaine</a>
 </p>
 
@@ -50,6 +51,25 @@
     </ul>
   {% else %}
     <p class="empty">Pas encore de revue.</p>
+  {% endif %}
+</section>
+
+<section id="fiches" class="month">
+  <h2>Fiches prompting</h2>
+  {% if sheets %}
+    <ul class="archive-list">
+      {% for e in sheets %}
+        <li>
+          <a href="{{ e.url }}">
+            <span class="kicker">{{ e.label }}</span>
+            <span class="archive-title">{{ e.content.titre }}</span>
+          </a>
+          <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · automatique{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">Pas encore de fiche.</p>
   {% endif %}
 </section>
 

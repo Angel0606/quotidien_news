@@ -27,6 +27,8 @@ NEWS_PER_SOURCE = 8  # variété : pas plus de N articles d'une même source
 LAUNCH_LIMIT = 30
 SURVEY_LIMIT = 15
 FEED_LIMIT = 30
+PROMPTING_DAYS = 30
+PROMPTING_LIMIT = 30
 WORDS_PER_MINUTE = 220
 
 
@@ -116,6 +118,11 @@ def edition_view(edition: dict[str, Any]) -> dict[str, Any]:
         view["label"] = day_fr(d)
         view["short_label"] = short_day_fr(d)
         view["kind_label"] = "Digest IA"
+    elif edition["kind"] == "prompting":
+        view["url"] = f"prompting-{edition['key']}.html"
+        view["label"] = week_label(edition["key"])
+        view["short_label"] = view["label"]
+        view["kind_label"] = "Fiche prompting"
     else:
         view["url"] = f"revue-{edition['key']}.html"
         view["label"] = week_label(edition["key"])
@@ -149,6 +156,10 @@ def views(store: dict[str, Any], agents_cfg: dict[str, Any], now: datetime) -> d
     survey_news = [a for a in _recent(articles, now, timedelta(days=SURVEY_DAYS)) if a.get("survey")]
     survey_news.sort(key=lambda a: a["published"], reverse=True)
 
+    prompting_news = store_mod.ranked(
+        [a for a in _recent(articles, now, timedelta(days=PROMPTING_DAYS)) if a.get("prompting")], 6
+    )
+
     by_usage: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for agent in agents_cfg.get("agents", []):
         by_usage[agent["usage"]].append(agent)
@@ -163,6 +174,7 @@ def views(store: dict[str, Any], agents_cfg: dict[str, Any], now: datetime) -> d
         "news": news[:NEWS_LIMIT],
         "news_total": len(news),
         "survey_news": survey_news[:SURVEY_LIMIT],
+        "prompting_news": prompting_news[:PROMPTING_LIMIT],
         "table": table,
         "weeks": dict(sorted(weeks.items(), reverse=True)),
     }
@@ -177,17 +189,42 @@ def _group_by_day(articles: list[dict[str, Any]]) -> list[tuple[str, list[dict[s
 
 # --- Écriture du site -----------------------------------------------------------
 
+def num_fr(value: Any, decimals: int = 1) -> str:
+    """12.5 → « 12,5 » (format français)."""
+    if value is None:
+        return "—"
+    text = f"{float(value):.{decimals}f}".rstrip("0").rstrip(".") if decimals else f"{float(value):.0f}"
+    return text.replace(".", ",")
+
+
+def usd(value: Any) -> str:
+    if value is None:
+        return "—"
+    v = float(value)
+    return (f"{v:.2f}" if v < 10 and v != int(v) else f"{v:.0f}").replace(".", ",") + " $"
+
+
+def date_short(iso: str | None) -> str:
+    if not iso:
+        return ""
+    d = date.fromisoformat(iso[:10])
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
 def _environment() -> Environment:
     env = Environment(loader=FileSystemLoader(TEMPLATES_DIR), autoescape=True, trim_blocks=True, lstrip_blocks=True)
     env.filters["date_fr"] = date_fr
+    env.filters["num"] = num_fr
+    env.filters["usd"] = usd
+    env.filters["date_short"] = date_short
     env.filters["rfc822"] = rfc822
     env.filters["week_label"] = week_label
     return env
 
 
-def _feed_items(digests: list[dict], reviews: list[dict], site_url: str) -> list[dict[str, Any]]:
+def _feed_items(editions: list[dict], site_url: str) -> list[dict[str, Any]]:
     items = []
-    for e in digests + reviews:
+    for e in editions:
         items.append(
             {
                 "title": f"{e['kind_label']} · {e['short_label']} : {e['content']['titre']}",
@@ -209,11 +246,16 @@ def build_site(
     source_count: int = 0,
     digests: list[dict[str, Any]] | None = None,
     reviews: list[dict[str, Any]] | None = None,
+    sheets: list[dict[str, Any]] | None = None,
+    models_view: dict[str, Any] | None = None,
+    prompting_cfg: dict[str, Any] | None = None,
 ) -> Path:
     """Écrit le site complet dans `out_dir` (vidé au préalable). Renvoie le chemin de index.html."""
     v = views(store, agents_cfg, now)
     digests = [edition_view(e) for e in digests or []]
     reviews = [edition_view(e) for e in reviews or []]
+    sheets = [edition_view(e) for e in sheets or []]
+    models_view = models_view or {"available": False}
     env = _environment()
     common = {
         "site": site_cfg,
@@ -242,6 +284,8 @@ def build_site(
         review=reviews[0] if reviews else None,
         previous=digests[1:6],
         launches=v["launches"][:6],
+        sheet=sheets[0] if sheets else None,
+        models=models_view,
     )
 
     for i, e in enumerate(digests):
@@ -266,14 +310,34 @@ def build_site(
         if i == 0:
             write("revue.html", "review.html.j2", **ctx)
 
+    for i, e in enumerate(sheets):
+        ctx = {
+            "page": "prompting",
+            "edition": e,
+            "newer": sheets[i - 1] if i > 0 else None,
+            "older": sheets[i + 1] if i + 1 < len(sheets) else None,
+        }
+        write(e["url"], "prompting_sheet.html.j2", **ctx)
+
     write(
-        "agents.html",
-        "agents.html.j2",
-        page="agents",
+        "modeles.html",
+        "models.html.j2",
+        page="modeles",
+        models=models_view,
         table=v["table"],
         surveys=agents_cfg.get("surveys", []),
         leaderboards=agents_cfg.get("leaderboards", []),
         survey_news=v["survey_news"],
+    )
+    write("agents.html", "redirect.html.j2", page="modeles", target="modeles.html#agents")
+    write(
+        "prompting.html",
+        "prompting.html.j2",
+        page="prompting",
+        sheet=sheets[0] if sheets else None,
+        sheets=sheets,
+        news=v["prompting_news"],
+        guide=prompting_cfg or {},
     )
     write("veille.html", "veille.html.j2", page="veille", launches=v["launches"], news=v["news"], news_total=v["news_total"])
 
@@ -286,7 +350,13 @@ def build_site(
         page="archives",
         digest_months=list(by_month.items()),
         reviews=reviews,
-        counts={"total": len(digests) + len(reviews), "digests": len(digests), "reviews": len(reviews)},
+        sheets=sheets,
+        counts={
+            "total": len(digests) + len(reviews) + len(sheets),
+            "digests": len(digests),
+            "reviews": len(reviews),
+            "sheets": len(sheets),
+        },
     )
 
     for key, items in v["weeks"].items():
@@ -299,7 +369,7 @@ def build_site(
     )
 
     site_url = site_cfg.get("url", "")
-    write("feed.xml", "feed.xml.j2", feed_title=f"{site_cfg['title']} : digests et revues", items=_feed_items(digests, reviews, site_url))
+    write("feed.xml", "feed.xml.j2", feed_title=f"{site_cfg['title']} : digests et revues", items=_feed_items(digests + reviews + sheets, site_url))
     launch_items = [
         {
             "title": ("[Nouvel agent] " if a.get("new_agent") else "") + a["title"],

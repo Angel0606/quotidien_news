@@ -1,0 +1,98 @@
+# Page « Prompting » : la partie stable (les bases qui marchent).
+# La partie qui bouge (articles, fiche de la semaine) est automatique.
+
+updated: 2026-12-30
+
+intro: >-
+  Un bon prompt, c'est surtout un bon brief : ce que vous donneriez à un collègue
+  compétent qui ne connaît rien à votre situation. Les modèles changent vite, mais
+  ces principes, recommandés par les guides officiels des éditeurs, restent valables.
+
+bases:
+  - title: Donnez le contexte et l'objectif
+    text: >-
+      Qui vous êtes, pour qui est le résultat, à quoi il servira. Sans contexte,
+      le modèle devine, et il devine « moyen ».
+    before: "Écris un mail de relance."
+    after: >-
+      Je suis graphiste indépendante. Écris un mail de relance poli mais ferme à un
+      client qui n'a pas payé une facture de 800 € échue depuis 30 jours.
+      Vouvoiement, ton cordial, 120 mots maximum.
+
+  - title: Décrivez précisément le résultat attendu
+    text: >-
+      Format (liste, tableau, plan, code), longueur, ton, niveau de détail, langue,
+      public visé. Plus c'est précis, moins il y a d'allers-retours.
+    before: "Résume ce rapport."
+    after: >-
+      Résume ce rapport pour mon directeur, qui n'a que 2 minutes : 5 puces maximum,
+      les chiffres clés en gras, puis une phrase « ce qu'il faut décider ».
+
+  - title: Montrez des exemples
+    text: >-
+      Un à trois exemples du résultat voulu (technique dite « few-shot ») valent mieux
+      qu'une longue description du style attendu. Variez-les pour éviter que le
+      modèle ne copie un seul modèle.
+
+  - title: Structurez les demandes longues
+    text: >-
+      Séparez clairement les consignes, les documents fournis et la question :
+      titres, listes, ou balises comme <document>…</document>. Placez les longs
+      documents en premier et la question à la fin.
+
+  - title: Découpez les tâches complexes
+    text: >-
+      Une grosse demande en une fois donne un résultat flou. Demandez d'abord un plan,
+      validez-le, puis faites réaliser chaque partie. Ou enchaînez plusieurs prompts
+      courts, chacun avec un objectif.
+
+  - title: Laissez-le réfléchir, et dites ce qu'est la réussite
+    text: >-
+      Pour un problème difficile, demandez de lister les hypothèses et de raisonner
+      avant de conclure. Les modèles « à raisonnement » le font déjà seuls : avec eux,
+      donnez plutôt les critères de réussite que la méthode.
+
+  - title: Autorisez « je ne sais pas »
+    text: >-
+      Écrivez par exemple « si l'information n'est pas dans le document, dis-le » ou
+      « cite le passage qui justifie chaque affirmation ». Cela réduit fortement les
+      inventions.
+    before: "Quel est le chiffre d'affaires 2025 de cette entreprise ?"
+    after: >-
+      D'après le document ci-dessous uniquement, quel est le chiffre d'affaires 2025 ?
+      Cite la phrase exacte. Si le chiffre n'y est pas, réponds « non indiqué ».
+
+  - title: Itérez, et faites critiquer votre prompt
+    text: >-
+      Le premier prompt est un brouillon. Repérez ce qui ne va pas dans la réponse,
+      ajoutez la consigne qui manquait, recommencez. Vous pouvez aussi demander au
+      modèle d'améliorer lui-même votre prompt (voir ci-dessous).
+
+  - title: Avec un agent, définissez « terminé »
+    text: >-
+      Un agent travaille seul pendant longtemps : dites-lui à quoi ressemble la tâche
+      finie, ce qu'il ne doit surtout pas faire (supprimer, payer, envoyer…), et
+      demandez-lui de vérifier son travail avant de rendre la main.
+
+meta_prompt:
+  title: Le prompt qui améliore vos prompts
+  text: >-
+    Copiez-le dans n'importe quel assistant (ChatGPT, Claude, Gemini, Le Chat…), en
+    remplaçant les crochets.
+  prompt: >-
+    Voici un prompt que je veux utiliser : « [votre prompt] ». Mon objectif est :
+    [ce que vous voulez obtenir]. Avant toute chose, pose-moi les 3 questions dont tu
+    as besoin pour faire un excellent travail. Ensuite, propose une version améliorée
+    de mon prompt et explique en une phrase chaque changement.
+
+guides:
+  - name: "Anthropic : guide du prompt engineering (Claude)"
+    url: https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview
+  - name: "OpenAI : guide du prompt engineering"
+    url: https://platform.openai.com/docs/guides/prompt-engineering
+  - name: "Google : stratégies de prompting (Gemini)"
+    url: https://ai.google.dev/gemini-api/docs/prompting-strategies
+  - name: "Mistral : guide du prompting"
+    url: https://docs.mistral.ai/guides/prompting_capabilities/
+  - name: Prompt Engineering Guide (communauté, en français)
+    url: https://www.promptingguide.ai/fr

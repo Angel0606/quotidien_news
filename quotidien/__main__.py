@@ -15,8 +15,17 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import build, detect, digest, fetch, llm, notify, store
-from .config import DATA_FILE, DIGEST_DIR, REVIEW_DIR, SITE_DIR, load_sources, load_yaml
+from . import build, detect, digest, fetch, llm, models, notify, store
+from .config import (
+    DATA_FILE,
+    DIGEST_DIR,
+    MODELS_DIR,
+    PROMPTING_DIR,
+    REVIEW_DIR,
+    SITE_DIR,
+    load_sources,
+    load_yaml,
+)
 
 
 def _configure_output() -> None:
@@ -89,6 +98,26 @@ def cmd_run(args: argparse.Namespace) -> int:
         review = digest.make_review(data, now, REVIEW_DIR, client, int(llm_cfg.get("max_articles_review", 40)))
         if review:
             print(f"Revue {review['key']} : {'rédigée par ' + str(review['model']) if review['llm'] else 'automatique'}.")
+        sheet = digest.make_prompting(data, now, PROMPTING_DIR, client, int(llm_cfg.get("max_articles_digest", 30)))
+        if sheet:
+            print(f"Fiche prompting {sheet['key']} : {'rédigée par ' + str(sheet['model']) if sheet['llm'] else 'automatique'}.")
+
+    # Classement des modèles (Artificial Analysis)
+    models_cfg = load_yaml("models.yaml")
+    aa_key = None if args.no_fetch else (os.environ.get("AA_API_KEY", "").strip() or None)
+    snapshot, new_events = models.update(MODELS_DIR, now, models_cfg, aa_key)
+    if snapshot and aa_key:
+        print(f"Classement des modèles : {len(snapshot['models'])} modèles, n°1 {snapshot['models'][0]['name']}.")
+        for e in new_events:
+            print(f"  Nouveau dans le top : {e['name']} ({e['rank']}e)")
+    elif not aa_key and not args.no_fetch:
+        print("AA_API_KEY absente : classement des modèles non mis à jour.")
+    events = models.load_events(MODELS_DIR)
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if topic and not args.no_notify and any(not e.get("notified") for e in events):
+        sent = notify.send_model_alerts(events, now, topic, int(models_cfg.get("max_alerts_per_run", 2)), site.get("url", ""))
+        models.save_events(MODELS_DIR, events)
+        print(f"Alertes « nouveau modèle » envoyées : {sent}")
 
     index = build.build_site(
         data,
@@ -99,6 +128,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         source_count=len(sources),
         digests=digest.load_editions(DIGEST_DIR),
         reviews=digest.load_editions(REVIEW_DIR),
+        sheets=digest.load_editions(PROMPTING_DIR),
+        models_view=models.views(snapshot, events, models_cfg),
+        prompting_cfg=load_yaml("prompting.yaml"),
     )
     print(f"Site généré : {index}")
     return exit_code

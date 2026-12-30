@@ -6,7 +6,8 @@ Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque mati
 
 - 📰 **Digest du jour** : une édition rédigée en français (« Aujourd'hui », sommaire, rubriques, « Les points essentiels », « Pourquoi ça compte », sources)
 - 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
-- 🧭 **Quel agent ?** : un tableau par usage appuyé sur les sondages (Stack Overflow, JetBrains…) et les classements
+- 🏆 **Quel modèle ?** : le classement des modèles d'IA, mis à jour chaque jour d'après [Artificial Analysis](https://artificialanalysis.ai/) (indice d'intelligence, prix, vitesse, meilleurs modèles ouverts, meilleur par domaine), avec une alerte quand un nouveau modèle entre dans le top 10 ; puis le tableau des agents par usage et les sondages
+- ✍️ **Prompting** : les bases qui marchent (exemples avant/après), le prompt qui améliore vos prompts, les guides officiels, une fiche rédigée chaque semaine et l'actu des méthodes
 - 🆕 **Veille en direct** : tous les articles collectés, avec les lancements d'agents détectés, et une alerte sur le téléphone pour chaque nouvel agent
 - Archives et flux RSS (`feed.xml` pour les éditions, `lancements.xml` pour les lancements)
 
@@ -18,9 +19,10 @@ Chaque jour à 6 h UTC (7 h à Paris en hiver), GitHub Actions lance `python -m 
 2. regroupe une même info reprise par plusieurs sites ;
 3. calcule un score et repère les lancements d'agents (`config/keywords.yaml`) ;
 4. envoie une alerte [ntfy](https://ntfy.sh) pour chaque **nouvel agent** et ouvre un ticket GitHub « À valider » ;
-5. fait rédiger le digest du jour (et le lundi, la revue de la semaine) par une IA gratuite (`config/llm.yaml`) ;
-6. enregistre l'historique dans `data/` : articles (90 jours), `digests/`, `reviews/` ;
-7. génère le site dans `site/` et le publie sur GitHub Pages.
+5. fait rédiger le digest du jour (et le lundi, la revue et la fiche prompting de la semaine) par une IA gratuite (`config/llm.yaml`) ;
+6. relève le classement des modèles (API gratuite d'Artificial Analysis, secret `AA_API_KEY`) et alerte si un modèle entre dans le top 10 ;
+7. enregistre l'historique dans `data/` : articles (90 jours), `digests/`, `reviews/`, `prompting/`, `models/` ;
+8. génère le site dans `site/` et le publie sur GitHub Pages.
 
 **Rédaction par IA.** L'IA ne reçoit que les articles collectés et répond en JSON ; les liens affichés viennent toujours des données collectées, jamais de son texte. Si l'IA gratuite est saturée, une édition automatique (titres et résumés d'origine) est publiée, puis remplacée lors des rattrapages de 11 h et 15 h (heure de Paris en hiver). La clé est le secret `LLM_API_KEY` du dépôt (clé gratuite sur https://aistudio.google.com/apikey).
 
@@ -52,6 +54,8 @@ Ouvrez ensuite `site/index.html` dans le navigateur.
 | ne plus signaler un agent comme nouveau | `config/agents.yaml` : `known_names` |
 | mettre à jour les sondages | `config/agents.yaml` : `surveys` |
 | changer d'IA ou de modèle | `config/llm.yaml` |
+| liens « où l'essayer », modèles ouverts | `config/models.yaml` |
+| les bases du prompting, les guides officiels | `config/prompting.yaml` |
 | changer le ton ou les rubriques des éditions | `quotidien/digest.py` (consignes `SYSTEM`, `DIGEST_FORMAT`) |
 
 Toute modification de ces fichiers poussée sur GitHub régénère le site, sans renvoyer d'alerte.

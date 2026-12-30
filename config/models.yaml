@@ -1,0 +1,122 @@
+# Page « Quel modèle ? »
+#
+# Le classement vient chaque jour de l'API gratuite d'Artificial Analysis
+# (https://artificialanalysis.ai/, citation obligatoire). Clé : secret GitHub AA_API_KEY.
+# Ce fichier ne contient que ce que l'API ne donne pas.
+
+top_count: 15            # modèles affichés dans le grand classement
+alert_top: 10            # alerte quand un nouveau modèle entre dans ce top
+max_alerts_per_run: 2
+
+# Où essayer les modèles de chaque éditeur. La clé est cherchée dans le nom de
+# l'éditeur renvoyé par l'API (sans tenir compte des majuscules).
+access:
+  openai:
+    app: ChatGPT
+    url: https://chatgpt.com/
+    free: "Offre gratuite limitée (souvent une version allégée du modèle)"
+  anthropic:
+    app: Claude
+    url: https://claude.ai/
+    free: "Offre gratuite limitée"
+  google:
+    app: Gemini
+    url: https://gemini.google.com/
+    free: "Gratuit dans l'appli Gemini et Google AI Studio, avec limites"
+  xai:
+    app: Grok
+    url: https://grok.com/
+    free: "Offre gratuite limitée"
+  deepseek:
+    app: DeepSeek Chat
+    url: https://chat.deepseek.com/
+    free: "Gratuit"
+  kimi:
+    app: Kimi
+    url: https://www.kimi.com/
+    free: "Gratuit avec limites"
+  moonshot:
+    app: Kimi
+    url: https://www.kimi.com/
+    free: "Gratuit avec limites"
+  alibaba:
+    app: Qwen Chat
+    url: https://chat.qwen.ai/
+    free: "Gratuit"
+  mistral:
+    app: Le Chat
+    url: https://chat.mistral.ai/
+    free: "Offre gratuite limitée"
+  meta:
+    app: Meta AI
+    url: https://www.meta.ai/
+    free: "Gratuit"
+  z.ai:
+    app: Z.ai Chat
+    url: https://chat.z.ai/
+    free: "Gratuit"
+  z ai:
+    app: Z.ai Chat
+    url: https://chat.z.ai/
+    free: "Gratuit"
+  zhipu:
+    app: Z.ai Chat
+    url: https://chat.z.ai/
+    free: "Gratuit"
+  minimax:
+    app: MiniMax
+    url: https://chat.minimax.io/
+    free: "Gratuit avec limites"
+  amazon:
+    app: Amazon Bedrock
+    url: https://aws.amazon.com/bedrock/
+    free: "Pas d'appli grand public : via le cloud AWS (payant)"
+  microsoft:
+    app: Copilot
+    url: https://copilot.microsoft.com/
+    free: "Gratuit avec limites"
+
+# Familles de modèles à poids ouverts (téléchargeables, utilisables chez soi ou
+# chez n'importe quel hébergeur). L'API gratuite ne le précise pas : on reconnaît
+# ces familles à leur nom.
+open_weight_patterns:
+  - gpt-oss
+  - gemma
+  - llama
+  - qwen
+  - deepseek
+  - kimi
+  - glm
+  - minimax
+  - nemotron
+  - olmo
+  - phi-
+  - hunyuan
+  - hy4
+  - mistral small
+  - mistral medium 3
+  - magistral small
+  - devstral
+  - ministral
+
+# Exceptions : modèles de ces familles qui ne sont PAS ouverts.
+closed_patterns:
+  - qwen max
+  - qwen-max
+  - qwen3 max
+  - qwen3-max
+  - qwen plus
+  - qwen-plus
+  - qwen4 max
+  - qwen4-max
+  - qwen4 plus
+  - qwen4-plus
+
+# Indices par domaine (API gratuite) → libellé affiché.
+domains:
+  artificial_analysis_engineering_index: "Ingénierie"
+  artificial_analysis_legal_index: "Droit"
+  artificial_analysis_healthcare_and_medical_index: "Santé et médecine"
+  artificial_analysis_finance_and_accounting_index: "Finance et comptabilité"
+  artificial_analysis_economics_index: "Économie"
+  artificial_analysis_strategy_and_ops_index: "Stratégie et opérations"

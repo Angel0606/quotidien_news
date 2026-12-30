@@ -52,9 +52,25 @@
       <p class="muted">Aucun lancement détecté cette semaine.</p>
     {% endif %}
 
-    <h2 class="section-label">Quel agent choisir ?</h2>
-    <p class="side-text">Le tableau des agents par usage, gratuits ou payants, avec ce qu'en disent les sondages développeurs et les classements.</p>
-    <p><a class="more" href="agents.html">Voir le tableau →</a></p>
+    <h2 class="section-label">Les modèles les plus performants</h2>
+    {% if models.available %}
+      <ol class="mini-rank">
+        {% for m in models.top[:5] %}
+          <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · indice {{ m.index | num }}</span></li>
+        {% endfor %}
+      </ol>
+      <p><a class="more" href="modeles.html">Tout le classement, mis à jour chaque jour →</a></p>
+    {% else %}
+      <p><a class="more" href="modeles.html">Quel modèle choisir ? →</a></p>
+    {% endif %}
+
+    <h2 class="section-label">Prompting</h2>
+    {% if sheet %}
+      {{ edition_link(sheet, root) }}
+    {% else %}
+      <p class="side-text">Les bases pour bien écrire ses prompts, et chaque semaine les techniques qui marchent.</p>
+    {% endif %}
+    <p><a class="more" href="prompting.html">La page Prompting →</a></p>
   </aside>
 </div>
 

@@ -1,0 +1,81 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import sources_line %}
+{% block title %}{{ edition.content.titre }} · Fiche prompting{% endblock %}
+{% block content %}
+{% set c = edition.content %}
+{% set arts = edition.articles %}
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <a href="{{ root }}index.html">Accueil</a> › <a href="{{ root }}prompting.html">Prompting</a> › <span>{{ edition.label }}</span>
+</nav>
+
+<header class="article-head">
+  <p class="kicker">Fiche prompting · {{ edition.label }}</p>
+  <h1>{{ c.titre }}</h1>
+  {% if c.chapo %}<p class="chapo">{{ c.chapo }}</p>{% endif %}
+  <p class="meta">{{ edition.minutes }} min de lecture · {{ edition.sources | length }} sources{% if edition.llm and edition.model %} · rédigé par {{ edition.model }}{% endif %}</p>
+</header>
+
+{% if not edition.llm %}
+  <p class="notice">Fiche automatique : la rédaction par IA n'a pas pu se faire à temps. La version rédigée remplacera cette page au prochain passage.</p>
+{% endif %}
+
+{% if c.techniques %}
+  <section class="rubrique" id="techniques">
+    <h2 class="rubrique-title"><span aria-hidden="true">✍️</span> Techniques à essayer</h2>
+    {% for t in c.techniques %}
+      <article class="story">
+        <h3>{{ t.nom }}</h3>
+        {% if t.quand %}<p><strong>Quand l'utiliser :</strong> {{ t.quand }}</p>{% endif %}
+        {% if t.exemple %}
+          <p class="points-title">Exemple à copier :</p>
+          <pre class="prompt">{{ t.exemple }}</pre>
+        {% endif %}
+        {% if t.pourquoi %}<p class="why"><strong>Pourquoi ça marche.</strong> {{ t.pourquoi }}</p>{% endif %}
+        {{ sources_line(t.articles, arts, "d'après") }}
+      </article>
+    {% endfor %}
+  </section>
+{% endif %}
+
+{% if c.nouveautes %}
+  <section class="rubrique" id="nouveautes">
+    <h2 class="rubrique-title"><span aria-hidden="true">🆕</span> Ce qui a changé cette semaine</h2>
+    <ul class="brief">
+      {% for n in c.nouveautes %}
+        <li>
+          <a class="brief-title" href="{{ arts[n.articles[0]].link }}" target="_blank" rel="noopener">{{ n.titre }}</a>
+          <span class="brief-text">{{ n.texte }}</span>
+          {{ sources_line(n.articles, arts, "—") }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if c.a_eviter %}
+  <section class="rubrique" id="a-eviter">
+    <h2 class="rubrique-title"><span aria-hidden="true">⚠️</span> À éviter</h2>
+    <ul class="brief">
+      {% for e in c.a_eviter %}
+        <li><span class="brief-text">{{ e.texte }}</span> {{ sources_line(e.articles, arts, "—") }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="sources" id="sources">
+  <h2>Sources</h2>
+  <ol>
+    {% for a in edition.sources %}
+      <li><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a> <span class="muted">· {{ a.publisher }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Fiches">
+  {% if older %}<a href="{{ root }}{{ older.url }}">← Fiche précédente<span>{{ older.short_label }}</span></a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a class="next" href="{{ root }}{{ newer.url }}">Fiche suivante →<span>{{ newer.short_label }}</span></a>{% endif %}
+</nav>
+<p class="back"><a href="#contenu">↑ Retour en haut</a> · <a href="{{ root }}prompting.html">Prompting</a> · <a href="{{ root }}index.html">Accueil</a></p>
+{% endblock %}

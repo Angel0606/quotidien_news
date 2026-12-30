@@ -3,7 +3,7 @@
 # Champs :
 #   name      nom affiché
 #   url       adresse du flux RSS / Atom
-#   category  officiel | actu | communaute | sondage   (défaut : actu)
+#   category  officiel | actu | communaute | sondage | prompting   (défaut : actu)
 #   weight    importance dans le score (défaut : 1). Éditeurs officiels : 3,
 #             grands médias tech : 2, recherches Google News (médias très variés) : 0
 #   filter    "ai" = ne garder que les articles qui parlent d'IA (blogs généralistes)
@@ -127,4 +127,27 @@ sources:
     weight: 0
     url: https://news.google.com/rss/search?q=(%22AI+agent%22+OR+%22coding+agent%22)+(benchmark+OR+leaderboard)+when:7d&hl=en-US&gl=US&ceid=US:en
     category: sondage
+    summary: false
+
+  # --- Prompting : bien écrire ses prompts ------------------------------------
+  - name: Simon Willison (prompt engineering)
+    url: https://simonwillison.net/tags/prompt-engineering.atom
+    category: prompting
+    weight: 2
+
+  - name: DEV Community (#promptengineering)
+    url: https://dev.to/feed/tag/promptengineering
+    category: prompting
+    weight: 0
+
+  - name: Prompting (Google News)
+    url: https://news.google.com/rss/search?q=%22prompt+engineering%22+OR+%22context+engineering%22+OR+%22prompting+tips%22+when:7d&hl=en-US&gl=US&ceid=US:en
+    category: prompting
+    weight: 0
+    summary: false
+
+  - name: Prompts en français (Google News)
+    url: https://news.google.com/rss/search?q=prompt+(IA+OR+ChatGPT+OR+Claude+OR+Gemini)+(astuces+OR+conseils+OR+m%C3%A9thode)+when:14d&hl=fr&gl=FR&ceid=FR:fr
+    category: prompting
+    weight: 0
     summary: false

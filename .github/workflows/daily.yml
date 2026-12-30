@@ -46,6 +46,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Un push de config régénère le site sans renvoyer d'alertes.
           NO_NOTIFY: ${{ github.event_name == 'push' && '--no-notify' || '' }}

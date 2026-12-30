@@ -1,0 +1,199 @@
+{
+ "kind": "prompting",
+ "key": "2026-S52",
+ "generated_at": "2026-12-30T08:15:35+00:00",
+ "week_start": "2026-12-21",
+ "week_end": "2026-12-27",
+ "llm": true,
+ "model": "gemini-3.5-flash",
+ "content": {
+  "titre": "Améliorer ses réponses IA grâce à des prompts plus précis et structurés",
+  "chapo": "Cette semaine, plusieurs guides et conseils d'experts rappellent l'importance de bien formuler ses demandes pour éviter les réponses trop verbeuses ou hors sujet. De Google aux juges britanniques, les acteurs incitent à affiner les instructions pour maximiser l'efficacité de l'IA.",
+  "nouveautes": [
+   {
+    "titre": "Google répertorie ses meilleures astuces de l'année",
+    "texte": "Google a publié un bilan de ses 70 conseils et prompts les plus utiles pour 2026. L'objectif est d'aider les utilisateurs à exploiter au mieux les capacités des modèles d'IA au quotidien.",
+    "articles": [
+     "7bf8937b38a7eda9",
+     "3dd2db115bbf0ee4"
+    ]
+   },
+   {
+    "titre": "Un juge britannique recommande de meilleurs prompts face aux dérives textuelles",
+    "texte": "Confronté à une accumulation de textes générés par IA, un juge du Royaume-Uni suggère d'adapter ses instructions. Il recommande notamment d'éviter les américanismes et d'empêcher les modèles de produire trop de mots trop rapidement.",
+    "articles": [
+     "a22e85875d454a88"
+    ]
+   },
+   {
+    "titre": "Les fondamentaux de la formulation de requêtes rappelés par Cisco",
+    "texte": "Cisco propose un rappel sur les bases de la formulation des prompts. L'article détaille les méthodes essentielles pour obtenir de meilleures réponses de la part des outils d'IA générative.",
+    "articles": [
+     "d54619f112d52c66"
+    ]
+   }
+  ],
+  "techniques": [
+   {
+    "nom": "Incitation au débat d'idées",
+    "quand": "À utiliser pour tester la solidité d'une réflexion auprès d'un modèle avancé.",
+    "exemple": "Voici mon analyse de la situation. Si tu penses que mon raisonnement tient la route, défends-le et donne-moi les meilleurs arguments.",
+    "pourquoi": "Cela pousse l'IA à valider et renforcer l'argumentation proposée plutôt que de donner une réponse générique.",
+    "articles": [
+     "0e8deebdf10821f8"
+    ]
+   },
+   {
+    "nom": "Recadrage du style et du vocabulaire",
+    "quand": "À utiliser lorsque l'on souhaite un texte concis et adapté à sa région académique ou professionnelle.",
+    "exemple": "Rédige une synthèse concise du document suivant. Évite les américanismes et ne dépasse pas 200 mots.",
+    "pourquoi": "Cela limite la tendance naturelle des modèles à générer du contenu verbeux ou comportant des expressions inadaptées.",
+    "articles": [
+     "a22e85875d454a88"
+    ]
+   }
+  ],
+  "a_eviter": [
+   {
+    "texte": "Évitez de soumettre des prompts imprécis qui laissent l'IA produire un volume de texte trop important et inutile sans cadrage de style.",
+    "articles": [
+     "a22e85875d454a88"
+    ]
+   }
+  ]
+ },
+ "articles": {
+  "7bf8937b38a7eda9": {
+   "title": "70 of our most helpful tips and prompts of 2026",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+   "publisher": "Google (blog IA)",
+   "published": "2026-12-21T16:00:00+00:00",
+   "category": "officiel",
+   "summary": "Animated 2026 roundup banner cycling “Tips for” headlines across nine topics beside matching 3D everyday objects.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "a22e85875d454a88": {
+   "title": "\"Avoid Americanisms\": Drowning in AI complaints, UK judge suggests better prompts",
+   "link": "https://arstechnica.com/ai/2026/12/avoid-americanisms-drowning-in-ai-complaints-uk-judge-suggests-better-prompts/",
+   "publisher": "Ars Technica",
+   "published": "2026-12-23T18:30:32+00:00",
+   "category": "actu",
+   "summary": "Without good prompts, AI writes too many words too quickly.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "3dd2db115bbf0ee4": {
+   "title": "Google partage ses 70 meilleures astuces de 2026 : voici celles qui changent vraiment le quotidien",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPMnMyUjNmWGZCZ3lvNC1zYnA3RjdBWkkyXzdwTVZ1RmdCSTM2NHJWbDBNWVE3YzdUa1JSUWZzamQwWktMeTJab2syaEM0Yk5lSG5RTUFMdVhMQ3NJVm5MOUpVdkNZN3ZGMFNlaV95ODZ5aTBZVE8zX01nT1ZqS2tEcVhiSWhWUkhoVVFXYTZqcEFqajZpQ0RuM0lEU3BXa1lDaDNSMXJ1STNCYmFFbHhBaDZuMk1WVmZvcTR0MHZueGhNSFh4RWtCZEpmVFk5RURSak1Famp0aVliTXplYlR1V1NQOHRDdFRQYUE?oc=5",
+   "publisher": "Les Numériques",
+   "published": "2026-12-25T16:15:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "0e8deebdf10821f8": {
+   "title": "« Si ton raisonnement tient la route, défends-le » : voici les astuces pour bien utiliser GPT-6.3 Astra et Claude Opus 5.6",
+   "link": "https://news.google.com/rss/articles/CBMitwJBVV95cUxQUTdQWjRfQjFvRnNUVmQtbnV3X2E2aU1KMnhuQ0xyY2wtRExlMk1fdG1OQnBQNEtDdVo3UE81bUhxQWJoRGxWbTZsazMyYloxVWpMT1N0cGo0bFNndWMzazJVa2tWbVAxUGhNSVN1R1QxeVF0cG1XZnpwWGN6Mlk3YnFDX2Q2dm9vMDhsSnJ6aVBYQTZ2SjBFdHJuLVZ2MjRHa2p1SmpCYnh1ZExHSmJZdDlsdENMZlFhSndKWGVHOE5MQnRRWWlFcnpkN1ozU2xySy1wNW51aFVTTjllbEVhOVZucE1HaXhUZkQySEp0S3B3bUloSEZYS0MwMHRiSGpuNFRRZUNPTVZZMU5sMU90ZF80VnV2cURMd3lBTElVNzVXZjRkYV9DOTJaLUd6QXc3NEFneVJjWQ?oc=5",
+   "publisher": "Frandroid",
+   "published": "2026-12-25T10:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "7030c378f778526b": {
+   "title": "10 AI Prompting Tips That Improve ChatGPT, Claude, and Gemini Results",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPelZNNHRIaHI2bGFDRVp4cU9BQXBqOWlFQkhiUVJiVG9tSDRlVDFreV9jWWVPaVg2X20wVzhLbkVFUEdxeUt2eGU4a1BSRzgzZzlSVXBON2sxcHk1VW1VOERCY28zN1Y0Wk1LcG5TN1FlSWxGdmxCY1dfVUlYWjZ6aTktX1ZUam42MUNtTXNDQUo2WUItN1dYTjZ3Yw?oc=5",
+   "publisher": "TechRepublic",
+   "published": "2026-12-25T08:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "a0115fe71eb1b16a": {
+   "title": "Plus de 20 prompts de Noël ChatGPT pour faire briller vos photos",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOQUc5S2JBeFBjMTBsQ2UxR1Nnc0xLXzRiTW5DSXRZc3EzVTdWMlg5V05IUlR2VDRZb2tkX21TeE9TMDVqVU4xMXpSdGR4UmtUOGpwX3JkWGxZQmxqa1RMNmFDN29hME1EQjVFVjV3djZZcUlldEtYNFBJS3JscTA4Tll6bkk?oc=5",
+   "publisher": "www.perfectcorp.com",
+   "published": "2026-12-24T08:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "1fba2306fae02e68": {
+   "title": "Les 4 meilleurs prompts Google Gemini pour établir son budget",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZkFnOG5KVzRpekVtZEplRUdiQUVWc0MwVUdmcnNRSV9zQnMxWjVjSG8wVERTSllPQThkdC16ZU45S0NCbjd0MkhRdVR5YkpyU09VRmVJbkwxMFJHLW5kZ3J6QzVUd3FieVJ0QS1iNXY3SldRek5oT2Z4S1hmQWJqM3ZzZ0dWWnhXcGJxZFd4eHlRTjQtenM0UjQ3RmxPWndjZnl3b040Y1p4aEQxZFpuaGlDTk5ZUQ?oc=5",
+   "publisher": "eWeek",
+   "published": "2026-12-23T08:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "815d15b12f73b8a9": {
+   "title": "Photo de Noël IA : comment suivre la tendance, avec 10 prompts ChatGPT testés",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5RS2NaZ1gxRVVVLTFlLVFkZFJvVTBNdUJJNFRKekw2UnYzRUJsVFRUOVgwUThqV3dsVTZFdnJZMEpZWC1DVHhlcldsbkhlZw?oc=5",
+   "publisher": "Fello AI",
+   "published": "2026-12-21T08:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d54619f112d52c66": {
+   "title": "Day 6: Prompt Engineering Basics: How to Get Better Answers from Generative AI",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBPMFVsenlZUGVxNHBKcG9KWE44TGxOUVRaeTF2T0lVRU8xNkNpb3UtNXBLbjA5cldHLS15dGluaGFfREZmMWFYWDhPbk9yQWJha3YzQzFMSnppRDNPUnowM1RHaGZROGxrQk5GNnhjZWw?oc=5",
+   "publisher": "Cisco Blogs",
+   "published": "2026-12-26T16:30:24+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "f72111a20f45a452": {
+   "title": "Forget prompt engineering, this new AI job is the next big thing",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxObTdHdjBBWGVQaEg2ODNCcW0weU9GWm1lQkU0QjRnZEQwOWxTbHVCY2pKb1FOcjZFa0pwaXpKV0lKelppb29NREdDbV90V21tamI5SHJIaEh6QlhWNmZpUlpwb0d0YmxoNkw3ZTQ0emJzWkIyUGNFa3BYdFVYVDlQNHh2dFJHTWEyNlFYSlp0OUVCUVFCeWN6N3hvQXVkU2V5dnE4aUJLWG5FSHlZdXhIbDBR?oc=5",
+   "publisher": "Telugu Times",
+   "published": "2026-12-25T14:37:14+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "04135fc602cfb681": {
+   "title": "Pinkmas : la tendance Noël rose 2026 et prompts IA pour l’essayer",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPZHZnelVTZERNUm1yd2dSNFE4aWRRZ0lNcVYtRHpaM1BCSjI3dHVDaHZEelNlRDlHQlJ2SEdnRGtvaGRlTDUzS0lqbmtFaHhCaWFfQmNOc0N4WWVJbVBOV2Rialgzb2dZTVVJdjdTcE94UV9yMEpJV2JZVU9PZE5EQVZ6R0hqaWdncnpyUG9Tb1o?oc=5",
+   "publisher": "www.perfectcorp.com",
+   "published": "2026-12-24T08:00:00+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "043877dbeac06077": {
+   "title": "Loop Engineering Explained: How It Differs from Prompt Engineering",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcEtuVVkwWGcwOVBPbGxoaDJwXzRickRlNTNab3RBRUFMMUtyN2pYTXJONjdTbzlLZ0h3eEU2YlBtckF1Skx2dFEtM0VrYXY5Ni1kc2UxbkVJR2d1bGNkOVdNSGF0anI4cTlnb0Z6M3pvc2ZEZWkwemxIa1Bjdy04VjFLWlNIaURxUTJCMnpOcVFDWmktcmZfcl9oTzkwYlB3ejlrMEpYTQ?oc=5",
+   "publisher": "Nasscom",
+   "published": "2026-12-23T18:22:09+00:00",
+   "category": "prompting",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  }
+ }
+}

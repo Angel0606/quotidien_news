@@ -26,6 +26,7 @@ RUBRIQUES = {
     "acteurs": ("🏢", "Les grands acteurs"),
     "securite": ("🔐", "Sécurité et dérives"),
     "recherche": ("🔬", "Recherche"),
+    "prompts": ("✍️", "Mieux utiliser l'IA : prompts et méthodes"),
     "bref": ("🗞", "En bref"),
 }
 
@@ -122,6 +123,8 @@ def _payload(a: dict[str, Any]) -> dict[str, Any]:
         item["lancement_agent"] = "nouvel agent" if a.get("new_agent") else f"mise à jour de {a.get('known')}"
     if a.get("survey"):
         item["sondage_ou_classement"] = True
+    if a.get("prompting"):
+        item["prompting"] = True
     if a.get("also"):
         item["repris_par"] = len(a["also"])
     return item
@@ -159,7 +162,7 @@ DIGEST_FORMAT = """Format de réponse (JSON) :
   "aujourdhui": [{"emoji": "un emoji", "texte": "une phrase courte"}],
   "rubriques": [
     {
-      "id": "agents | choisir | acteurs | securite | recherche | bref",
+      "id": "agents | choisir | acteurs | securite | recherche | prompts | bref",
       "sujets": [
         {
           "titre": "titre en français",
@@ -177,7 +180,7 @@ DIGEST_FORMAT = """Format de réponse (JSON) :
 Consignes :
 - 4 à 6 éléments dans "aujourdhui".
 - 6 à 10 sujets au total. Regroupe dans un même sujet les articles qui parlent de la même chose.
-- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "securite" = failles, dérives, régulation ; "recherche" = travaux scientifiques ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
+- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "securite" = failles, dérives, régulation ; "recherche" = travaux scientifiques ; "prompts" = conseils et méthodes pour mieux écrire ses prompts et mieux utiliser l'IA ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
 - "points" : 2 à 4 points, sauf dans "bref". Omets les rubriques vides.
 - "a_surveiller" : 0 à 3 choses annoncées pour les jours ou semaines à venir, seulement si les articles en parlent."""
 
@@ -195,6 +198,35 @@ Consignes :
 - "faits" : les 5 faits marquants, du plus important au moins important.
 - "agents" : tous les agents lancés ou mis à jour cette semaine (vide s'il n'y en a pas).
 - "sondages" : sondages, études et classements de la semaine (vide s'il n'y en a pas)."""
+
+
+PROMPTING_FORMAT = """Format de réponse (JSON) :
+{
+  "titre": "l'enseignement principal de la semaine, 80 caractères maximum",
+  "chapo": "2 phrases : ce qui a bougé cette semaine dans la façon de bien utiliser l'IA",
+  "nouveautes": [{"titre": "titre en français", "texte": "2 à 3 phrases", "articles": ["id"]}],
+  "techniques": [
+    {
+      "nom": "nom court de la technique",
+      "quand": "quand l'utiliser, en une phrase",
+      "exemple": "un exemple de prompt en français, prêt à copier",
+      "pourquoi": "pourquoi ça marche, en une phrase",
+      "articles": ["id"]
+    }
+  ],
+  "a_eviter": [{"texte": "une erreur courante et comment l'éviter", "articles": ["id"]}]
+}
+
+Consignes :
+- "nouveautes" : 2 à 5 nouveautés (nouveaux guides, études sur ce qui marche, changements de comportement des modèles).
+- "techniques" : 2 à 4 techniques tirées des articles. L'exemple de prompt est une illustration que tu écris toi-même, concrète et utile à un non-spécialiste.
+- "a_eviter" : 0 à 3 erreurs, seulement si les articles en parlent.
+- Ignore les articles sans conseil concret (publicités, listes de « 100 prompts magiques »)."""
+
+
+def prompting_prompt(articles: list[dict[str, Any]], key: str) -> str:
+    lines = "\n".join(json.dumps(_payload(a), ensure_ascii=False) for a in articles)
+    return f"Fiche prompting de la semaine {key}. Articles de la semaine sur l'art de bien utiliser l'IA :\n{lines}\n\n{PROMPTING_FORMAT}"
 
 
 def digest_prompt(articles: list[dict[str, Any]], day: date) -> str:
@@ -285,6 +317,40 @@ def normalize_review(raw: dict[str, Any], valid: set[str]) -> dict[str, Any]:
     return content
 
 
+def normalize_prompting(raw: dict[str, Any], valid: set[str]) -> dict[str, Any]:
+    def grounded(name: str) -> list[dict[str, Any]]:
+        return [e for e in (raw.get(name) or []) if isinstance(e, dict) and _ids(e.get("articles"), valid)]
+
+    content = {
+        "titre": _text(raw.get("titre"), 120),
+        "chapo": _text(raw.get("chapo"), 500),
+        "nouveautes": [
+            {"titre": _text(e.get("titre"), 160), "texte": _text(e.get("texte")), "articles": _ids(e.get("articles"), valid)}
+            for e in grounded("nouveautes")
+            if _text(e.get("titre"))
+        ][:5],
+        "techniques": [
+            {
+                "nom": _text(e.get("nom"), 100),
+                "quand": _text(e.get("quand"), 300),
+                "exemple": _text(e.get("exemple"), 1200),
+                "pourquoi": _text(e.get("pourquoi"), 300),
+                "articles": _ids(e.get("articles"), valid),
+            }
+            for e in grounded("techniques")
+            if _text(e.get("nom"))
+        ][:4],
+        "a_eviter": [
+            {"texte": _text(e.get("texte"), 400), "articles": _ids(e.get("articles"), valid)}
+            for e in grounded("a_eviter")
+            if _text(e.get("texte"))
+        ][:3],
+    }
+    if not content["titre"] or not (content["nouveautes"] or content["techniques"]):
+        raise LLMError("fiche incomplète")
+    return content
+
+
 # --- Éditions automatiques (sans IA) --------------------------------------------
 
 def fallback_digest(articles: list[dict[str, Any]]) -> dict[str, Any]:
@@ -320,6 +386,16 @@ def fallback_review(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "agents": [{"nom": a["title"], "texte": a["publisher"], "articles": [a["id"]]} for a in launches[:12]],
         "sondages": [{"texte": a["title"], "articles": [a["id"]]} for a in articles if a.get("survey")][:6],
         "tendance": "",
+    }
+
+
+def fallback_prompting(articles: list[dict[str, Any]]) -> dict[str, Any]:
+    return {
+        "titre": articles[0]["title"] if articles else "Semaine calme",
+        "chapo": "Fiche automatique : les articles de la semaine sur le prompting, en attendant la version rédigée.",
+        "nouveautes": [{"titre": a["title"], "texte": a.get("summary") or a["publisher"], "articles": [a["id"]]} for a in articles[:8]],
+        "techniques": [],
+        "a_eviter": [],
     }
 
 
@@ -387,7 +463,14 @@ def make_digest(
     return edition
 
 
-def make_review(
+WEEKLY = {
+    "review": ("revue", review_prompt, normalize_review, fallback_review, lambda a: True, 5),
+    "prompting": ("fiche prompting", prompting_prompt, normalize_prompting, fallback_prompting, lambda a: a.get("prompting"), 3),
+}
+
+
+def make_weekly(
+    kind: str,
     data: dict[str, Any],
     now: datetime,
     directory: Path,
@@ -395,35 +478,45 @@ def make_review(
     limit: int = 40,
     force: bool = False,
 ) -> dict[str, Any] | None:
-    """Crée la revue de la dernière semaine complète (lundi → dimanche)."""
-    last_week_day = paris_now(now).date() - timedelta(days=7)
-    key = week_key_of(last_week_day)
+    """Crée l'édition hebdomadaire (`review` ou `prompting`) de la dernière semaine complète."""
+    label, make_prompt, normalize, fallback, keep, minimum = WEEKLY[kind]
+    key = week_key_of(paris_now(now).date() - timedelta(days=7))
     if not _needs_edition(directory, key, llm, force):
         return None
 
     start, end = week_bounds(key)
-    pool = [a for a in data["articles"].values() if start <= datetime.fromisoformat(a["published"]) < end]
+    pool = [a for a in data["articles"].values() if keep(a) and start <= datetime.fromisoformat(a["published"]) < end]
     articles = select(pool, limit)
-    if len(articles) < 5:
+    if len(articles) < minimum:
         return None
 
     content, model = None, None
     if llm:
         try:
-            content = normalize_review(llm.chat_json(SYSTEM, review_prompt(articles, key)), {a["id"] for a in articles})
+            content = normalize(llm.chat_json(SYSTEM, make_prompt(articles, key)), {a["id"] for a in articles})
             model = llm.model
         except LLMError as exc:
-            print(f"  ! IA indisponible pour la revue : {exc}")
+            print(f"  ! IA indisponible pour la {label} : {exc}")
     edition = {
-        "kind": "review",
+        "kind": kind,
         "key": key,
         "generated_at": now.isoformat(timespec="seconds"),
         "week_start": start.date().isoformat(),
         "week_end": (end - timedelta(days=1)).date().isoformat(),
         "llm": content is not None,
         "model": model,
-        "content": content or fallback_review(articles),
+        "content": content or fallback(articles),
         "articles": _snapshot(articles),
     }
     save_edition(edition, directory)
     return edition
+
+
+def make_review(data, now, directory, llm, limit=40, force=False):
+    """Revue de la dernière semaine complète (lundi → dimanche)."""
+    return make_weekly("review", data, now, directory, llm, limit, force)
+
+
+def make_prompting(data, now, directory, llm, limit=30, force=False):
+    """Fiche prompting de la dernière semaine complète."""
+    return make_weekly("prompting", data, now, directory, llm, limit, force)
