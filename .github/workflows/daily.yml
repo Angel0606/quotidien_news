@@ -47,6 +47,10 @@ jobs:
       episode: ${{ steps.run.outputs.episode }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # Un passage mis en attente doit partir des données du passage précédent,
+          # pas de l'état du dépôt au moment où il a été demandé (sinon : conflit).
+          ref: main
 
       - uses: actions/setup-python@v7
         with:
