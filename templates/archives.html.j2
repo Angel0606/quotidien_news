@@ -1,0 +1,22 @@
+{% extends "base.html.j2" %}
+{% block title %}Archives · {{ site.title }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-head">
+    <h2>Archives</h2>
+    <p class="muted">Les 90 derniers jours, semaine par semaine</p>
+  </div>
+  {% if weeks %}
+    <ul class="weeks">
+      {% for key, count, launches in weeks %}
+        <li>
+          <a href="{{ key }}.html">{{ key | week_label }}</a>
+          <span class="muted">{{ count }} articles{% if launches %} · {{ launches }} lancement{{ 's' if launches > 1 }} d'agent{% endif %}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="empty">Pas encore d'archives.</p>
+  {% endif %}
+</section>
+{% endblock %}

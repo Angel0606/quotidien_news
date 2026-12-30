@@ -1,0 +1,206 @@
+# Tableau « Quel agent pour quel usage ? » et sondages de référence.
+#
+# - Ajouter un agent au tableau : nouvelle entrée dans `agents`.
+# - Un agent connu mais qu'on ne veut pas dans le tableau : l'ajouter à `known_names`
+#   (il ne sera plus signalé comme « nouvel agent », seulement comme mise à jour).
+# - `aliases` : autres noms sous lesquels l'agent apparaît dans les titres.
+# - prix : gratuit | freemium | payant | à l'usage
+
+updated: 2026-12-30
+
+usages:
+  - id: code-terminal
+    label: "Coder : grosses tâches dans le terminal"
+  - id: code-editeur
+    label: "Coder : dans l'éditeur ou sur GitHub"
+  - id: code-delegation
+    label: "Coder : tâches en parallèle, ticket complet"
+  - id: navigateur
+    label: "Agir sur des sites web"
+  - id: perso
+    label: "Assistant perso toujours actif"
+  - id: general
+    label: "Tâches générales confiées de A à Z"
+  - id: recherche
+    label: "Recherche avec sources citées"
+
+agents:
+  - name: Claude Code
+    vendor: Anthropic
+    usage: code-terminal
+    price: payant
+    evidence: "N°1 des deux sondages développeurs 2026 : Stack Overflow ~66 % des utilisateurs d'agents, JetBrains 39 % au travail."
+    source: https://www.agenticweeklyhq.com/posts/stack-overflow-2026-survey-ai-coding-agents-what-developers-use
+
+  - name: Cline
+    vendor: Open source
+    usage: code-terminal
+    price: gratuit
+    evidence: "Gratuit et open source, mais vous payez l'API du modèle. Stack Overflow 2026 : 4,5 %."
+    source: https://www.agenticweeklyhq.com/posts/stack-overflow-2026-survey-ai-coding-agents-what-developers-use
+
+  - name: GitHub Copilot
+    vendor: GitHub / Microsoft
+    usage: code-editeur
+    price: freemium
+    evidence: "N°2 : Stack Overflow 2026 ~59 %, JetBrains 2026 21 %. Offre Copilot Free."
+    source: https://www.syntior.com/updates/ai-coding-agents-developer-surveys-2026
+
+  - name: Cursor
+    vendor: Anysphere
+    usage: code-editeur
+    price: freemium
+    evidence: "Stack Overflow 2026 : 25,5 % des utilisateurs d'agents."
+    source: https://www.agenticweeklyhq.com/posts/stack-overflow-2026-survey-ai-coding-agents-what-developers-use
+
+  - name: Google Antigravity
+    aliases: [Antigravity]
+    vendor: Google
+    usage: code-editeur
+    price: freemium
+    evidence: "Offre gratuite ; plusieurs agents en arrière-plan avec un navigateur intégré."
+    source: https://en.wikipedia.org/wiki/Google_Antigravity
+
+  - name: OpenAI Codex
+    aliases: [Codex]
+    vendor: OpenAI
+    usage: code-delegation
+    price: payant
+    evidence: "N°3 : Stack Overflow 2026 ~30 %, JetBrains 2026 16 %. Fort pour l'exécution en parallèle dans le cloud."
+    source: https://www.syntior.com/updates/ai-coding-agents-developer-surveys-2026
+
+  - name: Devin
+    vendor: Cognition
+    usage: code-delegation
+    price: payant
+    evidence: "Pour déléguer un ticket entier. Stack Overflow 2026 : 2,9 %."
+    source: https://encore.dev/articles/best-ai-coding-agents
+
+  - name: Claude in Chrome
+    vendor: Anthropic
+    usage: navigateur
+    price: payant
+    evidence: "Cité comme meilleur agent navigateur pour agir sur des sites où vous êtes connecté (revue, pas un sondage)."
+    source: https://aibirdview.com/blog/best-ai-agents
+
+  - name: Gemini in Chrome
+    vendor: Google
+    usage: navigateur
+    price: freemium
+    evidence: "Recommandé pour les tâches sur des sites web (revue, pas un sondage)."
+    source: https://aibirdview.com/blog/best-ai-agents
+
+  - name: Perplexity Comet
+    aliases: [Comet]
+    vendor: Perplexity
+    usage: navigateur
+    price: gratuit
+    evidence: "Cité comme meilleur navigateur IA gratuit (revue, pas un sondage)."
+    source: https://aibirdview.com/blog/best-ai-agents
+
+  - name: Browser Use
+    vendor: Open source
+    usage: navigateur
+    price: à l'usage
+    evidence: "Pour les développeurs qui construisent leurs propres agents web ; paiement à l'usage."
+    source: https://aibirdview.com/blog/best-ai-agents
+
+  - name: Meta Muse
+    aliases: [Muse]
+    vendor: Meta
+    usage: perso
+    price: freemium
+    evidence: "Lancé le 8 sept. 2026, gratuit avec limite (Power 20 $, Maximum 100 $/mois). Disponible dans l'UE depuis le 7 déc. 2026."
+    source: https://www.tomsguide.com/ai/meta-muse-vs-chatgpt-dots-i-compared-the-new-ai-agents-and-theyre-not-as-similar-as-they-look
+
+  - name: OpenAI Dots
+    aliases: [Dots]
+    vendor: OpenAI
+    usage: perso
+    price: payant
+    evidence: "Lancé le 29 sept. 2026, inclus dans ChatGPT Plus (20 $/mois) et plus. Orienté travail."
+    source: https://www.macrumors.com/2026/09/29/openai-launches-dots/
+
+  - name: Gemini agent
+    aliases: [Gemini AI agent]
+    vendor: Google
+    usage: perso
+    price: gratuit
+    evidence: "Refonte du 14 déc. 2026 : appels, rendez-vous, achats. Gratuit, mais seulement aux USA, au Canada, en Australie et en Corée du Sud pour l'instant."
+    source: https://www.cnbc.com/2026/12/14/google-gemini-ai-agent-redesign.html
+
+  - name: ChatGPT Agent
+    vendor: OpenAI
+    usage: general
+    price: freemium
+    evidence: "Cité comme meilleur agent généraliste ; environ 3 tâches par mois en version gratuite (revues, pas un sondage)."
+    source: https://www.taskade.com/blog/best-ai-agents
+
+  - name: Manus
+    vendor: Manus
+    usage: general
+    price: freemium
+    evidence: "Le plus autonome selon les revues ; crédits gratuits chaque jour."
+    source: https://www.activepieces.com/blog/free-ai-agents-best-picks-and-their-limits-2026
+
+  - name: Perplexity
+    vendor: Perplexity
+    usage: recherche
+    price: freemium
+    evidence: "Cité comme référence pour la recherche avec sources (revue, pas un sondage)."
+    source: https://www.taskade.com/blog/best-ai-agents
+
+# Agents connus, hors tableau : jamais signalés comme « nouvel agent ».
+known_names:
+  - Windsurf
+  - Amazon Q
+  - Gemini CLI
+  - Jules
+  - Project Mariner
+  - Operator
+  - Microsoft Copilot
+  - Copilot Studio
+  - Claude Duet
+  - Skydive
+  - Deep Research
+
+# Sondages et études de référence.
+surveys:
+  - name: Stack Overflow Developer Survey 2026
+    when: "Publié en octobre 2026, environ 30 900 répondants"
+    finding: "Agents de code les plus utilisés : Claude Code ~66 %, GitHub Copilot ~59 %, OpenAI Codex ~30 %, Cursor 25,5 %. 73 % des utilisateurs d'agents s'en servent chaque jour."
+    next: "Édition 2027 attendue au second semestre 2027"
+    url: https://survey.stackoverflow.co/
+
+  - name: JetBrains State of Developer Ecosystem 2026
+    when: "Enquête de mai à juillet 2026, plus de 15 000 développeurs"
+    finding: "Au travail : Claude Code 39 %, GitHub Copilot 21 %, Codex 16 %. 90 % utilisent un agent au moins une fois par semaine."
+    next: "Édition 2027 attendue fin 2027"
+    url: https://www.jetbrains.com/lp/devecosystem/
+
+  - name: Stanford AI Index
+    when: "Rapport annuel, publié chaque printemps"
+    finding: "La référence sur l'état de l'IA : investissements, adoption, performances des modèles."
+    next: "Édition 2027 attendue vers avril 2027"
+    url: https://hai.stanford.edu/ai-index
+
+  - name: Pas de sondage fiable hors code
+    when: "Constat de décembre 2026"
+    finding: "Pour les agents perso, navigateur et généralistes, il n'existe que des revues de sites spécialisés, souvent contradictoires. Le tableau l'indique pour chaque agent."
+    next: ""
+    url: ""
+
+# Classements mis à jour en continu.
+leaderboards:
+  - name: Terminal-Bench
+    what: "Agents de code dans le terminal"
+    url: https://www.tbench.ai/
+  - name: SWE-bench
+    what: "Résolution de vrais tickets GitHub"
+    url: https://www.swebench.com/
+  - name: LMArena
+    what: "Votes à l'aveugle des utilisateurs entre modèles"
+    url: https://lmarena.ai/
+  - name: Artificial Analysis
+    what: "Qualité, vitesse et prix des modèles"
+    url: https://artificialanalysis.ai/

@@ -1,0 +1,130 @@
+# Sources surveillées chaque jour.
+#
+# Champs :
+#   name      nom affiché
+#   url       adresse du flux RSS / Atom
+#   category  officiel | actu | communaute | sondage   (défaut : actu)
+#   weight    importance dans le score (défaut : 1). Éditeurs officiels : 3,
+#             grands médias tech : 2, recherches Google News (médias très variés) : 0
+#   filter    "ai" = ne garder que les articles qui parlent d'IA (blogs généralistes)
+#   summary   false = ignorer le résumé (Google News ne fait que répéter le titre)
+#
+# Astuce : un site sans flux RSS peut être suivi via une recherche Google News :
+#   https://news.google.com/rss/search?q=<mots>+when:3d&hl=en-US&gl=US&ceid=US:en
+# Vérifier toutes les sources :  python -m quotidien check-sources
+
+sources:
+  # --- Éditeurs : annonces officielles -------------------------------------
+  - name: OpenAI
+    url: https://openai.com/news/rss.xml
+    category: officiel
+    weight: 3
+
+  - name: Google DeepMind
+    url: https://deepmind.google/blog/rss.xml
+    category: officiel
+    weight: 3
+
+  - name: Google (blog IA)
+    url: https://blog.google/technology/ai/rss/
+    category: officiel
+    weight: 3
+
+  - name: Mistral AI
+    url: https://mistral.ai/rss.xml
+    category: officiel
+    weight: 3
+
+  - name: GitHub (blog IA)
+    url: https://github.blog/ai-and-ml/feed/
+    category: officiel
+    weight: 3
+
+  - name: Hugging Face
+    url: https://huggingface.co/blog/feed.xml
+    category: officiel
+    weight: 2
+
+  - name: AWS (machine learning)
+    url: https://aws.amazon.com/blogs/machine-learning/feed/
+    category: officiel
+    weight: 1
+
+  # Éditeurs sans flux RSS officiel : suivis via Google News
+  - name: Anthropic (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=Anthropic+when:3d&hl=en-US&gl=US&ceid=US:en
+    summary: false
+
+  - name: Meta IA (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=%22Meta+AI%22+OR+%22Meta+Muse%22+when:3d&hl=en-US&gl=US&ceid=US:en
+    summary: false
+
+  - name: Microsoft Copilot (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=%22Microsoft+Copilot%22+agent+when:3d&hl=en-US&gl=US&ceid=US:en
+    summary: false
+
+  # --- Actu IA -------------------------------------------------------------
+  - name: TechCrunch
+    weight: 2
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
+
+  - name: The Verge
+    weight: 2
+    url: https://www.theverge.com/rss/ai-artificial-intelligence/index.xml
+
+  - name: MIT Technology Review
+    weight: 2
+    url: https://www.technologyreview.com/topic/artificial-intelligence/feed
+
+  - name: Ars Technica
+    weight: 2
+    url: https://arstechnica.com/ai/feed/
+
+  - name: Lancements d'agents (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=%22AI+agent%22+(launch+OR+launches+OR+unveils+OR+introduces)+when:2d&hl=en-US&gl=US&ceid=US:en
+    summary: false
+
+  - name: Agents IA en français (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=%22agent+IA%22+OR+%22agents+IA%22+when:3d&hl=fr&gl=FR&ceid=FR:fr
+    summary: false
+
+  # --- Communauté et experts -----------------------------------------------
+  - name: Hacker News (agents, 100+ points)
+    weight: 2
+    url: https://hnrss.org/newest?q=agent&points=100
+    category: communaute
+
+  - name: Simon Willison
+    url: https://simonwillison.net/atom/everything/
+    category: communaute
+
+  - name: Latent Space
+    url: https://www.latent.space/feed
+    category: communaute
+
+  # --- Sondages, études et classements --------------------------------------
+  - name: Stack Overflow (blog)
+    url: https://stackoverflow.blog/feed/
+    category: sondage
+    filter: ai
+
+  - name: JetBrains (blog IA)
+    url: https://blog.jetbrains.com/ai/feed/
+    category: sondage
+
+  - name: Sondages et études (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=(%22AI+agents%22+OR+%22AI+agent%22)+(survey+OR+poll+OR+study+OR+report)+when:7d&hl=en-US&gl=US&ceid=US:en
+    category: sondage
+    summary: false
+
+  - name: Classements (Google News)
+    weight: 0
+    url: https://news.google.com/rss/search?q=(%22AI+agent%22+OR+%22coding+agent%22)+(benchmark+OR+leaderboard)+when:7d&hl=en-US&gl=US&ceid=US:en
+    category: sondage
+    summary: false

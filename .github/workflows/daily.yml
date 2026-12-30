@@ -1,0 +1,73 @@
+name: Quotidien IA
+
+on:
+  schedule:
+    # Tous les jours à 6 h UTC = 7 h à Paris en hiver, 8 h en été.
+    # GitHub peut lancer la tâche avec quelques minutes de retard.
+    - cron: "0 6 * * *"
+  workflow_dispatch: {} # bouton « Run workflow » pour lancer à la main
+  push:
+    branches: [main]
+    paths: ["config/**", "templates/**", "static/**", "quotidien/**"]
+
+permissions:
+  contents: write # enregistrer data/articles.json
+  issues: write # tickets « À valider »
+  pages: write
+  id-token: write
+
+concurrency:
+  group: quotidien
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python -m pytest -q
+
+      - name: Collecter, détecter, alerter, générer le site
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Un push de config régénère le site sans renvoyer d'alertes.
+          NO_NOTIFY: ${{ github.event_name == 'push' && '--no-notify' || '' }}
+        run: python -m quotidien run $NO_NOTIFY
+
+      - name: Enregistrer l'historique
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          if git diff --staged --quiet; then
+            echo "Rien de nouveau."
+          else
+            git commit -m "Données du $(date -u +%F)"
+            git pull --rebase
+            git push
+          fi
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,117 @@
+"""Analyse des articles : score, lancement d'agent, nouvel agent, étiquettes."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from typing import Any
+
+
+def terms_pattern(terms: list[str]) -> re.Pattern[str]:
+    """Expression qui trouve un des termes en mot entier, sans tenir compte de la casse."""
+    cleaned = sorted({t.strip() for t in terms if t and t.strip()}, key=len, reverse=True)
+    if not cleaned:
+        return re.compile(r"(?!x)x")  # ne trouve jamais rien
+    body = "|".join(re.escape(t).replace(r"\ ", r"\s+") for t in cleaned)
+    return re.compile(rf"(?<!\w)(?:{body})(?!\w)", re.IGNORECASE)
+
+
+@dataclass
+class Rules:
+    launch: re.Pattern[str]
+    agent: re.Pattern[str]
+    exclude: re.Pattern[str]
+    survey: re.Pattern[str]
+    ai: re.Pattern[str]
+    major: re.Pattern[str]
+    tags: dict[str, re.Pattern[str]]
+    known: re.Pattern[str]
+    known_names: dict[str, str]  # nom en minuscules -> nom affiché
+    scoring: dict[str, int]
+
+    def is_ai(self, text: str) -> bool:
+        return bool(self.ai.search(text))
+
+
+def load_rules(keywords: dict[str, Any], agents: dict[str, Any]) -> Rules:
+    known_names: dict[str, str] = {}
+    for agent in agents.get("agents", []):
+        for name in [agent["name"], *agent.get("aliases", [])]:
+            known_names[name.lower()] = agent["name"]
+    for name in agents.get("known_names", []):
+        known_names.setdefault(name.lower(), name)
+
+    return Rules(
+        launch=terms_pattern(keywords.get("launch_terms", [])),
+        agent=terms_pattern(keywords.get("agent_terms", [])),
+        exclude=terms_pattern(keywords.get("exclude_terms", [])),
+        survey=terms_pattern(keywords.get("survey_terms", [])),
+        ai=terms_pattern(keywords.get("ai_terms", [])),
+        major=terms_pattern(keywords.get("major_players", [])),
+        tags={tag: terms_pattern(words) for tag, words in (keywords.get("tags") or {}).items()},
+        known=terms_pattern(list(known_names)),
+        known_names=known_names,
+        scoring={k: int(v) for k, v in (keywords.get("scoring") or {}).items()},
+    )
+
+
+def _known_name(rules: Rules, title: str) -> str | None:
+    match = rules.known.search(title)
+    if not match:
+        return None
+    key = re.sub(r"\s+", " ", match.group(0)).lower()
+    return rules.known_names.get(key, match.group(0))
+
+
+def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
+    title = article["title"]
+    summary = article.get("summary", "")
+    text = f"{title} {summary}"
+    s = rules.scoring
+
+    launch_title = bool(rules.launch.search(title))
+    launch_summary = not launch_title and bool(rules.launch.search(summary))
+    agent_title = bool(rules.agent.search(title))
+    agent_summary = not agent_title and bool(rules.agent.search(summary))
+    excluded = bool(rules.exclude.search(title))
+    major = bool(rules.major.search(title))
+    extra_sources = min(len(article.get("also", [])), s.get("max_extra_sources", 3))
+
+    score = (
+        article.get("weight", 1)
+        + s.get("launch_in_title", 3) * launch_title
+        + s.get("launch_in_summary", 1) * launch_summary
+        + s.get("agent_in_title", 3) * agent_title
+        + s.get("agent_in_summary", 1) * agent_summary
+        + s.get("major_player_in_title", 2) * major
+        + s.get("per_extra_source", 1) * extra_sources
+    )
+
+    launch = (
+        (launch_title or launch_summary)
+        and (agent_title or agent_summary)
+        and not excluded
+        and score >= s.get("launch_threshold", 7)
+    )
+    known = _known_name(rules, title)
+
+    return {
+        "score": score,
+        "launch": launch,
+        "new_agent": launch and known is None,
+        "known": known,
+        "survey": bool(rules.survey.search(title)) and rules.is_ai(text),
+        "tags": [tag for tag, pattern in rules.tags.items() if pattern.search(text)],
+    }
+
+
+def analyse_all(store: dict[str, Any], rules: Rules, sources: list[dict[str, Any]] | None = None) -> None:
+    """(Re)calcule l'analyse de tous les articles : un changement de règles
+    ou de poids des sources s'applique à tout l'historique."""
+    current = {src["name"]: src for src in sources or []}
+    for article in store["articles"].values():
+        src = current.get(article["source"])
+        if src:
+            article["weight"] = src["weight"]
+            article["category"] = src["category"]
+        article.update(analyse(article, rules))

@@ -1,0 +1,159 @@
+# Règles de détection. Les mots sont cherchés sans tenir compte des majuscules,
+# en mots entiers ("agent" ne trouve pas "agency").
+
+# Mots qui signalent un lancement.
+launch_terms:
+  - launch
+  - launches
+  - launched
+  - launching
+  - introducing
+  - introduces
+  - unveil
+  - unveils
+  - unveiled
+  - debut
+  - debuts
+  - releases
+  - released
+  - rolls out
+  - rolling out
+  - now available
+  - is here
+  - goes live
+  - announces
+  - overhauls
+  - revamps
+  - new agent
+  - new AI agent
+  - lance
+  - lancé
+  - lancement
+  - dévoile
+  - présente
+  - disponible
+  - nouvel agent
+  - nouveaux agents
+
+# Mots qui signalent qu'on parle d'un agent.
+agent_terms:
+  - agent
+  - agents
+  - agentic
+  - computer use
+  - computer-use
+  - AI assistant
+  - assistant IA
+  - autonomous
+  - autonome
+
+# Si le TITRE contient un de ces mots, ce n'est pas un lancement
+# (levée de fonds, procès, tutoriel…).
+exclude_terms:
+  - raises
+  - raised
+  - funding
+  - valuation
+  - lawsuit
+  - sues
+  - how to
+  - tutorial
+  - investigation
+  - levée
+  - lève
+  - procès
+  - tutoriel
+
+# Mots qui signalent un sondage, une étude ou un classement.
+survey_terms:
+  - survey
+  - surveys
+  - poll
+  - polls
+  - study
+  - AI Index
+  - leaderboard
+  - benchmark
+  - ranking
+  - rankings
+  - sondage
+  - étude
+  - enquête
+  - classement
+  - baromètre
+
+# Grands acteurs : bonus de score s'ils sont cités dans le titre
+# (pour faire ressortir les lancements qui comptent parmi les petites annonces).
+major_players:
+  - OpenAI
+  - ChatGPT
+  - Anthropic
+  - Claude
+  - Google
+  - Gemini
+  - DeepMind
+  - Meta
+  - Microsoft
+  - Copilot
+  - GitHub
+  - Apple
+  - Amazon
+  - AWS
+  - Nvidia
+  - Mistral
+  - DeepSeek
+  - Alibaba
+  - Qwen
+  - Samsung
+  - xAI
+  - Grok
+  - Perplexity
+  - Hugging Face
+
+# Pour les blogs généralistes (filter: ai) : l'article doit contenir un de ces mots.
+ai_terms:
+  - AI
+  - artificial intelligence
+  - LLM
+  - LLMs
+  - agent
+  - agents
+  - agentic
+  - Copilot
+  - Claude
+  - Gemini
+  - GPT
+  - ChatGPT
+  - IA
+  - intelligence artificielle
+
+# Étiquettes affichées sur les articles.
+tags:
+  code: [coding, code, developer, developers, IDE, terminal, pull request, programming, développeur, développeurs]
+  navigateur: [browser, browsers, Chrome, web browsing, computer use, navigateur]
+  perso: [personal, shopping, booking, errands, calendar, inbox, email, personnel, réservation]
+  recherche: [deep research, research, recherche]
+  open source: [open source, open-source, open weights, open-weight]
+  sécurité: [security, safety, vulnerability, incident, sécurité]
+
+# Calcul du score (plus il est haut, plus l'article remonte).
+scoring:
+  launch_in_title: 3
+  launch_in_summary: 1
+  agent_in_title: 3
+  agent_in_summary: 1
+  major_player_in_title: 2
+  per_extra_source: 1      # même info reprise par plusieurs sites
+  max_extra_sources: 3
+  launch_threshold: 7      # score minimum pour parler de « lancement d'agent »
+
+# Alertes téléphone (ntfy) et tickets GitHub.
+notify:
+  max_per_run: 5           # alertes maximum par jour
+  max_issues_per_run: 3    # tickets « À valider » maximum par jour
+  max_age_hours: 48        # ne pas alerter pour une info plus ancienne
+  notify_updates: false    # true = alerter aussi pour les mises à jour d'agents connus
+
+# Conservation
+retention_days: 90         # historique gardé dans data/articles.json
+fetch_max_age_days: 14     # ignorer les articles plus anciens à la collecte

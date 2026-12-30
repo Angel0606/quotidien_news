@@ -1,0 +1,21 @@
+{% macro article_card(a, ago, show_badge=True) %}
+<article class="card{% if a.new_agent %} is-new{% elif a.launch %} is-launch{% endif %}">
+  {% if show_badge and a.launch %}
+    {% if a.new_agent %}
+      <span class="badge badge-new">🆕 Nouvel agent</span>
+    {% else %}
+      <span class="badge badge-update">Mise à jour · {{ a.known }}</span>
+    {% endif %}
+  {% endif %}
+  <h3><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a></h3>
+  {% if a.summary %}<p class="summary">{{ a.summary }}</p>{% endif %}
+  <p class="meta">
+    <span class="publisher{% if a.category == 'officiel' %} official{% endif %}">{{ a.publisher }}</span>
+    <span title="{{ a.published | date_fr }}">{{ ago(a.published) }}</span>
+    {% if a.also %}
+      <span class="also" title="{% for o in a.also %}{{ o.publisher }}{% if not loop.last %}, {% endif %}{% endfor %}">+{{ a.also | length }} source{{ 's' if a.also | length > 1 }}</span>
+    {% endif %}
+    {% for tag in a.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+  </p>
+</article>
+{% endmacro %}

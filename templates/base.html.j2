@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ root }}style.css">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : lancements d'agents" href="{{ root }}feed.xml">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="{{ root }}index.html">
+        <span class="brand-mark" aria-hidden="true">🤖</span>
+        <span>
+          <strong>{{ site.title }}</strong>
+          <small>{{ site.subtitle }}</small>
+        </span>
+      </a>
+      <nav>
+        <a href="{{ root }}index.html#lancements">Lancements</a>
+        <a href="{{ root }}index.html#actu">Actu</a>
+        <a href="{{ root }}index.html#quel-agent">Quel agent ?</a>
+        <a href="{{ root }}index.html#sondages">Sondages</a>
+        <a href="{{ root }}archives/index.html">Archives</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="wrap foot">
+    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · <a href="{{ root }}feed.xml">Flux RSS des lancements</a></p>
+    <p class="muted">Généré automatiquement chaque matin. La détection des lancements repose sur des mots-clés : vérifiez avant de vous y fier.</p>
+  </footer>
+</body>
+</html>
