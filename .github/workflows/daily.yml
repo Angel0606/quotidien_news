@@ -5,6 +5,10 @@ on:
     # Tous les jours à 6 h UTC = 7 h à Paris en hiver, 8 h en été.
     # GitHub peut lancer la tâche avec quelques minutes de retard.
     - cron: "0 6 * * *"
+    # Rattrapages : si l'IA gratuite était saturée le matin, l'édition
+    # automatique est remplacée par la version rédigée (et la veille avance).
+    - cron: "0 10 * * *"
+    - cron: "0 14 * * *"
   workflow_dispatch: {} # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
@@ -23,6 +27,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
 
@@ -37,9 +42,10 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
-      - name: Collecter, détecter, alerter, générer le site
+      - name: Collecter, détecter, alerter, rédiger, générer le site
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Un push de config régénère le site sans renvoyer d'alertes.
           NO_NOTIFY: ${{ github.event_name == 'push' && '--no-notify' || '' }}
@@ -49,7 +55,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/articles.json
+          git add data/
           if git diff --staged --quiet; then
             echo "Rien de nouveau."
           else

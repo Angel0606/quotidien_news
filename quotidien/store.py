@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from collections import defaultdict
 from datetime import datetime, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -128,3 +129,17 @@ def prune(store: dict[str, Any], now: datetime, days: int) -> int:
         del store["articles"][aid]
     store["seen"] = {k: v for k, v in store["seen"].items() if datetime.fromisoformat(v) >= cutoff}
     return len(old)
+
+
+def ranked(articles: list[dict[str, Any]], per_source: int) -> list[dict[str, Any]]:
+    """Trie par score puis date, garde au plus `per_source` articles par source.
+    Les sources de poids 0 (recherches Google News, médias très variés) passent après les autres."""
+    ordered = sorted(articles, key=lambda a: (a.get("score", 0), a["published"]), reverse=True)
+    counts: dict[str, int] = defaultdict(int)
+    kept, fallback = [], []
+    for a in ordered:
+        if counts[a["source"]] >= per_source:
+            continue
+        counts[a["source"]] += 1
+        (kept if a.get("weight", 1) > 0 else fallback).append(a)
+    return kept + fallback

@@ -2,6 +2,8 @@
 
     python -m quotidien run            collecte + détection + alertes + site
     python -m quotidien run --no-notify   sans alertes (tests en local)
+    python -m quotidien run --no-llm   sans rédaction par IA (éditions automatiques)
+    python -m quotidien run --force-digest   réécrit l'édition du jour
     python -m quotidien build          régénère le site depuis l'historique
     python -m quotidien check-sources  vérifie que chaque flux répond
 """
@@ -13,8 +15,8 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import build, detect, fetch, notify, store
-from .config import DATA_FILE, SITE_DIR, load_sources, load_yaml
+from . import build, detect, digest, fetch, llm, notify, store
+from .config import DATA_FILE, DIGEST_DIR, REVIEW_DIR, SITE_DIR, load_sources, load_yaml
 
 
 def _configure_output() -> None:
@@ -73,7 +75,31 @@ def cmd_run(args: argparse.Namespace) -> int:
             print(f"Tickets GitHub ouverts : {notify.open_issues(data, now, notify_cfg, token, repo)}")
 
     store.save(data, DATA_FILE)
-    index = build.build_site(data, agents, site, SITE_DIR, now, source_count=len(sources))
+
+    if not args.no_editions:
+        llm_cfg = load_yaml("llm.yaml")
+        client = None if args.no_llm else llm.from_env(llm_cfg)
+        if client is None and not args.no_llm:
+            print("LLM_API_KEY absente : éditions automatiques, sans rédaction.")
+        edition = digest.make_digest(
+            data, now, DIGEST_DIR, client, int(llm_cfg.get("max_articles_digest", 30)), force=args.force_digest
+        )
+        if edition:
+            print(f"Digest du {edition['key']} : {'rédigé par ' + str(edition['model']) if edition['llm'] else 'automatique'}.")
+        review = digest.make_review(data, now, REVIEW_DIR, client, int(llm_cfg.get("max_articles_review", 40)))
+        if review:
+            print(f"Revue {review['key']} : {'rédigée par ' + str(review['model']) if review['llm'] else 'automatique'}.")
+
+    index = build.build_site(
+        data,
+        agents,
+        site,
+        SITE_DIR,
+        now,
+        source_count=len(sources),
+        digests=digest.load_editions(DIGEST_DIR),
+        reviews=digest.load_editions(REVIEW_DIR),
+    )
     print(f"Site généré : {index}")
     return exit_code
 
@@ -81,6 +107,9 @@ def cmd_run(args: argparse.Namespace) -> int:
 def cmd_build(args: argparse.Namespace) -> int:
     args.no_fetch = True
     args.no_notify = True
+    args.no_editions = True
+    args.no_llm = True
+    args.force_digest = False
     return cmd_run(args)
 
 
@@ -104,6 +133,9 @@ def main(argv: list[str] | None = None) -> int:
     run = sub.add_parser("run", help="collecte, détection, alertes et génération du site")
     run.add_argument("--no-notify", action="store_true", help="ne pas envoyer d'alerte ni ouvrir de ticket")
     run.add_argument("--no-fetch", action="store_true", help="ne pas collecter, utiliser l'historique")
+    run.add_argument("--no-llm", action="store_true", help="ne pas appeler l'IA (éditions automatiques)")
+    run.add_argument("--no-editions", action="store_true", help="ne créer ni digest ni revue")
+    run.add_argument("--force-digest", action="store_true", help="réécrire l'édition du jour")
     run.set_defaults(func=cmd_run)
 
     sub.add_parser("build", help="régénère le site depuis l'historique").set_defaults(func=cmd_build)

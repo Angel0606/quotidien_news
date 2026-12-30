@@ -60,16 +60,19 @@ def test_build_site(tmp_path):
     checker = _Checker()
     checker.feed(html)
     text = " ".join(checker.text)
-    assert "Acme unveils Nova" in text
-    assert "Nouvel agent" in text
-    assert "Claude Code" in text  # tableau des agents
-    assert "Stack Overflow Developer Survey 2026" in text
+    assert "premier digest" in text  # pas encore d'édition
 
-    assert (out / "style.css").exists()
-    assert (out / "archives" / "index.html").exists()
-    assert list((out / "archives").glob("2026-S53.html"))
+    veille = (out / "veille.html").read_text(encoding="utf-8")
+    assert "Acme unveils Nova" in veille
+    assert "Nouvel agent" in veille
+    agents = (out / "agents.html").read_text(encoding="utf-8")
+    assert "Claude Code" in agents  # tableau des agents
+    assert "Stack Overflow Developer Survey 2026" in agents
 
-    feed = feedparser.parse((out / "feed.xml").read_bytes())
+    for name in ["style.css", "archives.html", "archives/index.html", "archives/2026-S53.html"]:
+        assert (out / name).exists(), name
+
+    feed = feedparser.parse((out / "lancements.xml").read_bytes())
     assert not feed.bozo
     assert feed.entries[0].title.startswith("[Nouvel agent]")
 

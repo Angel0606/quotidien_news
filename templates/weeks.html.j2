@@ -1,11 +1,12 @@
 {% extends "base.html.j2" %}
-{% block title %}Archives · {{ site.title }}{% endblock %}
+{% block title %}Veille brute par semaine · {{ site.title }}{% endblock %}
+{% block main_class %}page page-wide{% endblock %}
 {% block content %}
 <section class="section">
-  <div class="section-head">
-    <h2>Archives</h2>
-    <p class="muted">Les 90 derniers jours, semaine par semaine</p>
-  </div>
+  <header class="page-head">
+    <h1>Veille brute par semaine</h1>
+    <p class="lede">Tous les articles collectés sur les 90 derniers jours · <a href="../archives.html">éditions rédigées</a></p>
+  </header>
   {% if weeks %}
     <ul class="weeks">
       {% for key, count, launches in weeks %}

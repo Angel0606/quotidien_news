@@ -1,0 +1,71 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import edition_link %}
+{% block main_class %}page page-wide{% endblock %}
+{% block content %}
+
+<header class="page-head">
+  <h1>Les agents IA, chaque matin</h1>
+  <p class="lede">Un digest rédigé chaque jour, une revue chaque semaine, et ce que disent les sondages sur quel agent utiliser · mis à jour le {{ updated }}</p>
+</header>
+
+<div class="home-grid">
+  <section class="lead">
+    {% if digest %}
+      <a class="lead-card" href="{{ digest.url }}">
+        <span class="kicker">Dernier digest · {{ digest.label }}</span>
+        <span class="lead-title">{{ digest.content.titre }}</span>
+        {% if digest.content.chapo %}<span class="lead-chapo">{{ digest.content.chapo }}</span>{% endif %}
+        <span class="meta">{{ digest.minutes }} min de lecture{% if not digest.llm %} · édition automatique{% endif %} · Lire l'édition →</span>
+      </a>
+      {% if digest.content.aujourdhui %}
+        <h2 class="section-label">Aujourd'hui</h2>
+        <ul class="today">
+          {% for item in digest.content.aujourdhui %}
+            <li><span class="emoji" aria-hidden="true">{{ item.emoji }}</span> {{ item.texte }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% else %}
+      <p class="empty">Le premier digest sera publié au prochain passage.</p>
+    {% endif %}
+  </section>
+
+  <aside class="side">
+    {% if review %}
+      <h2 class="section-label">Revue de la semaine</h2>
+      {{ edition_link(review, root) }}
+    {% endif %}
+
+    <h2 class="section-label">Lancements détectés cette semaine</h2>
+    {% if launches %}
+      <ul class="compact">
+        {% for a in launches %}
+          <li>
+            {% if a.new_agent %}<span class="badge badge-new">Nouveau</span>{% endif %}
+            <a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a>
+            <span class="meta">{{ a.publisher }} · {{ ago(a.published) }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+      <p><a class="more" href="veille.html#lancements">Tous les lancements →</a></p>
+    {% else %}
+      <p class="muted">Aucun lancement détecté cette semaine.</p>
+    {% endif %}
+
+    <h2 class="section-label">Quel agent choisir ?</h2>
+    <p class="side-text">Le tableau des agents par usage, gratuits ou payants, avec ce qu'en disent les sondages développeurs et les classements.</p>
+    <p><a class="more" href="agents.html">Voir le tableau →</a></p>
+  </aside>
+</div>
+
+{% if previous %}
+  <section class="section">
+    <h2 class="section-label">Éditions précédentes</h2>
+    <div class="edition-list">
+      {% for e in previous %}{{ edition_link(e, root) }}{% endfor %}
+    </div>
+    <p><a class="more" href="archives.html">Toutes les archives →</a></p>
+  </section>
+{% endif %}
+
+{% endblock %}

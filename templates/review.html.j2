@@ -1,0 +1,92 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import sources_line %}
+{% block title %}{{ edition.content.titre }} · Revue de la semaine{% endblock %}
+{% block content %}
+{% set c = edition.content %}
+{% set arts = edition.articles %}
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <a href="{{ root }}index.html">Accueil</a> › <a href="{{ root }}archives.html#revues">Revue de la semaine</a> › <span>{{ edition.label }}</span>
+</nav>
+
+<header class="article-head">
+  <p class="kicker">Revue de la semaine · {{ edition.label }}</p>
+  <h1>{{ c.titre }}</h1>
+  {% if c.chapo %}<p class="chapo">{{ c.chapo }}</p>{% endif %}
+  <p class="meta">{{ edition.minutes }} min de lecture · {{ edition.sources | length }} sources{% if edition.llm and edition.model %} · rédigé par {{ edition.model }}{% endif %}</p>
+</header>
+
+{% if not edition.llm %}
+  <p class="notice">Revue automatique : la rédaction par IA n'a pas pu se faire à temps. La version rédigée remplacera cette page au prochain passage.</p>
+{% endif %}
+
+<nav class="toc" aria-label="Sommaire">
+  <p class="toc-title">Sommaire</p>
+  <ol>
+    <li><a href="#faits">⭐ Les faits marquants</a></li>
+    {% if c.agents %}<li><a href="#agents">🆕 Les agents de la semaine</a></li>{% endif %}
+    {% if c.sondages %}<li><a href="#sondages">🧭 Sondages et classements</a></li>{% endif %}
+    {% if c.tendance %}<li><a href="#tendance">📈 La tendance</a></li>{% endif %}
+  </ol>
+</nav>
+
+<section class="rubrique" id="faits">
+  <h2 class="rubrique-title"><span aria-hidden="true">⭐</span> Les faits marquants</h2>
+  {% for f in c.faits %}
+    {% set first = arts[f.articles[0]] %}
+    <article class="story">
+      <h3><span class="rank">{{ loop.index }}.</span> <a href="{{ first.link }}" target="_blank" rel="noopener">{{ f.titre }}</a></h3>
+      <p>{{ f.texte }}</p>
+      {{ sources_line(f.articles, arts) }}
+    </article>
+  {% endfor %}
+</section>
+
+{% if c.agents %}
+  <section class="rubrique" id="agents">
+    <h2 class="rubrique-title"><span aria-hidden="true">🆕</span> Les agents de la semaine</h2>
+    <ul class="brief">
+      {% for a in c.agents %}
+        <li>
+          <a class="brief-title" href="{{ arts[a.articles[0]].link }}" target="_blank" rel="noopener">{{ a.nom }}</a>
+          <span class="brief-text">{{ a.texte }}</span>
+          {{ sources_line(a.articles, arts, "—") }}
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if c.sondages %}
+  <section class="rubrique" id="sondages">
+    <h2 class="rubrique-title"><span aria-hidden="true">🧭</span> Sondages et classements</h2>
+    <ul class="brief">
+      {% for s in c.sondages %}
+        <li><span class="brief-text">{{ s.texte }}</span> {{ sources_line(s.articles, arts, "—") }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% if c.tendance %}
+  <section class="rubrique" id="tendance">
+    <h2 class="rubrique-title"><span aria-hidden="true">📈</span> La tendance</h2>
+    <p class="tendance">{{ c.tendance }}</p>
+  </section>
+{% endif %}
+
+<section class="sources" id="sources">
+  <h2>Sources</h2>
+  <ol>
+    {% for a in edition.sources %}
+      <li><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a> <span class="muted">· {{ a.publisher }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Revues">
+  {% if older %}<a href="{{ root }}{{ older.url }}">← Revue précédente<span>{{ older.short_label }}</span></a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a class="next" href="{{ root }}{{ newer.url }}">Revue suivante →<span>{{ newer.short_label }}</span></a>{% endif %}
+</nav>
+<p class="back"><a href="#contenu">↑ Retour en haut</a> · <a href="{{ root }}archives.html#revues">Toutes les revues</a> · <a href="{{ root }}index.html">Accueil</a></p>
+{% endblock %}

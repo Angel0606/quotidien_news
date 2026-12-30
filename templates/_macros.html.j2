@@ -2,13 +2,13 @@
 <article class="card{% if a.new_agent %} is-new{% elif a.launch %} is-launch{% endif %}">
   {% if show_badge and a.launch %}
     {% if a.new_agent %}
-      <span class="badge badge-new">🆕 Nouvel agent</span>
+      <span class="badge badge-new">Nouvel agent</span>
     {% else %}
       <span class="badge badge-update">Mise à jour · {{ a.known }}</span>
     {% endif %}
   {% endif %}
   <h3><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a></h3>
-  {% if a.summary %}<p class="summary">{{ a.summary }}</p>{% endif %}
+  {% if a.summary %}<p class="card-summary">{{ a.summary }}</p>{% endif %}
   <p class="meta">
     <span class="publisher{% if a.category == 'officiel' %} official{% endif %}">{{ a.publisher }}</span>
     <span title="{{ a.published | date_fr }}">{{ ago(a.published) }}</span>
@@ -18,4 +18,21 @@
     {% for tag in a.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
   </p>
 </article>
+{% endmacro %}
+
+{# « selon Le Monde, TechCrunch » : liens vers les articles d'un sujet #}
+{% macro sources_line(ids, articles, prefix="selon") %}
+{% set found = [] %}
+{% for id in ids %}{% if id in articles %}{% set _ = found.append(articles[id]) %}{% endif %}{% endfor %}
+{% if found %}
+<p class="sources-line">{{ prefix }} {% for art in found %}<a href="{{ art.link }}" target="_blank" rel="noopener">{{ art.publisher }}</a>{% if not loop.last %}{{ ' et ' if loop.revindex == 2 else ', ' }}{% endif %}{% endfor %}</p>
+{% endif %}
+{% endmacro %}
+
+{% macro edition_link(e, root) %}
+<a class="edition-link" href="{{ root }}{{ e.url }}">
+  <span class="kicker">{{ e.kind_label }} · {{ e.short_label }}</span>
+  <span class="edition-title">{{ e.content.titre }}</span>
+  <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · édition automatique{% endif %}</span>
+</a>
 {% endmacro %}

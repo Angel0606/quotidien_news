@@ -9,7 +9,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
-DATA_FILE = ROOT / "data" / "articles.json"
+DATA_DIR = ROOT / "data"
+DATA_FILE = DATA_DIR / "articles.json"
+DIGEST_DIR = DATA_DIR / "digests"
+REVIEW_DIR = DATA_DIR / "reviews"
 SITE_DIR = ROOT / "site"
 TEMPLATES_DIR = ROOT / "templates"
 STATIC_DIR = ROOT / "static"

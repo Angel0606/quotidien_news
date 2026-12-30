@@ -1,0 +1,34 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import article_card %}
+{% block title %}Veille en direct · {{ site.title }}{% endblock %}
+{% block main_class %}page page-wide{% endblock %}
+{% block content %}
+
+<header class="page-head">
+  <h1>Veille en direct</h1>
+  <p class="lede">Tous les articles collectés automatiquement, avant rédaction. Lancements détectés par mots-clés : à vérifier.</p>
+</header>
+
+<section class="section" id="lancements">
+  <h2 class="section-label">Lancements d'agents · 7 derniers jours</h2>
+  {% if launches %}
+    <div class="grid">
+      {% for a in launches %}{{ article_card(a, ago) }}{% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">Aucun lancement d'agent détecté cette semaine.</p>
+  {% endif %}
+</section>
+
+<section class="section" id="actu">
+  <h2 class="section-label">Actu IA · dernières 48 h{% if news_total > news | length %} · {{ news | length }} sur {{ news_total }}{% endif %}</h2>
+  {% if news %}
+    <div class="list">
+      {% for a in news %}{{ article_card(a, ago) }}{% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">Rien de neuf ces dernières 48 heures.</p>
+  {% endif %}
+  <p><a class="more" href="archives/index.html">Toute la veille, semaine par semaine →</a></p>
+</section>
+{% endblock %}

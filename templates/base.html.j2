@@ -3,39 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}{{ site.title }}{% endblock %}</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
+  <title>{% block title %}{{ site.title }} · {{ site.subtitle }}{% endblock %}</title>
   <meta name="description" content="{{ site.description }}">
   <link rel="stylesheet" href="{{ root }}style.css">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : lancements d'agents" href="{{ root }}feed.xml">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : digests et revues" href="{{ root }}feed.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : lancements d'agents" href="{{ root }}lancements.xml">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239a3b2e'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23f7f4ee' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
 </head>
 <body>
-  <header class="top">
-    <div class="wrap top-inner">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="masthead">
+    <div class="masthead-inner">
       <a class="brand" href="{{ root }}index.html">
-        <span class="brand-mark" aria-hidden="true">🤖</span>
-        <span>
-          <strong>{{ site.title }}</strong>
-          <small>{{ site.subtitle }}</small>
-        </span>
+        <span class="brand-name">{{ site.title }}</span>
+        <span class="brand-tag">{{ site.subtitle }}</span>
       </a>
-      <nav>
-        <a href="{{ root }}index.html#lancements">Lancements</a>
-        <a href="{{ root }}index.html#actu">Actu</a>
-        <a href="{{ root }}index.html#quel-agent">Quel agent ?</a>
-        <a href="{{ root }}index.html#sondages">Sondages</a>
-        <a href="{{ root }}archives/index.html">Archives</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="{{ root }}digest.html"{% if page == 'digest' %} aria-current="page"{% endif %} title="Dernier digest (quotidien)">Digest du jour</a>
+        <a href="{{ root }}revue.html"{% if page == 'revue' %} aria-current="page"{% endif %} title="Revue de la semaine">Revue de la semaine</a>
+        <a href="{{ root }}agents.html"{% if page == 'agents' %} aria-current="page"{% endif %} title="Quel agent pour quel usage, sondages, classements">Quel agent ?</a>
+        <a href="{{ root }}veille.html"{% if page == 'veille' %} aria-current="page"{% endif %} title="Tous les articles collectés, en direct">Veille en direct</a>
+        <a href="{{ root }}archives.html"{% if page == 'archives' %} aria-current="page"{% endif %} title="Toutes les éditions">Archives</a>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
+  <main id="contenu" class="{% block main_class %}page{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 
-  <footer class="wrap foot">
-    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · <a href="{{ root }}feed.xml">Flux RSS des lancements</a></p>
-    <p class="muted">Généré automatiquement chaque matin. La détection des lancements repose sur des mots-clés : vérifiez avant de vous y fier.</p>
+  <footer class="footer">
+    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %}</p>
+    <p>Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a></p>
+    <p class="muted">Éditions rédigées automatiquement par une IA à partir des articles cités, sans vérification humaine. Les liens mènent aux sources d'origine : vérifiez avant de vous y fier.</p>
   </footer>
 </body>
 </html>

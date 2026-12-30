@@ -1,0 +1,548 @@
+{
+ "kind": "digest",
+ "key": "2026-12-30",
+ "generated_at": "2026-12-30T07:50:28+00:00",
+ "window_start": "2026-12-29T07:50:28+00:00",
+ "window_end": "2026-12-30T07:50:28+00:00",
+ "llm": true,
+ "model": "gemini-3.5-flash",
+ "content": {
+  "titre": "Déploiements massifs d'agents IA et nouveaux défis de sécurité",
+  "chapo": "Ce 30 décembre 2026 est marqué par l'arrivée de nouveaux agents IA d'entreprise chez Samsung, Meta et Alibaba. En parallèle, les questions de sécurité et la fiabilité des agents suscitent de vives inquiétudes.",
+  "aujourdhui": [
+   {
+    "emoji": "🤖",
+    "texte": "Samsung déploie SPICA, son tout premier agent IA interne."
+   },
+   {
+    "emoji": "🛒",
+    "texte": "Meta lance l'agent Muse pour les tâches du quotidien malgré des inquiétudes internes."
+   },
+   {
+    "emoji": "📊",
+    "texte": "Un nouvel agent d'Alibaba se distingue dans un classement de prise de décision."
+   },
+   {
+    "emoji": "🔌",
+    "texte": "Smartsheet s'intègre à l'agent Gemini de Google Cloud."
+   },
+   {
+    "emoji": "⚠️",
+    "texte": "Une étude révèle de graves failles de sécurité déclenchées par de simples liens brisés."
+   }
+  ],
+  "rubriques": [
+   {
+    "id": "agents",
+    "emoji": "🆕",
+    "label": "Agents : lancements et mises à jour",
+    "sujets": [
+     {
+      "titre": "Samsung déploie son agent IA interne nommé SPICA",
+      "articles": [
+       "b46570db37f0e4e7",
+       "8a72d9c3a853a7da",
+       "4c3e79ed55479ac6"
+      ],
+      "resume": "La division DX de Samsung Electronics a introduit SPICA, son tout premier agent IA conçu en interne. Cet outil est destiné à assister les employés dans leurs tâches professionnelles quotidiennes. Il marque une étape importante dans l'automatisation interne du géant de la technologie.",
+      "points": [
+       {
+        "label": "Usage interne",
+        "texte": "SPICA est réservé aux employés de Samsung pour optimiser les workflows."
+       },
+       {
+        "label": "Premier agent",
+        "texte": "Il s'agit du premier agent de travail développé en propre par la division DX."
+       }
+      ],
+      "pourquoi": "Cela montre la tendance des grandes entreprises à concevoir leurs propres agents IA sécurisés plutôt que de dépendre de solutions tierces."
+     },
+     {
+      "titre": "Meta lance l'agent Muse pour gérer la vie quotidienne",
+      "articles": [
+       "23857da38d3129f6",
+       "a8c5ce469a7f9cb7"
+      ],
+      "resume": "Meta a déployé une mise à jour majeure de son agent IA baptisé Muse. Cet assistant peut réserver des rendez-vous, faire des courses en ligne et suivre l'évolution du prix des billets d'avion à votre place. Le lancement survient toutefois sur fond d'inquiétudes internes concernant la confidentialité des données.",
+      "points": [
+       {
+        "label": "Tâches concrètes",
+        "texte": "Muse s'occupe de la réservation de vols, des courses et des rendez-vous."
+       },
+       {
+        "label": "Confidentialité",
+        "texte": "Des craintes ont été soulevées en interne chez Meta avant son déploiement."
+       }
+      ],
+      "pourquoi": "Si vous cherchez un agent pour automatiser vos démarches personnelles, Muse s'impose comme une option très complète, mais qui demande de lui confier de nombreuses données personnelles."
+     },
+     {
+      "titre": "Smartsheet s'associe à l'agent Gemini de Google Cloud",
+      "articles": [
+       "1125f498c62f620a"
+      ],
+      "resume": "Smartsheet a lancé un nouveau plugin spécialement conçu pour l'agent Gemini de Google Cloud. Cette mise à jour vise à connecter directement les outils d'organisation de Smartsheet avec la puissance d'action de l'agent d'IA de Google.",
+      "points": [
+       {
+        "label": "Interconnexion",
+        "texte": "Le plugin permet à l'agent Gemini d'interagir avec les données de Smartsheet."
+       },
+       {
+        "label": "Productivité",
+        "texte": "Il vise à automatiser la gestion de projet directement depuis l'écosystème Google."
+       }
+      ],
+      "pourquoi": "Une intégration utile si vous utilisez déjà Gemini et Smartsheet pour piloter vos projets au quotidien."
+     }
+    ]
+   },
+   {
+    "id": "choisir",
+    "emoji": "🧭",
+    "label": "Quel agent choisir ? Sondages, études, classements",
+    "sujets": [
+     {
+      "titre": "Alibaba s'impose sur les bancs d'essai de prise de décision",
+      "articles": [
+       "e20e8e6d2815b72c"
+      ],
+      "resume": "Un nouvel agent IA développé par Alibaba s'est hissé au sommet d'un classement mesurant les capacités de prise de décision. Cette performance interroge sur la capacité des acteurs chinois à rivaliser directement avec les leaders américains de l'IA.",
+      "points": [
+       {
+        "label": "Performance",
+        "texte": "L'agent domine les tests d'évaluation des choix logiques."
+       },
+       {
+        "label": "Concurrence",
+        "texte": "Alibaba remet en question la suprématie des modèles américains."
+       }
+      ],
+      "pourquoi": "Un indicateur précieux pour évaluer la pertinence des agents chinois pour les tâches complexes de planification."
+     },
+     {
+      "titre": "L'usage des agents IA s'intensifie dans le secteur financier au Royaume-Uni",
+      "articles": [
+       "c8c3ab2614e93634",
+       "43fcca649d23326f"
+      ],
+      "resume": "Selon une étude récente, 59 % des employés de la finance au Royaume-Uni utilisent un agent IA au moins une fois par semaine. Par ailleurs, un sondage de la FCA révèle que 12 % des sondés accepteraient de laisser un agent investir 100 £ sans valider chaque transaction manuellement.",
+      "points": [
+       {
+        "label": "Adoption élevée",
+        "texte": "La majorité des financiers britanniques travaillent déjà avec des agents."
+       },
+       {
+        "label": "Délégation financière",
+        "texte": "Une minorité de personnes est déjà prête à déléguer des choix d'investissement réels."
+       }
+      ],
+      "pourquoi": "Cela illustre l'augmentation de la confiance des utilisateurs envers l'autonomie des agents, y compris pour gérer de l'argent."
+     }
+    ]
+   },
+   {
+    "id": "securite",
+    "emoji": "🔐",
+    "label": "Sécurité et dérives",
+    "sujets": [
+     {
+      "titre": "De simples liens brisés peuvent faire dérailler les agents IA",
+      "articles": [
+       "5ad1a82a077a319a"
+      ],
+      "resume": "Une étude met en garde contre les vulnérabilités majeures des agents IA autonomes. Selon les chercheurs, la présence de liens Web cassés suffit à provoquer des dysfonctionnements graves dans 65 % des tests effectués.",
+      "points": [
+       {
+        "label": "Taux d'échec élevé",
+        "texte": "65 % des agents testés ont eu un comportement dangereux ou erratique."
+       },
+       {
+        "label": "Origine simple",
+        "texte": "Une simple erreur d'URL inaccessible suffit à perturber l'agent."
+       }
+      ],
+      "pourquoi": "Soyez prudent si vous laissez un agent naviguer seul sur le Web, car des erreurs de frappe ou des pages supprimées peuvent altérer ses résultats."
+     },
+     {
+      "titre": "AWS propose une solution d'identité sécurisée pour agents autonomes",
+      "articles": [
+       "d9df964af7d6142b"
+      ],
+      "resume": "Amazon Web Services a présenté une méthode basée sur Amazon Bedrock AgentCore pour gérer les accès des agents de programmation. Ces derniers fonctionnant souvent sans intervention humaine, la solution leur attribue une identité temporaire et révocable pour passer les authentifications en toute sécurité.",
+      "points": [
+       {
+        "label": "Sans humain",
+        "texte": "Permet aux agents d'exécuter du code sans validation manuelle par navigateur."
+       },
+       {
+        "label": "Sécurité renforcée",
+        "texte": "Utilise des identités machines éphémères basées sur le protocole OAuth 2.0."
+       }
+      ],
+      "pourquoi": "Cette technologie aide à résoudre le casse-tête de la sécurité et des identifiants quand un agent s'exécute en arrière-plan."
+     }
+    ]
+   },
+   {
+    "id": "bref",
+    "emoji": "🗞",
+    "label": "En bref",
+    "sujets": [
+     {
+      "titre": "Zenspark rejoint le programme Microsoft Agent 365",
+      "articles": [
+       "71a4a28cc77d3a55"
+      ],
+      "resume": "Zenspark s'associe au lancement de Microsoft Agent 365 pour viser le marché de l'IA d'entreprise.",
+      "points": [],
+      "pourquoi": ""
+     },
+     {
+      "titre": "Bob 2.0 : un agent de code axé sur la gouvernance d'entreprise",
+      "articles": [
+       "62099d361dbc700e"
+      ],
+      "resume": "Stack Overflow met en avant Bob 2.0, un agent développé par IBM intégrant la sécurité et la gouvernance dès sa conception.",
+      "points": [],
+      "pourquoi": ""
+     }
+    ]
+   }
+  ],
+  "a_surveiller": [
+   "Les premières actions de régulation sur l'IA par le Congrès américain à partir du 3 janvier."
+  ]
+ },
+ "articles": {
+  "23857da38d3129f6": {
+   "title": "Meta lance Muse : Cet agent IA réserve vos rendez-vous, fait vos courses et suit les prix des vols à votre place",
+   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OTWtmSlJCclBxYmJPUlRURjhEdHR2cE1QTVZpZTY4LW8xM0ZmRU1oVXQzaWpZdWRyanFDNVpjMXJfMHpfUUwzRDJEWWVUMnB6Qm42NUlyWFhQX2ZkVzRScU1OLVk2U2ZFWEFvNTI5V3d0ODg?oc=5",
+   "publisher": "Yahoo Actualités",
+   "published": "2026-12-29T10:53:43+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": false,
+   "survey": false
+  },
+  "e20e8e6d2815b72c": {
+   "title": "Alibaba's New AI Agent Tops Decision Benchmark: Can It Challenge US Rivals?",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRTJmM05WVjBUZ01nYTgwMkZTc0k5VGdFWlZta0tYMTdZbGtkaE1aRTh4cnVUOXdmQngxR3N1Y3VfNm53Q3I3b0ZBMXdCWlFtR1VRT1U4QVdQcTlLV2dleVVrMjJTNXNiTU5RQzZGVFIteFA1T2RDODBRQXRlMk82WTBjMDNEMnBNNFBLVFhXMWlhcWFKWjhqdWMyX3JQbXJWcGFV?oc=5",
+   "publisher": "Coinpaper",
+   "published": "2026-12-30T02:15:51+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": true
+  },
+  "b46570db37f0e4e7": {
+   "title": "Samsung Electronics Introduces In-House AI Agent \"SPICA\"",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1ZengxY0QzLTMyRXJsN3paZi10NXZUdUhWZ1FNWFF2MG1nVnJNWEhBcFZRVUtNbXhEb2lBVFh4X1FFNnh4dFFiYThoVEd2VUZiYk9HMHUtZ3JYSm9rYXdpd29n?oc=5",
+   "publisher": "재경일보",
+   "published": "2026-12-29T23:45:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": false
+  },
+  "8a72d9c3a853a7da": {
+   "title": "Samsung Electronics lance \"SPICA\", un agent IA dédié aux tâches professionnelles internes",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5CLWgxdVg5bmx2aHRFTmtRZHlsRVdqNHZ1RVpjSDc0RTctX2FOWUtYa2VlczJUdjJvdW5UcXNYUkNxRW5DMWx1STVsSFRMZ2dvZm5MTXVDZkFzT3d5bEFYYQ?oc=5",
+   "publisher": "재경일보",
+   "published": "2026-12-29T23:45:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": false
+  },
+  "1125f498c62f620a": {
+   "title": "Smartsheet Launches Plugin for Google Cloud’s Gemini Agent",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT0pBMEdXNHAwbms1YTNwb0hKY1pGemhkb0YtSndSU2p1bmxLbGw5SHZ1ZFZ6YjEwN1hjdVhGX2w4WExTdzg3LUJwTWh6em0zY3JINnp6YnJFSERQR0xjWHB2aEd2M1lmd291YUF6bEl2cEZVODRHLXdMOEk3ZE9yeDdaQ3V6aHN1SWt3MEpEcVJPR2xiZTktZDVoMzJ0NW1idFBNZXpua2tNbWVyWlhhRHZkdzFQcmNkV2RTVDFB?oc=5",
+   "publisher": "Demand Gen Report",
+   "published": "2026-12-29T17:43:05+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": false,
+   "survey": false
+  },
+  "71a4a28cc77d3a55": {
+   "title": "Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1NRW9BeTVrWG54RGlnV0FQRVdyZjZhcFJkOWFBWC1MZ1JCU0o0V2w1ZkVHYVEwZ1JYNllDOGt2bGxpYmJqdVBoYi04TDFuZXlnbVpHb2loNGo3M3lNWENvX2hCS2tlQ2dVNXA5clFKVmZQR0dEbFE?oc=5",
+   "publisher": "BigGo Finance",
+   "published": "2026-12-29T10:05:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": false
+  },
+  "4c3e79ed55479ac6": {
+   "title": "Samsung Electronics' DX Division Introduces Spica, Its First In-House Work AI Agent",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iWmo4MXhBc0lCOE9QMjNzVTBLN3E5eFhuV0hHYllLYTJZYmY1SG13dUZndlVmb0Nzb0hGVktLX0FpeDctTjFPT0hXV1NLc3FGdlJwRS1yLXg?oc=5",
+   "publisher": "파이낸셜뉴스",
+   "published": "2026-12-29T07:28:17+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": false
+  },
+  "a8c5ce469a7f9cb7": {
+   "title": "Meta launches Muse AI agent despite internal privacy concerns",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaGpQLWFuZExKUHlrbFNDSEhlNkZvTTdTZDBZekp5akhLWUtYQTJVYzVKcTB3dzlzWXd3YVhsUTRfdldyT19oTER0Slk0dFRtS1JSakF0a2xuTl9jaVZnYzVqOFdNT3pHTlpkZXNpTFlObDBsTURLa2d5SVhmQTJIQmUyUDVEWFlwLTg5NElvVzZ4T085TE5Qem15VW5mTW8yQzkwWk9EbGd3SjRTYkhncG1TaVJyZi1vZHBmd0syQQ?oc=5",
+   "publisher": "scanx.trade",
+   "published": "2026-12-28T20:39:03+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": false,
+   "survey": false
+  },
+  "02f4e01f05905943": {
+   "title": "The results of the 2026 Developer Survey are here!",
+   "link": "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/",
+   "publisher": "Stack Overflow (blog)",
+   "published": "2026-12-29T15:00:00+00:00",
+   "category": "sondage",
+   "summary": "Below, we’ll highlight some of the results we found interesting about what's going in the life of technologists, their technologies, AI usage, and more.",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "43fcca649d23326f": {
+   "title": "FCA Poll: 12% Would Let an AI Agent Invest £100 Without Per-Trade Approval",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNWFhOYlZDeVByMFRaSHY1c256U2c1eFhTTWpDeXUtcWRpN1pLMlJGd0sycktMc1RsU3dSbXNGNmhnTlBuUy0zeDhKWHVpakxiWnp5VW04a052WFRKOHExbi1Kek1TeWVlQ2hEZDBjOXVhVUNCZUZ4MjFCSFpScHM4TndROS1tclR1M3hhbHZpSGxlN3dIWFJxbzlLTDdxdHB1X29Z?oc=5",
+   "publisher": "LCX Exchange",
+   "published": "2026-12-29T10:58:59+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "465031c9088d5d88": {
+   "title": "AI coding agent benchmark shows single instruction rivals structured skills",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbW1Wd3ZfMTNtU3IyQzJ2R1ZLb3Y2NTlLMmxxVDhvOENJQWVrRTBBdnVzeFVPUXhfOHNwRDY5bFBzUGtCSVBFZ1RVMFJaUFlaN3Jaa0UxaXYzYVdJSm5BQ2lCcjNnWm9yN0FleWUwTzJRMldJaFU2dlJCOXMtWVlGQlFiaWU4c3k2X0ZiWjFyUkQ0VVZzMEVzbHVxZ3doOGR5VnRneXVvRWU2elY5ZExoQ2RTMNIBuAFBVV95cUxNOEtDUzhZQkJmQTBUUUx0VXpJUldmX0phdjlxRFpKTjZtdkpOVzk5a1hscEZmY19wMF9RWDVybnc4bi1yZXhsUFdKVEtOWlZHbGx1ellmSUVXNFA2N3ljSXdRZmhfa0xBbTY4cGhXYmNRQ3lJdVpjQXN3VXBuRzBMRFJ0dl9ubkFOd2ZSTndLeHJQdlVuaWthWk1OaG9sVHdvYXRUNXM1Y2FmempLS29NWmpVOU9oQnpI?oc=5",
+   "publisher": "TechGig",
+   "published": "2026-12-30T04:57:21+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "5ad1a82a077a319a": {
+   "title": "Study finds even broken links can trigger dangerous AI agent meltdowns in 65% of tests",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPY0NUWjE1UGNYMEVzQzFaWEU5RDhJNGFiODA5Q2NuTUFJdWQ5M09FQVRZa0RUSXJjMDdLS04zYm5ueE9JQUlrLVBRRGlPUDRGWlNZeDVBSGcxR09SOTl3NlpmbDZQN1Q4dks5UUhHVm5naFZFcDJIU3c2Mm55cGZwZENRclRnZWg4VE4xTkVENnFOY2kxWGdsbjFVQ0EyaDJwejJtdVBIb2YxNmd5N050QU1DTFBUU2o0WVVWSUk5NnBKVVQ4Y0HSAcIBQVVfeXFMTTdockNyMUFsdm5Dbkxtb0tGNUp6amdWa2VUaUxrTkFlMlVvcU96QkFFSnEzOVlmVFNGSnpGNGowR1lVNlZqbDZJZ1FkNkxQQkozTG1YOUk3WTVGSlg2UGRGemU2MzBBc3YwZUxlSWFRM1hSLWZQbjBlR2lxRFBZY1JFRGt3eGVFRDZ4eEJ6bXVHTzBadC1NNFpPRTNOMERxUEg0UFM3VFhYbHBOc2hqM1lYOUN5QjBJeFJVMFhHRkhhSFE?oc=5",
+   "publisher": "The News International",
+   "published": "2026-12-29T18:47:00+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "c8c3ab2614e93634": {
+   "title": "Survey: 59% of UK finance workers use AI agents once a week",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZm1FMTdvY1VSXzZmanU4NDgwb2tOcW5PUTJaR0pHeG1LTlRtbURIUVVSMjhRazd6bV90dnVSOFBVNmZZMVJRUUJrM3dSdFg3WHVXM3FrUEdubE42ME5hT19IVWlFRmRQWGVHeVZtM1RtNlNIajJscVRpR2Z6bXc4MXRCdFNQZktoQUltUTV6NVY2bEk?oc=5",
+   "publisher": "Resultsense",
+   "published": "2026-12-29T14:12:16+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "a2a1b4eb5669b114": {
+   "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+   "link": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+   "publisher": "GitHub (blog IA)",
+   "published": "2026-12-29T16:00:00+00:00",
+   "category": "officiel",
+   "summary": "The co-creator of bcrypt talks about writing crypto code in Canada, the alleged birth of the hackathon, Google Safe Browsing, securing AI agents, cybersecurity EDM, and the forge. The post Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong appeared first on The GitHub Blog .",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "fe00794231f42202": {
+   "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+   "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-30T00:02:26+00:00",
+   "category": "actu",
+   "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d9df964af7d6142b": {
+   "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+   "link": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+   "publisher": "AWS (machine learning)",
+   "published": "2026-12-29T16:50:05+00:00",
+   "category": "officiel",
+   "summary": "Coding agents increasingly run unattended, with no human present to complete a browser sign-in. This post shows how to give each agent its own short-lived, revocable machine identity and governed access to models through Amazon Bedrock AgentCore gateway inference targets, using the OAuth 2.0 client credentials grant.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "7bb400675315a8e5": {
+   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+   "link": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-29T16:05:00+00:00",
+   "category": "actu",
+   "summary": "Over the last few years, Nvidia has used its ballooning fortunes to invest in more than 100 AI startups. Here are the semiconductor giant's largest investments.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "17a126bdef40b599": {
+   "title": "60 of our biggest announcements in 2026",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+   "publisher": "Google (blog IA)",
+   "published": "2026-12-29T15:00:00+00:00",
+   "category": "officiel",
+   "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "6577ca1e06b83efc": {
+   "title": "Claude’s office suite is a logical step toward workplace slopification",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+   "publisher": "The Verge",
+   "published": "2026-12-29T13:00:00+00:00",
+   "category": "actu",
+   "summary": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the […]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "62099d361dbc700e": {
+   "title": "What about Bob? The coding agent with governance baked in",
+   "link": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
+   "publisher": "Stack Overflow (blog)",
+   "published": "2026-12-29T05:40:00+00:00",
+   "category": "sondage",
+   "summary": "Ryan chats with Neel Sundaresan, GM of AI and Automation at IBM, about building enterprise-ready coding agents like Bob 2.0 with security and governance baked in from day one.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "c7432ebaf23457e8": {
+   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+   "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-28T20:33:01+00:00",
+   "category": "actu",
+   "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "64ebc72ed8fedc6c": {
+   "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+   "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-29T23:23:56+00:00",
+   "category": "actu",
+   "summary": "Below is a list of some of our favorites that covered cybersecurity and defense, AI, EVs and autonomous vehicles, venture capital, and climate tech.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "8f5e311dbe3680de": {
+   "title": "The latest AI news we announced in December 2026",
+   "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+   "publisher": "Google (blog IA)",
+   "published": "2026-12-29T15:00:00+00:00",
+   "category": "officiel",
+   "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "1c948446036462b6": {
+   "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
+   "link": "https://latent.space/p/ainews-declaude/",
+   "publisher": "Latent Space",
+   "published": "2026-12-29T06:27:20+00:00",
+   "category": "communaute",
+   "summary": "December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "1f1acd691f07bad7": {
+   "title": "Datasette video advent calendar retrospective",
+   "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "publisher": "Simon Willison",
+   "published": "2026-12-29T20:24:35+00:00",
+   "category": "communaute",
+   "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Project goals Big feature launches Alex Garcia's video contributions Recording and editing the videos…",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "9228559bb9654af0": {
+   "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+   "link": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-29T20:15:00+00:00",
+   "category": "actu",
+   "summary": "XPeng founder and CEO He Xiaopeng told TechCrunch that he expects the company’s humanoid robotics business to generate more profit than its automotive business within three to four years.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "42998fc41373c11f": {
+   "title": "Reuse Layer: What compounds when AI engineers leave the room",
+   "link": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+   "publisher": "AWS (machine learning)",
+   "published": "2026-12-29T16:52:04+00:00",
+   "category": "officiel",
+   "summary": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse what already exists.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "bb7cf6f444d239b9": {
+   "title": "AI will get cheaper to use, and pricier to build, in 2027",
+   "link": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-29T15:45:00+00:00",
+   "category": "actu",
+   "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "91e4d69ff76f2535": {
+   "title": "PlayStation has been training AI on your personal data for months",
+   "link": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
+   "publisher": "The Verge",
+   "published": "2026-12-29T13:57:14+00:00",
+   "category": "actu",
+   "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it […]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "0c742d8bacd1e99a": {
+   "title": "A guide to Congress’ big plans for Big Tech",
+   "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
+   "publisher": "The Verge",
+   "published": "2026-12-29T13:00:00+00:00",
+   "category": "actu",
+   "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech […]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  }
+ }
+}

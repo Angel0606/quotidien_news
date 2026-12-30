@@ -1,0 +1,105 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import sources_line %}
+{% block title %}{{ edition.content.titre }} · Digest IA du {{ edition.short_label }}{% endblock %}
+{% block content %}
+{% set c = edition.content %}
+{% set arts = edition.articles %}
+
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+  <a href="{{ root }}index.html">Accueil</a> › <a href="{{ root }}archives.html#digests">Digest IA</a> › <span>{{ edition.short_label }}</span>
+</nav>
+
+<header class="article-head">
+  <p class="kicker">Digest IA · {{ edition.label }}</p>
+  <h1>{{ c.titre }}</h1>
+  {% if c.chapo %}<p class="chapo">{{ c.chapo }}</p>{% endif %}
+  <p class="meta">{{ edition.minutes }} min de lecture · {{ edition.sources | length }} sources{% if edition.llm and edition.model %} · rédigé par {{ edition.model }}{% endif %}</p>
+</header>
+
+{% if not edition.llm %}
+  <p class="notice">Édition automatique : la rédaction par IA n'a pas pu se faire à temps. Vous lisez les titres et résumés d'origine ; la version rédigée remplacera cette page au prochain passage.</p>
+{% endif %}
+
+{% if c.rubriques | length > 1 %}
+  <nav class="toc" aria-label="Sommaire">
+    <p class="toc-title">Sommaire · {{ c.rubriques | length }} rubriques</p>
+    <ol>
+      {% for rub in c.rubriques %}
+        <li><a href="#{{ rub.id }}">{{ rub.emoji }} {{ rub.label }}</a> <span class="muted">({{ rub.sujets | length }})</span></li>
+      {% endfor %}
+      {% if c.a_surveiller %}<li><a href="#a-surveiller">📅 À surveiller</a></li>{% endif %}
+    </ol>
+  </nav>
+{% endif %}
+
+{% if c.aujourdhui %}
+  <section class="today-box">
+    <h2>Aujourd'hui</h2>
+    <ul class="today">
+      {% for item in c.aujourdhui %}
+        <li><span class="emoji" aria-hidden="true">{{ item.emoji }}</span> {{ item.texte }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+{% for rub in c.rubriques %}
+  <section class="rubrique" id="{{ rub.id }}">
+    <h2 class="rubrique-title"><span aria-hidden="true">{{ rub.emoji }}</span> {{ rub.label }}</h2>
+    {% if rub.id == 'bref' %}
+      <ul class="brief">
+        {% for s in rub.sujets %}
+          {% set first = arts[s.articles[0]] %}
+          <li>
+            <a class="brief-title" href="{{ first.link }}" target="_blank" rel="noopener">{{ s.titre }}</a>
+            {% if s.resume %}<span class="brief-text">{{ s.resume }}</span>{% endif %}
+            {{ sources_line(s.articles, arts, "—") }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      {% for s in rub.sujets %}
+        {% set first = arts[s.articles[0]] %}
+        <article class="story">
+          <h3><a href="{{ first.link }}" target="_blank" rel="noopener">{{ s.titre }}</a></h3>
+          {% if s.resume %}<p>{{ s.resume }}</p>{% endif %}
+          {% if s.points %}
+            <p class="points-title">Les points essentiels :</p>
+            <ul class="points">
+              {% for p in s.points %}
+                <li>{% if p.label %}<strong>{{ p.label }} :</strong> {% endif %}{{ p.texte }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+          {% if s.pourquoi %}<p class="why"><strong>Pourquoi ça compte.</strong> {{ s.pourquoi }}</p>{% endif %}
+          {{ sources_line(s.articles, arts) }}
+        </article>
+      {% endfor %}
+    {% endif %}
+  </section>
+{% endfor %}
+
+{% if c.a_surveiller %}
+  <section class="rubrique" id="a-surveiller">
+    <h2 class="rubrique-title"><span aria-hidden="true">📅</span> À surveiller</h2>
+    <ul class="points">
+      {% for t in c.a_surveiller %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+  </section>
+{% endif %}
+
+<section class="sources" id="sources">
+  <h2>Sources</h2>
+  <ol>
+    {% for a in edition.sources %}
+      <li><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a> <span class="muted">· {{ a.publisher }}</span></li>
+    {% endfor %}
+  </ol>
+</section>
+
+<nav class="pager" aria-label="Éditions">
+  {% if older %}<a href="{{ root }}{{ older.url }}">← Édition précédente<span>{{ older.short_label }}</span></a>{% else %}<span></span>{% endif %}
+  {% if newer %}<a class="next" href="{{ root }}{{ newer.url }}">Édition suivante →<span>{{ newer.short_label }}</span></a>{% endif %}
+</nav>
+<p class="back"><a href="#contenu">↑ Retour en haut</a> · <a href="{{ root }}archives.html#digests">Tous les digests</a> · <a href="{{ root }}index.html">Accueil</a></p>
+{% endblock %}

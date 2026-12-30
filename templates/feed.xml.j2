@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>{{ site.title }} : lancements d'agents IA</title>
+    <title>{{ feed_title }}</title>
     <link>{{ site.url }}</link>
     <description>{{ site.description }}</description>
     <language>fr</language>
     <lastBuildDate>{{ now.isoformat() | rfc822 }}</lastBuildDate>
-    {% for a in items %}
+    {% for item in items %}
     <item>
-      <title>{% if a.new_agent %}[Nouvel agent] {% endif %}{{ a.title }}</title>
-      <link>{{ a.link }}</link>
-      <guid isPermaLink="false">{{ a.id }}</guid>
-      <pubDate>{{ a.published | rfc822 }}</pubDate>
-      <source url="{{ site.url }}feed.xml">{{ a.publisher }}</source>
-      {% if a.summary %}<description>{{ a.summary }}</description>{% endif %}
+      <title>{{ item.title }}</title>
+      <link>{{ item.link }}</link>
+      <guid isPermaLink="false">{{ item.guid }}</guid>
+      <pubDate>{{ item.published | rfc822 }}</pubDate>
+      {% if item.description %}<description>{{ item.description }}</description>{% endif %}
     </item>
     {% endfor %}
   </channel>

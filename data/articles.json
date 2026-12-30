@@ -1,6 +1,44 @@
 {
  "version": 1,
  "articles": {
+  "6421f08524e84c37": {
+   "id": "6421f08524e84c37",
+   "title": "Meta AI chief apologises for using dehumanising slur in ‘humans are so stupid’ rant",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOX2lJS01kc3RTZm5SamluQjB3cEl6N21Kbjkwb3JKVEdYa3daVXJ4RmdzUU1EOHUtWGVWdkV2YzhGRTVBY2lJYUZ1Sm10eWVHWXdMTGVOTVdJNlNJNmxGLUQ1OFZtSWtsM0lNblIzRzA2VDAyRXFnbzlIZEJvMTByZzc4MDJLR3Mtbkh4UXlOdFhYR2h1cE5iMmdRNi1TNDVGZWlfOHFpaURjUjJBb25hM1N2NnRZRDN2ckE?oc=5",
+   "summary": "",
+   "published": "2026-12-30T07:44:42+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "CNA",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
+  },
+  "4c3728c72a191277": {
+   "id": "4c3728c72a191277",
+   "title": "Anthropic Removes Its Claude Fingerprinting Test",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOMlFxM1hWcDFraUFISHVMSnJkbmIzcHp2a3VKWXhaNVR2YjQzSXFFR2s0aWwxdmxKQVJVeXlyRlR1ajhFWV9GXzU5elNRMl9YZlNVSzAzR2EtSHl6N0g0Uk95QW5MTW5rT0hEUTdBcjJ0TmFiV1N6UXpvQnJ2ZmR1WkVJaVBjaEHSAYcBQVVfeXFMTjJRcTNYVnAxa2lBSEh1TEpyZG5iM3B6dmt1Sll4WjVUdmI0M0lxRUdrNGlsMXZsSkFSVXl5ckZUdWo4RVlfRl81OXpTUTJfWGZTVUswM0dhLUh5ejdINFJPeUFuTE1ua09IRFE3QXIydE5hYldTelF6b0JydmZkdVpFSWlQY2hB?oc=5",
+   "summary": "",
+   "published": "2026-12-30T07:37:55+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "Tech My Money",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
+  },
   "ac8787c7a8038ab1": {
    "id": "ac8787c7a8038ab1",
    "title": "Remplacer Plex par Jellyfin grâce à un agent IA : numériser ses DVD/Blu-ray, tri auto et plugins façon Netflix",
@@ -33,6 +71,25 @@
    "first_seen": "2026-12-30T07:33:27+00:00",
    "also": [],
    "score": 6,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
+  },
+  "f7dbd2bf9e799844": {
+   "id": "f7dbd2bf9e799844",
+   "title": "Meta’s AI Chief Alexandr Wang Was Caught Calling Humans “Retards” In Leaked Audio; Issues Apology By Saying The Remarks Were “Totally Dumb And Wrong”",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE03RzNBN1FKVjluOUF1b1h4WGF5R1o3X3dkUzhhZnBoSEhXM200VFJjVEJ1ODgyc2kyekdUQU82cVVrZDQxaVk3UjBJLWxySDRTRzdQcWlfUzdrakl2SXFHVl85UC04dFlLYUFacGZxRWN4V3FZdGk4UkZB0gF_QVVfeXFMTTF0TVhlQTdxcUxkTDNNTk9Hem9HM1Q1LThhRWV5QkpuVzFtRXUwbmQ2TnZ0ZzA4MkRockZhWDN5NGxGbkFHZ2N3Tm9wN2Y0ajFicU1jZ1dKQldyV0JpYTZsbVFNakhxYmNCd2RJdVpLM0Q1N1lDY00wZGtwbVFMTQ?oc=5",
+   "summary": "",
+   "published": "2026-12-30T07:22:55+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Wccftech",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 2,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -259,8 +316,21 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "The Statesman",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQd1A4cUdWUFd0bEdCS0lJd0tDMUtzMmozRVZUQnVYNXQ4dHd4ZnZacG4zQUNWaGJHbkF3S29rMVpRRnFsYk9hd081TG9jNmQ0TTFfbDlDSE9TTjZkUTRBNTh2dDk2cGw2V241QmRyY1VmcTdGY25pWl9sd2diUW5TNnlQMnljWVQ4MzRaZkxGZ3NZU09MUXZOWjV5ZUUzdC1DQXJPckpTcG85WTVJT1VuWGhHNjlMNXN6NVprc1V1ZVdqSzTSAcgBQVVfeXFMTWJPUEU0bHQ5R285LVBXQ1ZpQ05rOHpmMi1Cbm9XNmJwaGtlT09KTHdUbmVIY2FJcWNZcFIzd1o1akg3MGh6cXN3UkZibE1JQ2xjTEEtTEFJNVRhRWRDbmRud3ZkanAxREpkMlVJbUpvdVFqMVNBU2ZVWldYSGptVS1GYURzWGVWVS1jX2sxU0ozaV8yOUxPdkpwb3RSeVFnS0wxQk5SSlVuSmlDUkJDNlZUWUtZQjVLQmlVWG1LcVpWMi1pUXBEb3g?oc=5"
+    },
+    {
+     "publisher": "ETV Bharat",
+     "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNeVNaOTZDbTlXdFhBSXRrTG4wQzN3M3dfemRDVng3NWNoR2pYcUNIQmdBaS05bldZSlczNVZOWjJibVBvQkdLODlEOU10UjJEOGtJWXJ1c0lqZUJwdml5aEh4cXoyZFIwUnNsTHU4bm9aSkNKU0g0Z3RJNkVvWU8yVDFBNmhWV0hlLXlXWDhJREhqNHBEU3VQdkc5TDZpSXhQVXYwTHlLWU1md0NSVHRJR0JvZ1A1RU1zVkZvTdIBwgFBVV95cUxPSWpSQzIySThXM0RQSHJ5Vl9QMzY4V3JtQjQwR1FBcEZrN2l0elZlSy1RaUtBU2dKRWIwaEI4VFlEaGJCbk9aX0lIQ2tOakcxb3paZ2ZnZ1lFa1B6emZhRkJTaGM4VmN3RERvam1DcVU1N1hZVkx4Qk1fa2dNQlhVZDUzYlFhMEl3R0FCU1pkbWxxT1lFNE9vYld0NzBobzY0SXB1RDZDLTJRb0JOczhwbWZ3NjBHdzlqcnkzdXdSZ05Ddw?oc=5"
+    },
+    {
+     "publisher": "tennews.in",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMV82Z3RGcXhHZ3pIUmthT3BMcm9IMTlRUXVJYTFObU9FVng0b1A2dDhSSTJsSmpKUmtuSklCNE1MSDRSWWd3TUNpN256a2FfZnVNU0QyaWxJX0xsVjhrZjM0YVJtVW8wV2l5Zk0tMVVuanlLUDVOZm9mQ0RfdjdHUGpZM000aHN1U01iVkpn?oc=5"
+    }
+   ],
+   "score": 5,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -1336,8 +1406,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "The Telegraph",
+     "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNUjJPSWxTWG1lRDJOLXpEdWtqLXNjOVd0dkNoU2FGQ1NfQXBBQTF6bkhsY0JzeVJVVTdOTTZYLW1leFlkc19kc3U1V1M0b25ENzZZRmtOTkRnelYyU3hPZTBfY3g2RjRBOHJLZGxzUXlzbGtFUkkwNExsekpzejg4eVczRm1sMmZweE84RnVTRQ?oc=5"
+    }
+   ],
+   "score": 3,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -3956,6 +4031,25 @@
    "survey": false,
    "tags": []
   },
+  "0a4d4e5057e33fb1": {
+   "id": "0a4d4e5057e33fb1",
+   "title": "NVIDIA vs Anthropic: Growth and Cash Flow Shape the 2027 AI Race",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVkx3cmJfemdCOU03VnVZeUh3NGlNenlDeXJ4LWZDcFZ6YUFrRExOLTJIV0ZvcS1nZWpyTWpGUnNUbElaRTMyT3d1a29seUZ0SXFVZ3R2MXR1ekdQd25UWW1hWTh5U0lQUWhseEZQekYtSzBhVWNib3BWV3E4aUw0b3l0WFRQcVVzVkdBem9ZNkFnN25TbDR5M0locFpnbkpYVWl0Yl9R0gHiAUFVX3lxTE5aUl9Ub0J1ZFhZYll3T2EzZEo0OXQwV081Ymhpb2kzVEQ4OTMwY1FZN1lfZmZmM0psY1Utb0lXN2dTWDk0ZDRERXhVZHZRakc5MS1QV2JjLVNwdE84Nm1sbnlPZ0RWNW0yRC1VcDR0eDZldld1Mk1Mcm1oMnZQWHRnLXdfVlhtTUZBUFR3S2tKcDRGb3ZXWWxERm52dENLWEhSbjNiWnRiS0w5dk1UdUU4eHRKUmJHRFZQdnVmTndaVEpuMFFnWU1rVTVKUzJZR3JUWVo1MnU5Ukplcm9JTUllUHc?oc=5",
+   "summary": "",
+   "published": "2026-12-29T15:30:21+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "Coinpedia",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
+  },
   "3e7881bbc98972a1": {
    "id": "3e7881bbc98972a1",
    "title": "War on Anthropic",
@@ -5975,9 +6069,13 @@
     {
      "publisher": "The Columbus Dispatch",
      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZ2hHVkxBdnA0UUZPMzJJQXdEWlJzR3lJZ0V5R2VNbkhhR1J6N1hnaEFoajBJemtmaWI4VGg5UFNxT2FOdl9VZ2FQMnh4Rkx1aDNFVWw5Um40ZFJaRWJlUjYxZlplVXV6WW5RVTJlOFJ1UlFQU3RuUmhmVjNraU9LOXNqRTVQaHkwdjIxZVZQSU4tRnNCWkExNlhxX2UyUnRJeXJWV19JVGpOYzRoRUVoYUcwQzFEdDlqRTgyQkpNREQ?oc=5"
+    },
+    {
+     "publisher": "The Asheville Citizen Times",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQVnlfOElfWVlBUjRzazZlb0RSX2dLTmtiV2lmd3U2bk5iblRXNEV3cFVsRHdZTGVlejlUbnpJb2RHUlZxYjRTN214Zlk2ekFTS3NOTTJsNUNJOThQcnluU3lOeHA3ckIwemZwekowbjRfZXdKc1ZvMkhNUVdTeHZ3anRfUk1nSmFZYjlVZVV2eFc2UUVSOTN2Mjk0TF9NVllNeDZzTGszdGowTnFFbHZsVVNtMjRJSjZXQ1NyY2s3aGRON3lsOGgw?oc=5"
     }
    ],
-   "score": 1,
+   "score": 2,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -6896,6 +6994,25 @@
    "survey": false,
    "tags": []
   },
+  "ad68456b86bf34fe": {
+   "id": "ad68456b86bf34fe",
+   "title": "Elon Musk has a blunt response to troubling new report on Anthropic",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNNklwNC1RTndRNDhLNllnYVA0NUJsaWxZVGlWN1Y5OGNvYV9YSHR4YkFLRlhGZGE3ck5GaElmajU5MnV0SVEzeWI1Z3VGM1dFN05mcGpCVWhiQk9pdGVuQ2oxRjJFX1lLaFBjWk5DU1M0aWhaaVpTZ0FfdFhOSkRWUVZINm5KWTZSSDBrbHN0QmprMUc2MnRGdzJmMDIyVEpEdlpmdEUzaw?oc=5",
+   "summary": "",
+   "published": "2026-12-28T15:33:00+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "TheStreet",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
+  },
   "72cdce5fe2f83581": {
    "id": "72cdce5fe2f83581",
    "title": "Anthropic removes Claude app system scanner after privacy backlash",
@@ -7691,6 +7808,25 @@
    "tags": [
     "code"
    ]
+  },
+  "018fe5965d626512": {
+   "id": "018fe5965d626512",
+   "title": "HUMAIN and Turing Unveil First Enterprise AI Agent Marketplace in Saudi Tech Leap",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbWZFLVZfbWwwTWlSOWdFcm11T2EzdkdJMzVSWnNhckpkVWNmOGdTNUJnT0R6NkEwcnlvLWUwcnEwWWl2a2loQmt4cktqN3c3OFhWMEhYdG40QjJYeXR2VXlzSXdmdUE5dVZITGNscEFVbkZhdmhRWUZxNlZ4MFdzR1BQSnMteDhNcm8wYkhDREdrM2l0dVpNUW9lRkhONjdOQUtPT2pxQjNIbmhf?oc=5",
+   "summary": "",
+   "published": "2026-12-28T08:00:00+00:00",
+   "source": "Lancements d'agents (Google News)",
+   "publisher": "Arageek",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T07:49:58+00:00",
+   "also": [],
+   "score": 6,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "tags": []
   },
   "da9eabe00328a9be": {
    "id": "da9eabe00328a9be",
@@ -11639,8 +11775,13 @@
    "category": "sondage",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 5,
+   "also": [
+    {
+     "publisher": "ASHARQ AL-AWSAT English",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVkdJeEt4OHhiSDJ3QlNKOTlVQmJoUWd2dTktVkVTaFZhSkp3M1ZCVExaUFVnY0FxU21LMjVqV205QWVDSWF5dmpDWWxBSFVTblFvVmVINU1qcUxGelM3ZjNZTThLc1Z1SjEzWkc3eHpSMmpyTm8yRjRfWnNwU0hJdU5jSmxiX2lUSk5qbDJvbmlnMGxLN3JOUlpkcmVQWmtpUFdvbWxsaGJyc0k?oc=5"
+    }
+   ],
+   "score": 6,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -13920,6 +14061,7 @@
  "seen": {
   "0024b6244dfd4c25": "2026-12-30T07:17:56+00:00",
   "0173ff2b2cd57ea2": "2026-12-30T07:17:56+00:00",
+  "018fe5965d626512": "2026-12-30T07:49:58+00:00",
   "01bbc1661e753794": "2026-12-30T07:17:56+00:00",
   "020d3ff62d740677": "2026-12-30T07:17:56+00:00",
   "0291210eb997bee1": "2026-12-30T07:33:27+00:00",
@@ -13946,6 +14088,7 @@
   "099258f20e8b0586": "2026-12-30T07:17:56+00:00",
   "099dc7ad20c1389f": "2026-12-30T07:17:56+00:00",
   "09b2f33b2bd28bd0": "2026-12-30T07:17:56+00:00",
+  "0a4d4e5057e33fb1": "2026-12-30T07:49:58+00:00",
   "0aef20c228a3368a": "2026-12-30T07:17:56+00:00",
   "0b01779c4ea4a1fa": "2026-12-30T07:17:56+00:00",
   "0b0d32334bf42093": "2026-12-30T07:17:56+00:00",
@@ -13986,7 +14129,9 @@
   "16505db6c7483d61": "2026-12-30T07:17:56+00:00",
   "1651f3127d97653f": "2026-12-30T07:17:56+00:00",
   "166291cd4d70da9d": "2026-12-30T07:17:56+00:00",
+  "167a9c8da7867721": "2026-12-30T07:49:58+00:00",
   "16fc53a67e13b8a2": "2026-12-30T07:17:56+00:00",
+  "173d2162cf9e6d67": "2026-12-30T07:49:58+00:00",
   "179d66e9dff12381": "2026-12-30T07:17:56+00:00",
   "17a126bdef40b599": "2026-12-30T07:17:56+00:00",
   "17de28f92950653c": "2026-12-30T07:17:56+00:00",
@@ -14006,6 +14151,7 @@
   "1ba3804944262ff8": "2026-12-30T07:17:56+00:00",
   "1bf06950b69066e6": "2026-12-30T07:17:56+00:00",
   "1c056eeb7bd0d12c": "2026-12-30T07:17:56+00:00",
+  "1c0dddb7392a1e17": "2026-12-30T07:49:58+00:00",
   "1c2bdb60f9342688": "2026-12-30T07:17:56+00:00",
   "1c748bf94ba8b1e8": "2026-12-30T07:33:27+00:00",
   "1c948446036462b6": "2026-12-30T07:17:56+00:00",
@@ -14158,6 +14304,7 @@
   "4bf12f1b158e851d": "2026-12-30T07:17:56+00:00",
   "4bf53c9255e7b20a": "2026-12-30T07:17:56+00:00",
   "4c0ba597f004af90": "2026-12-30T07:17:56+00:00",
+  "4c3728c72a191277": "2026-12-30T07:49:58+00:00",
   "4c3e26b271298f77": "2026-12-30T07:17:56+00:00",
   "4c3e79ed55479ac6": "2026-12-30T07:17:56+00:00",
   "4d045ce08f935b70": "2026-12-30T07:17:56+00:00",
@@ -14179,6 +14326,7 @@
   "566c66aaa8163e58": "2026-12-30T07:17:56+00:00",
   "56f89ef4048459d2": "2026-12-30T07:33:27+00:00",
   "5710bcafa35526f3": "2026-12-30T07:33:27+00:00",
+  "57334a3664d31d2e": "2026-12-30T07:49:58+00:00",
   "57489e250cb78fbe": "2026-12-30T07:17:56+00:00",
   "57b8e822a612df7a": "2026-12-30T07:17:56+00:00",
   "58610e4e10e2d2c2": "2026-12-30T07:17:56+00:00",
@@ -14216,6 +14364,7 @@
   "6308ab6fe3079a1b": "2026-12-30T07:17:56+00:00",
   "63450110d12011e0": "2026-12-30T07:17:56+00:00",
   "63d65173e7b26853": "2026-12-30T07:17:56+00:00",
+  "6421f08524e84c37": "2026-12-30T07:49:58+00:00",
   "64ebc72ed8fedc6c": "2026-12-30T07:17:56+00:00",
   "650b2d6924b10b15": "2026-12-30T07:17:56+00:00",
   "651021b8a368aec4": "2026-12-30T07:17:56+00:00",
@@ -14364,6 +14513,7 @@
   "937f66906ced8ea5": "2026-12-30T07:17:56+00:00",
   "93a6abb5a9589109": "2026-12-30T07:17:56+00:00",
   "93c2b252164c66ca": "2026-12-30T07:17:56+00:00",
+  "93ccb07a32de25d8": "2026-12-30T07:49:58+00:00",
   "93d483a5877841e1": "2026-12-30T07:17:56+00:00",
   "941d26c31b84c051": "2026-12-30T07:17:56+00:00",
   "942c4c3d63e8b4e2": "2026-12-30T07:17:56+00:00",
@@ -14429,6 +14579,7 @@
   "abe86b8653b2efe2": "2026-12-30T07:17:56+00:00",
   "ac8787c7a8038ab1": "2026-12-30T07:33:27+00:00",
   "ad40ce87ccd73664": "2026-12-30T07:17:56+00:00",
+  "ad68456b86bf34fe": "2026-12-30T07:49:58+00:00",
   "ad7aa87f884fef59": "2026-12-30T07:17:56+00:00",
   "adcd5ee2c581b94b": "2026-12-30T07:17:56+00:00",
   "adcda7e8995c5acc": "2026-12-30T07:17:56+00:00",
@@ -14479,6 +14630,7 @@
   "bbfc1f65dfdcb083": "2026-12-30T07:17:56+00:00",
   "bc6108d952ab9e2d": "2026-12-30T07:17:56+00:00",
   "bc6e3fc9b9f61b39": "2026-12-30T07:17:56+00:00",
+  "bcda8db3100976c0": "2026-12-30T07:49:58+00:00",
   "bdc9a9a456fb791f": "2026-12-30T07:17:56+00:00",
   "bea83766cc75a549": "2026-12-30T07:17:56+00:00",
   "bee5b5c04bf7f437": "2026-12-30T07:17:56+00:00",
@@ -14646,6 +14798,7 @@
   "f641bcd24440530a": "2026-12-30T07:17:56+00:00",
   "f6e4a41f698c2fea": "2026-12-30T07:17:56+00:00",
   "f7961dd96de1f226": "2026-12-30T07:17:56+00:00",
+  "f7dbd2bf9e799844": "2026-12-30T07:49:58+00:00",
   "f84f42de825b32e7": "2026-12-30T07:17:56+00:00",
   "f858a71e11273962": "2026-12-30T07:17:56+00:00",
   "f8c877cc7fa48dc0": "2026-12-30T07:17:56+00:00",

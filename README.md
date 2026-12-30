@@ -1,12 +1,14 @@
 # Quotidien IA
 
-Un site d'actu sur les **agents IA**, mis à jour automatiquement chaque matin et hébergé gratuitement sur GitHub Pages.
+Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque matin et hébergé gratuitement sur GitHub Pages.
 
-- 🆕 **Lancements d'agents** repérés automatiquement, avec une alerte sur le téléphone pour chaque nouvel agent
-- 📰 **Actu IA** des dernières 48 h, les plus importantes d'abord
-- 🧭 **Quel agent pour quel usage ?** : un tableau appuyé sur les sondages (Stack Overflow, JetBrains…)
-- 📊 **Sondages et classements** à suivre
-- Archives par semaine et flux RSS des lancements (`feed.xml`)
+**👉 Lire le site : https://angel0606.github.io/quotidien_news/**
+
+- 📰 **Digest du jour** : une édition rédigée en français (« Aujourd'hui », sommaire, rubriques, « Les points essentiels », « Pourquoi ça compte », sources)
+- 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
+- 🧭 **Quel agent ?** : un tableau par usage appuyé sur les sondages (Stack Overflow, JetBrains…) et les classements
+- 🆕 **Veille en direct** : tous les articles collectés, avec les lancements d'agents détectés, et une alerte sur le téléphone pour chaque nouvel agent
+- Archives et flux RSS (`feed.xml` pour les éditions, `lancements.xml` pour les lancements)
 
 ## Fonctionnement
 
@@ -16,10 +18,15 @@ Chaque jour à 6 h UTC (7 h à Paris en hiver), GitHub Actions lance `python -m 
 2. regroupe une même info reprise par plusieurs sites ;
 3. calcule un score et repère les lancements d'agents (`config/keywords.yaml`) ;
 4. envoie une alerte [ntfy](https://ntfy.sh) pour chaque **nouvel agent** et ouvre un ticket GitHub « À valider » ;
-5. enregistre l'historique dans `data/articles.json` (90 jours) ;
-6. génère le site dans `site/` et le publie sur GitHub Pages.
+5. fait rédiger le digest du jour (et le lundi, la revue de la semaine) par une IA gratuite (`config/llm.yaml`) ;
+6. enregistre l'historique dans `data/` : articles (90 jours), `digests/`, `reviews/` ;
+7. génère le site dans `site/` et le publie sur GitHub Pages.
+
+**Rédaction par IA.** L'IA ne reçoit que les articles collectés et répond en JSON ; les liens affichés viennent toujours des données collectées, jamais de son texte. Si l'IA gratuite est saturée, une édition automatique (titres et résumés d'origine) est publiée, puis remplacée lors des rattrapages de 11 h et 15 h (heure de Paris en hiver). La clé est le secret `LLM_API_KEY` du dépôt (clé gratuite sur https://aistudio.google.com/apikey).
 
 ## En local
+
+Pour la rédaction par IA en local, définissez la variable d'environnement `LLM_API_KEY`.
 
 ```bash
 python -m venv .venv
@@ -28,6 +35,7 @@ pip install -r requirements.txt
 
 python -m quotidien check-sources   # vérifier que chaque flux répond
 python -m quotidien run --no-notify # tout faire, sans alerte
+python -m quotidien run --no-notify --no-llm   # sans IA (éditions automatiques)
 python -m quotidien build           # régénérer le site depuis l'historique
 python -m pytest                    # tests
 ```
@@ -43,6 +51,8 @@ Ouvrez ensuite `site/index.html` dans le navigateur.
 | ajouter un agent au tableau | `config/agents.yaml` : rubrique `agents` |
 | ne plus signaler un agent comme nouveau | `config/agents.yaml` : `known_names` |
 | mettre à jour les sondages | `config/agents.yaml` : `surveys` |
+| changer d'IA ou de modèle | `config/llm.yaml` |
+| changer le ton ou les rubriques des éditions | `quotidien/digest.py` (consignes `SYSTEM`, `DIGEST_FORMAT`) |
 
 Toute modification de ces fichiers poussée sur GitHub régénère le site, sans renvoyer d'alerte.
 
