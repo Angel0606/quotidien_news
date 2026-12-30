@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#161618" media="(prefers-color-scheme: dark)">
   <title>{% block title %}{{ site.title }} · {{ site.subtitle }}{% endblock %}</title>
   <meta name="description" content="{{ site.description }}">
-  <link rel="stylesheet" href="{{ root }}style.css">
+  <link rel="stylesheet" href="{{ root }}style.css?v={{ asset_version["style.css"] }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : digests et revues" href="{{ root }}feed.xml">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : lancements d'agents" href="{{ root }}lancements.xml">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239a3b2e'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23f7f4ee' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
@@ -39,6 +39,6 @@
     <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a></p>
     <p class="muted">Éditions rédigées automatiquement par une IA à partir des articles cités, sans vérification humaine. Les liens mènent aux sources d'origine : vérifiez avant de vous y fier.</p>
   </footer>
-  <script src="{{ root }}site.js" defer></script>
+  <script src="{{ root }}site.js?v={{ asset_version["site.js"] }}" defer></script>
 </body>
 </html>

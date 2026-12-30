@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import shutil
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
@@ -220,6 +221,10 @@ def _environment() -> Environment:
     env.filters["date_short"] = date_short
     env.filters["rfc822"] = rfc822
     env.filters["week_label"] = week_label
+    # Empreinte des fichiers statiques : le navigateur recharge style.css et site.js dès qu'ils changent.
+    env.globals["asset_version"] = {
+        name: hashlib.sha1((STATIC_DIR / name).read_bytes()).hexdigest()[:10] for name in ("style.css", "site.js")
+    }
     return env
 
 
