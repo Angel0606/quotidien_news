@@ -1,21 +1,46 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import article_row %}
+{% from "_macros.html.j2" import article_row, sources_line %}
 {% block title %}Lois, cyber et bio · {{ site.title }}{% endblock %}
 {% block content %}
 <header class="page-head page-head-inline">
   <h1>Lois · Cyber · Bio</h1>
-  <p class="lede">Ce que l'IA change dans ces trois domaines · 7 derniers jours · tri automatique, les sujets importants sont expliqués dans le digest</p>
+  <p class="lede">{% if selection %}{{ selection.label | capitalize }} · l'essentiel de la semaine, choisi et résumé par une IA{% else %}Titres d'origine · la version en français arrive au prochain passage{% endif %}</p>
 </header>
+
+{% if selection and episode and episode.themes_at == selection.generated_at %}
+  <p class="theme-pod">🎧 <span>Les trois sujets en avant sont dans le <a href="podcast.html">podcast du jour</a> · {{ episode.length }}</span></p>
+{% endif %}
 
 <div class="cols-3 themes">
   {% for t in themes %}
-    <section id="{{ t.id }}">
-      <h2 class="section-label">{{ t.label }} · {{ t.articles | length }}{% if t.total > t.articles | length %} sur {{ t.total }}{% endif %}</h2>
+    {% set topics = selection.content[t.id] if selection else [] %}
+    <section id="{{ t.id }}" class="theme theme-{{ t.id }}">
+      <h2 class="theme-title">{{ t.label }}</h2>
+      {% if topics %}
+        {% set arts = selection.articles %}
+        {% for s in topics %}
+          {% set link = arts[s.articles[0]].link %}
+          <article class="{{ 'theme-lead' if loop.first else 'theme-item' }}">
+            {% if s.etiquette %}<span class="theme-label">{{ s.etiquette }}</span>{% endif %}
+            <h3><a href="{{ link }}" target="_blank" rel="noopener"{% if not loop.first and s.resume %} title="{{ s.resume }}"{% endif %}>{{ s.titre }}</a></h3>
+            {% if loop.first %}
+              {% if s.resume %}<p>{{ s.resume }}</p>{% endif %}
+              {% if s.retenir %}<p class="theme-keep"><strong>À retenir.</strong> {{ s.retenir }}</p>{% endif %}
+            {% endif %}
+            {{ sources_line(s.articles[:3], arts, "") }}
+          </article>
+        {% endfor %}
+      {% elif selection %}
+        <p class="empty">Rien de marquant cette semaine.</p>
+      {% endif %}
       {% if t.articles %}
-        <ul class="rows">
-          {% for a in t.articles %}{{ article_row(a, ago, tags=False) }}{% endfor %}
-        </ul>
-      {% else %}
+        <details class="theme-all"{% if not selection %} open{% endif %}>
+          <summary>Les articles d'origine · {{ t.articles | length }}{% if t.total > t.articles | length %} sur {{ t.total }}{% endif %}</summary>
+          <ul class="rows">
+            {% for a in t.articles %}{{ article_row(a, ago, tags=False) }}{% endfor %}
+          </ul>
+        </details>
+      {% elif not selection %}
         <p class="empty">Rien de neuf cette semaine.</p>
       {% endif %}
     </section>

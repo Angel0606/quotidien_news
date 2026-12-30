@@ -9,7 +9,7 @@ Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque mati
 - 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
 - 🏆 **Quel modèle ?** : le classement des modèles d'IA, mis à jour chaque jour d'après [Artificial Analysis](https://artificialanalysis.ai/) (indice d'intelligence, prix, vitesse, meilleurs modèles ouverts, meilleur par domaine), avec une alerte quand un nouveau modèle entre dans le top 10 ; puis le tableau des agents par usage et les sondages
 - ✍️ **Prompting** : les bases qui marchent (exemples avant/après), le prompt qui améliore vos prompts, les guides officiels, une fiche rédigée chaque semaine et l'actu des méthodes
-- ⚖️ **Lois · Cyber · Bio** : l'IA côté régulation, cybersécurité, santé et recherche, avec une rubrique pour chaque thème dans le digest et le podcast
+- ⚖️ **Lois · Cyber · Bio** : chaque matin, quatre sujets par thème choisis et résumés en français par l'IA, avec une rubrique pour chaque thème dans le digest et le podcast
 - 🆕 **Veille en direct** : tous les articles collectés, avec les lancements d'agents détectés, et une alerte sur le téléphone pour chaque nouvel agent
 - Archives et flux RSS (`feed.xml` pour les éditions, `lancements.xml` pour les lancements)
 
@@ -23,7 +23,7 @@ Chaque matin (quatre essais entre 5 h 13 et 6 h 43, heure de Paris, car GitHub d
 4. envoie une alerte [ntfy](https://ntfy.sh) pour chaque **nouvel agent** et ouvre un ticket GitHub « À valider » ;
 5. fait rédiger le digest du jour (et le lundi, la revue et la fiche prompting de la semaine) par une IA gratuite (`config/llm.yaml`) ;
 6. relève le classement des modèles (API gratuite d'Artificial Analysis, secret `AA_API_KEY`) et alerte si un modèle entre dans le top 10 ;
-7. enregistre l'historique dans `data/` : articles (90 jours), `digests/`, `reviews/`, `prompting/`, `models/` ;
+7. enregistre l'historique dans `data/` : articles (90 jours), `digests/`, `reviews/`, `prompting/`, `themes/`, `models/` ;
 8. génère le site dans `site/` et le publie sur GitHub Pages.
 
 **Rédaction par IA.** L'IA ne reçoit que les articles collectés et répond en JSON ; les liens affichés viennent toujours des données collectées, jamais de son texte. Si l'IA gratuite est saturée, une édition automatique (titres et résumés d'origine) est publiée, puis remplacée aux passages suivants (rattrapages à 11 h 07 et 15 h 07). La clé est le secret `LLM_API_KEY` du dépôt (clé gratuite sur https://aistudio.google.com/apikey).

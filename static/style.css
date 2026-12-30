@@ -715,3 +715,22 @@ pre.prompt {
   .brand { font-size: 20px; }
   .nav { gap: 13px; font-size: 13px; }
 }
+
+.theme { --k: var(--update); border-top: 3px solid var(--k); padding-top: 8px; }
+.theme-cyber { --k: var(--accent); }
+.theme-bio { --k: var(--new); }
+.cols-3.themes { align-items: start; row-gap: 24px; }
+.theme-title { margin: 0 0 8px; font: 700 16px/1.3 var(--sans); }
+.theme-lead { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.theme-item { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.theme-label { display: block; font: 600 12px/1.4 var(--sans); color: var(--k); }
+.theme h3 { margin: 2px 0 0; font-size: 16px; line-height: 1.3; }
+.theme-lead h3 { font-size: 20px; line-height: 1.22; }
+.theme h3 a { color: var(--text); text-decoration: none; }
+.theme h3 a:hover { color: var(--accent); }
+.theme-lead p { margin: 7px 0 0; font-size: 15.5px; line-height: 1.45; }
+.theme-lead .theme-keep { border-left: 2px solid var(--k); padding-left: 10px; }
+.theme .sources-line { margin: 4px 0 0; font-size: 12px; }
+.theme-all { margin-top: 10px; }
+.theme-all summary { font: 600 13px/1.4 var(--sans); color: var(--accent); cursor: pointer; }
+.theme-pod { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; margin: 0 0 16px; font: 14px/1.4 var(--sans); }

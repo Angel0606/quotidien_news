@@ -35,12 +35,27 @@ Flash info chaleureux à deux voix : {main} présente et mène l'épisode, {seco
 Règles impératives :
 1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
 2. Texte destiné à l'oreille : phrases courtes, transitions naturelles, aucun emoji, aucune liste, aucun lien, aucun titre. Écris les nombres en toutes lettres.
-3. 5 à 6 sujets, les agents IA d'abord, puis un sujet de loi, un de cybersécurité et un de santé ou recherche si le digest en contient : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
-4. 450 à 600 mots au total : c'est important, un texte plus court est refusé.
+3. {plan}
+4. {length} mots au total : c'est important, un texte plus court est refusé.
 5. {main} raconte : pour chaque sujet, 3 à 5 phrases complètes (50 à 70 mots) qui disent ce qui se passe, comment ça marche et pour qui. {second} complète en 1 ou 2 phrases courtes (15 à 25 mots) : elle apporte une précision, un chiffre, une réserve ou ce que ça change pour l'auditeur, tirés du digest eux aussi. Pas de bavardage, pas de « absolument » ni de « tout à fait », et ils ne s'appellent jamais par leur nom.
 6. Une réplique de {main} puis une de {second} par sujet. {main} dit au moins les deux tiers du texte.
 7. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
-8. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "texte": "..."}, {"voix": "{second}", "texte": "..."}]}"""
+8. "partie" indique de quoi parle la réplique : "agents", "loi", "cyber" ou "bio".
+9. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "partie": "agents", "texte": "..."}, {"voix": "{second}", "partie": "agents", "texte": "..."}]}"""
+
+PLAN_SIMPLE = (
+    "5 à 6 sujets, les agents IA d'abord, puis un sujet de loi, un de cybersécurité et un de santé ou recherche "
+    "si le digest en contient : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur."
+)
+PLAN_THEMES = (
+    "Deux parties. D'abord 3 sujets du digest sur les agents IA et les grands acteurs : ce qui sort, ce que ça fait, "
+    "ce que ça change. Ensuite la séquence « Lois, cyber et santé », annoncée en une courte phrase, avec exactement un sujet "
+    "par thème dans l'ordre loi, cyber, bio, tiré de \"sequence_themes\" : {main} présente le sujet, {second} donne ce qu'il faut "
+    "retenir. Si un thème est vide, {main} dit en une phrase qu'il n'y a rien de marquant. Ne traite pas deux fois le même sujet."
+)
+THEME_PARTS = {"loi", "cyber", "bio"}
+# Avant cette heure (Paris), on attend le passage suivant plutôt que de faire un épisode sans la séquence.
+WAIT_THEMES_UNTIL = (6, 30)
 
 MIN_WORDS, MAX_WORDS = 150, 1000
 # Visé : si le premier jet est trop court ou si la seconde voix domine, on en demande un autre.
@@ -74,6 +89,12 @@ def _body(raw: dict[str, Any], main: str, second: str) -> list[tuple[str, str]]:
     return body
 
 
+def _missing_parts(raw: dict[str, Any]) -> list[str]:
+    """Thèmes dont aucune réplique ne parle."""
+    lines = raw.get("repliques") or []
+    return sorted(THEME_PARTS - {line.get("partie") for line in lines if isinstance(line, dict) and line.get("texte")})
+
+
 def _balance(body: list[tuple[str, str]], main: str) -> tuple[int, float]:
     """Nombre de mots, et part dite par la voix principale."""
     words = sum(len(text.split()) for _, text in body)
@@ -85,22 +106,41 @@ def _is_good(body: list[tuple[str, str]], main: str) -> bool:
     return words >= GOOD_WORDS and share >= GOOD_SHARE
 
 
-def make_script(edition: dict[str, Any], llm: LLM, voices: list[str]) -> list[dict[str, str]]:
+def make_script(edition: dict[str, Any], llm: LLM, voices: list[str], selection: dict[str, Any] | None = None) -> list[dict[str, str]]:
     """Répliques de l'épisode. L'ouverture et la fin sont fixes : la date est donc toujours juste."""
     main, second = voices
-    system = SCRIPT_SYSTEM.replace("{main}", main).replace("{second}", second)
+    length = "550 à 700" if selection else "450 à 600"
+    system = (
+        SCRIPT_SYSTEM.replace("{plan}", PLAN_THEMES if selection else PLAN_SIMPLE)
+        .replace("{length}", length)
+        .replace("{main}", main)
+        .replace("{second}", second)
+    )
     request = "Digest du jour :\n" + json.dumps(edition["content"], ensure_ascii=False)
-    body = _body(llm.chat_json(system, request), main, second)
-    if not _is_good(body, main):
+    if selection:
+        leads = {
+            theme: {k: topics[0][k] for k in ("etiquette", "titre", "resume", "retenir")} if topics else None
+            for theme, topics in selection["content"].items()
+        }
+        request += "\n\nsequence_themes :\n" + json.dumps(leads, ensure_ascii=False)
+    raw = llm.chat_json(system, request)
+    body = _body(raw, main, second)
+    missing = _missing_parts(raw) if selection else []
+    if missing or not _is_good(body, main):
         words, share = _balance(body, main)
-        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}.")
+        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}, thèmes manquants : {', '.join(missing) or 'aucun'}.")
         request += (
             f"\n\nTon premier essai faisait {words} mots, dont {share:.0%} pour {main}. "
-            f"Il faut 450 à 600 mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
+            f"Il faut {length} mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
         )
+        if missing:
+            request += f" Il manquait la séquence sur : {', '.join(missing)}. Les trois thèmes sont obligatoires."
         try:
-            retry = _body(llm.chat_json(system, request), main, second)
-            if _is_good(retry, main) or _balance(retry, main) > _balance(body, main):
+            raw = llm.chat_json(system, request)
+            retry = _body(raw, main, second)
+            still = _missing_parts(raw) if selection else []
+            better = _is_good(retry, main) or _balance(retry, main) > _balance(body, main)
+            if len(still) < len(missing) or (len(still) == len(missing) and better):
                 body = retry
         except (PodcastError, LLMError) as exc:
             print(f"  ! Seconde version du script impossible ({exc}) : on garde la première.")
@@ -207,6 +247,7 @@ def load_episodes(directory: Path, audio_dir: Path) -> list[dict[str, Any]]:
 
 def make_episode(
     edition: dict[str, Any] | None,
+    selection: dict[str, Any] | None,
     now: datetime,
     directory: Path,
     audio_dir: Path,
@@ -227,8 +268,14 @@ def make_episode(
         done = json.loads(info_path.read_text(encoding="utf-8"))
         if done.get("digest_at") == edition["generated_at"] and done.get("voices") == cfg["voices"]:
             return None  # déjà fait ; refait si le digest a été réécrit ou si les voix ont changé
+    if selection and selection["key"] != key:
+        selection = None  # sélection de la veille
+    local = digest.paris_now(now)
+    if not selection and (local.hour, local.minute) < WAIT_THEMES_UNTIL:
+        print("  Podcast : la sélection Lois · Cyber · Bio manque encore, on attend le passage suivant.")
+        return None
     try:
-        script = make_script(edition, llm, cfg["voices"])
+        script = make_script(edition, llm, cfg["voices"], selection)
         pcm, rate, channels, model = speak(script, cfg, api_key, session)
         mp3 = to_mp3(pcm, rate, channels, int(cfg.get("bitrate", 96)))
     except (PodcastError, LLMError) as exc:
@@ -245,6 +292,7 @@ def make_episode(
         "description": edition["content"].get("chapo", ""),
         "voices": cfg["voices"],
         "turns": script,
+        "themes_at": selection["generated_at"] if selection else None,
         "duration": round(len(pcm) / 2 / channels / rate),
         "size": len(mp3),
         "model": llm.model,

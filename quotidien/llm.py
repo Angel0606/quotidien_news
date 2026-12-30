@@ -41,13 +41,14 @@ class LLM:
         self.url = cfg["base_url"].rstrip("/") + "/chat/completions"
         # Temps total accordé à la rédaction par passage : au-delà, le passage suivant réessaiera.
         self.deadline = time.monotonic() + float(cfg.get("budget", 720))
+        self.exhausted: set[str] = set()  # quota du jour épuisé : inutile d'insister
         self.session = session or requests.Session()
         self.session.headers.update({"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"})
 
     def chat_json(self, system: str, user: str, retries: int = 2, wait: float = 20.0) -> dict[str, Any]:
         """Essaie chaque modèle de la liste à tour de rôle (les offres gratuites sont souvent saturées)."""
         errors = []
-        for model in self.models:
+        for model in [m for m in self.models if m not in self.exhausted]:
             try:
                 result = self._chat_model(model, system, user, retries, wait)
             except LLMError as exc:
@@ -56,7 +57,7 @@ class LLM:
                 continue
             self.model = model
             return result
-        raise LLMError(" | ".join(errors)[:600])
+        raise LLMError(" | ".join(errors)[:600] or "quota du jour épuisé pour tous les modèles")
 
     def _chat_model(self, model: str, system: str, user: str, retries: int, wait: float) -> dict[str, Any]:
         payload: dict[str, Any] = {
@@ -77,6 +78,8 @@ class LLM:
                 time.sleep(pause)
             try:
                 response = self.session.post(self.url, json=payload, timeout=min(left, float(self.cfg.get("timeout", 180))))
+            except requests.Timeout as exc:
+                raise LLMError("trop lent") from exc  # réessayer coûterait encore autant : modèle suivant
             except requests.RequestException as exc:
                 last_error = f"réseau : {type(exc).__name__}"
                 continue
@@ -85,6 +88,9 @@ class LLM:
                 payload.pop("response_format")  # certaines API ne connaissent pas ce paramètre
                 last_error = "HTTP 400"
                 continue
+            if response.status_code == 429 and re.search(r"per\s?day", response.text, re.IGNORECASE):
+                self.exhausted.add(model)
+                raise LLMError("quota du jour épuisé")
             if response.status_code in RETRY_STATUS:
                 last_error = f"HTTP {response.status_code}"
                 continue

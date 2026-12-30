@@ -30,8 +30,9 @@ SURVEY_LIMIT = 15
 FEED_LIMIT = 30
 PROMPTING_DAYS = 30
 THEME_DAYS = 7
-THEME_LIMIT = 12
-THEME_LABELS = {"loi": "⚖️ Lois et régulation", "cyber": "🔐 Cybersécurité", "bio": "🧬 Santé, biologie et recherche"}
+THEME_LIMIT = 25  # articles d'origine, dans la liste repliée
+SELECTION_DAYS = 2  # au-delà, on revient aux titres d'origine
+THEME_LABELS = {"loi": "⚖️ Lois", "cyber": "🔐 Cyber", "bio": "🧬 Santé et bio"}
 PROMPTING_LIMIT = 30
 WORDS_PER_MINUTE = 220
 
@@ -301,6 +302,7 @@ def build_site(
     episodes: list[dict[str, Any]] | None = None,
     podcast_cfg: dict[str, Any] | None = None,
     audio_dir: Path | None = None,
+    selections: list[dict[str, Any]] | None = None,
 ) -> Path:
     """Écrit le site complet dans `out_dir` (vidé au préalable). Renvoie le chemin de index.html."""
     v = views(store, agents_cfg, now)
@@ -408,7 +410,12 @@ def build_site(
         filter_total=len({a["id"] for a in v["launches"] + v["news"]}),
     )
 
-    write("thematiques.html", "themes.html.j2", page="thematiques", themes=v["themes"])
+    selection = selections[0] if selections else None
+    if selection and now - _dt(selection["generated_at"]) > timedelta(days=SELECTION_DAYS):
+        selection = None
+    if selection:
+        selection = selection | {"label": day_fr(date.fromisoformat(selection["key"]))}
+    write("thematiques.html", "themes.html.j2", page="thematiques", themes=v["themes"], selection=selection, episode=episode_of.get(selection["key"]) if selection else None)
 
     by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for e in digests:

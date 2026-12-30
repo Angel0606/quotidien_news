@@ -12,9 +12,9 @@ from test_digest import FakeLLM, good_digest, make_data
 NOW = datetime(2026, 12, 30, 4, 13, tzinfo=timezone.utc)  # 5 h 13 à Paris
 CFG = {"enabled": True, "voices": ["Achird", "Aoede"], "tts_models": ["a", "b"], "bitrate": 96}
 SCRIPT = {"repliques": [
-    {"voix": "Aoede", "texte": "mot " * 200},
-    {"voix": "Achird", "texte": "mot " * 100},
-    {"voix": "Inconnu", "texte": "mot " * 100},
+    {"voix": "Aoede", "partie": "loi", "texte": "mot " * 200},
+    {"voix": "Achird", "partie": "cyber", "texte": "mot " * 100},
+    {"voix": "Inconnu", "partie": "bio", "texte": "mot " * 100},
 ]}
 
 
@@ -56,9 +56,14 @@ def edition(tmp_path, now=NOW):
     return digest.make_digest(make_data(now), now, tmp_path / "digests", FakeLLM(good_digest))
 
 
+def selection(now=NOW):
+    topic = {"etiquette": "Étude", "titre": "T", "resume": "R", "retenir": "K", "articles": ["x"]}
+    return {"key": digest.paris_now(now).date().isoformat(), "generated_at": now.isoformat(), "content": {"loi": [topic], "cyber": [topic], "bio": []}}
+
+
 def make(tmp_path, session, ed=None, now=NOW, llm=None):
     return podcast.make_episode(
-        ed or edition(tmp_path), now, tmp_path / "podcast", tmp_path / "audio", CFG, llm or FakeLLM(SCRIPT), "cle", session
+        ed or edition(tmp_path), selection(now), now, tmp_path / "podcast", tmp_path / "audio", CFG, llm or FakeLLM(SCRIPT), "cle", session
     )
 
 
@@ -103,6 +108,28 @@ def test_script_rewritten_when_unbalanced(tmp_path):
     script = podcast.make_script(ed, llm, CFG["voices"])
     assert len(llm.prompts) == 2 and "180 mots" in llm.prompts[1]
     assert sum(len(t["text"].split()) for t in script) > 400
+
+
+def test_script_must_cover_the_three_themes(tmp_path):
+    def lines(*parts):
+        return {"repliques": [{"voix": "Achird", "partie": p, "texte": "mot " * 150} for p in parts]}
+
+    answers = [lines("agents", "loi", "cyber"), lines("agents", "loi", "cyber", "bio")]
+    llm = FakeLLM(lambda prompt: answers.pop(0))
+    podcast.make_script(edition(tmp_path), llm, CFG["voices"], selection())
+    assert len(llm.prompts) == 2 and "Il manquait la séquence sur : bio" in llm.prompts[1]
+    assert "sequence_themes" in llm.prompts[0]
+
+
+def test_episode_waits_for_themes_early_only(tmp_path):
+    ed = edition(tmp_path)
+
+    def attempt(now):
+        voice = Voice((200, tone(150)))
+        return podcast.make_episode(ed, None, now, tmp_path / "p", tmp_path / "a", CFG, FakeLLM(SCRIPT), "cle", voice)
+
+    assert attempt(NOW) is None  # 5 h 13 : le passage suivant réessaiera
+    assert attempt(NOW.replace(hour=5, minute=43)) is not None  # 6 h 43 : on n'attend plus
 
 
 def test_speech_request_formats():

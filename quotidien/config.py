@@ -16,6 +16,7 @@ REVIEW_DIR = DATA_DIR / "reviews"
 PROMPTING_DIR = DATA_DIR / "prompting"
 MODELS_DIR = DATA_DIR / "models"
 PODCAST_DIR = DATA_DIR / "podcast"
+THEMES_DIR = DATA_DIR / "themes"
 AUDIO_DIR = ROOT / "audio"  # MP3 du podcast, hors dépôt
 SITE_DIR = ROOT / "site"
 TEMPLATES_DIR = ROOT / "templates"

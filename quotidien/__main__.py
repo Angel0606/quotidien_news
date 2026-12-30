@@ -15,7 +15,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import build, detect, digest, fetch, llm, models, notify, podcast, store
+from . import build, detect, digest, fetch, llm, models, notify, podcast, store, themes
 from .config import (
     AUDIO_DIR,
     DATA_FILE,
@@ -25,6 +25,7 @@ from .config import (
     PROMPTING_DIR,
     REVIEW_DIR,
     SITE_DIR,
+    THEMES_DIR,
     load_sources,
     load_yaml,
 )
@@ -98,17 +99,15 @@ def cmd_run(args: argparse.Namespace) -> int:
         )
         if edition:
             print(f"Digest du {edition['key']} : {'rédigé par ' + str(edition['model']) if edition['llm'] else 'automatique'}.")
-        review = digest.make_review(data, now, REVIEW_DIR, client, int(llm_cfg.get("max_articles_review", 40)))
-        if review:
-            print(f"Revue {review['key']} : {'rédigée par ' + str(review['model']) if review['llm'] else 'automatique'}.")
-        sheet = digest.make_prompting(data, now, PROMPTING_DIR, client, int(llm_cfg.get("max_articles_digest", 30)))
-        if sheet:
-            print(f"Fiche prompting {sheet['key']} : {'rédigée par ' + str(sheet['model']) if sheet['llm'] else 'automatique'}.")
-
-        # Podcast : après toutes les éditions, qui passent en premier.
+        selection = themes.make(data, now, THEMES_DIR, client, force=args.force_digest)
+        if selection:
+            print(f"Lois · Cyber · Bio du {selection['key']} : {sum(map(len, selection['content'].values()))} sujets, rédigés par {selection['model']}.")
+        selections = digest.load_editions(THEMES_DIR)
+        # Podcast : avant les éditions de la semaine, car il doit être prêt à 7 h.
         digests = digest.load_editions(DIGEST_DIR)
         episode = podcast.make_episode(
             digests[0] if digests else None,
+            selections[0] if selections else None,
             now,
             PODCAST_DIR,
             AUDIO_DIR,
@@ -122,6 +121,12 @@ def cmd_run(args: argparse.Namespace) -> int:
             if output := os.environ.get("GITHUB_OUTPUT"):
                 with open(output, "a", encoding="utf-8") as f:
                     f.write(f"episode={episode['key']}\n")
+        review = digest.make_review(data, now, REVIEW_DIR, client, int(llm_cfg.get("max_articles_review", 40)))
+        if review:
+            print(f"Revue {review['key']} : {'rédigée par ' + str(review['model']) if review['llm'] else 'automatique'}.")
+        sheet = digest.make_prompting(data, now, PROMPTING_DIR, client, int(llm_cfg.get("max_articles_digest", 30)))
+        if sheet:
+            print(f"Fiche prompting {sheet['key']} : {'rédigée par ' + str(sheet['model']) if sheet['llm'] else 'automatique'}.")
 
     # Classement des modèles (Artificial Analysis)
     models_cfg = load_yaml("models.yaml")
@@ -155,6 +160,7 @@ def cmd_run(args: argparse.Namespace) -> int:
         episodes=podcast.load_episodes(PODCAST_DIR, AUDIO_DIR),
         podcast_cfg=podcast_cfg,
         audio_dir=AUDIO_DIR,
+        selections=digest.load_editions(THEMES_DIR),
     )
     print(f"Site généré : {index}")
     return exit_code

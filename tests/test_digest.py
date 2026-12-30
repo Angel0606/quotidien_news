@@ -227,3 +227,26 @@ def test_each_theme_has_reserved_places():
 
     items = [art(i, None, 9) for i in range(50)] + [art(50, "loi", 1), art(51, "cyber", 1), art(52, "bio", 1)]
     assert {"50", "51", "52"} <= {a["id"] for a in digest.select(items, 20)}
+
+
+def test_llm_skips_model_whose_daily_quota_is_spent():
+    class Session:
+        headers = {}
+        calls = []
+
+        def post(self, url, json=None, timeout=None):
+            self.calls.append(json["model"])
+            spent = json["model"] == "a"
+
+            class R:
+                status_code = 429 if spent else 200
+                text = '"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"'
+
+                def json(self):
+                    return {"choices": [{"message": {"content": '{"ok": 1}'}}]}
+
+            return R()
+
+    llm = LLM({"base_url": "https://x", "models": ["a", "b"]}, "cle", Session())
+    assert llm.chat_json("s", "u") == llm.chat_json("s", "u") == {"ok": 1}
+    assert Session.calls == ["a", "b", "b"]
