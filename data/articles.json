@@ -41,6 +41,28 @@
    "prompting": false,
    "tags": []
   },
+  "12484002190a3e01": {
+   "id": "12484002190a3e01",
+   "title": "Google Gemini Code Leak, Meta AI Chief's Controversial Remarks… Four Global AI Giants Hit by Simultaneous Setbacks at Year-End",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9PR2ozSmlvZDN2dEFVby1zdlp2TzdRNVJhY1JnVzJUZ0RMemNwdUtDWmJ4cXZTVDdlUE1SR0dNT2NMeHNMVTFlWHRfOUpCR0UybWs4dmJOYmc2YmpYdk9FekRNcWxheFV4VnhDNDd3dUJvU0liNVE?oc=5",
+   "summary": "",
+   "published": "2026-12-30T08:36:00+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "BigGo Finance",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T09:01:36+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "code"
+   ]
+  },
   "ce2be0e1c25ff2b8": {
    "id": "ce2be0e1c25ff2b8",
    "title": "Meta AI chief Alexandr Wang apologises after calling humans \"so stupid\" at private retreat",
@@ -5527,8 +5549,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "Nasdaq",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxORGc0QmdDaUsxQ05UNGZfR2VncUhjN1BYOFdNYnFZOXNnc1pKdjlHeFBZYmJoSDhIZ3duM2U1WE5Hbll2eW96ZWNvRm0wbmFTbTlKN2w4Q2poZGVaMUJIZ2FNVjYxNXJFbHduM2xzdGoxWjFoNFFWeFVROUF3RklpQmRVeXRBSG9DRDJzYVc5ZVVkdw?oc=5"
+    }
+   ],
+   "score": 3,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -6809,6 +6836,26 @@
    ],
    "prompting": false
   },
+  "923ea8385877ff5e": {
+   "id": "923ea8385877ff5e",
+   "title": "KakaoTalk launches beta for 'Hatz', an AI that responds anywhere",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1TaC1kR2hOeGllb296SWE3LUxZcjJxZUpxeVpTUG1CR2FCaGZ1b3ZqeHJMWE9QR080Yjc1SktES090aUNzMW1hNWVpZzlfVDFENlREQWltdXFUU1FZUnJuSjZR?oc=5",
+   "summary": "",
+   "published": "2026-12-29T05:25:02+00:00",
+   "source": "Lancements d'agents (Google News)",
+   "publisher": "재경일보",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T09:01:36+00:00",
+   "also": [],
+   "score": 3,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "04c4ef22c462766e": {
    "id": "04c4ef22c462766e",
    "title": "A prompt that writes your prompts — and one that merges three marketplace exports into one upload sheet",
@@ -7437,6 +7484,26 @@
    "survey": false,
    "tags": [],
    "prompting": false
+  },
+  "f3bf53d7ae8f885b": {
+   "id": "f3bf53d7ae8f885b",
+   "title": "Anthropic removes hidden scanner from Claude Desktop app",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOUlhCemlDQVZObXlBSUhpZ2RNbGt0ZkJDTUpLamFpWWl3V29TMEZyUXVDR3ZVMW80cWpIQXd0bXZxQW5hWlp6eFkyWm9ITW12VjFpeWpjalBfR29XbDdWWjFDR1ZCc2FpYXJxbGtQUmFVNE04bEFzRkFtRDREUVJ4WmhTbXNwelZCc1FFNVhEYw?oc=5",
+   "summary": "",
+   "published": "2026-12-28T22:50:42+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "SC Media",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T09:01:36+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "prompting": false,
+   "tags": []
   },
   "a5afb46d3620af15": {
    "id": "a5afb46d3620af15",
@@ -12574,6 +12641,26 @@
    "tags": [],
    "prompting": false
   },
+  "885e4bfc2deaef75": {
+   "id": "885e4bfc2deaef75",
+   "title": "Heron: the AI agent that became a design case study",
+   "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1hT1BGV2xMV05qT3J3WFRlWENDSkpyZHVKT0NNVXdWVVROTzUxYU9oNlNIX3BBNFpYNm80?oc=5",
+   "summary": "",
+   "published": "2026-12-24T18:18:48+00:00",
+   "source": "Sondages et études (Google News)",
+   "publisher": "Howl.Link",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2026-12-30T09:01:36+00:00",
+   "also": [],
+   "score": 3,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": true,
+   "prompting": false,
+   "tags": []
+  },
   "b085071e2fb1a9f9": {
    "id": "b085071e2fb1a9f9",
    "title": "How to limit the blast radius of compromised AI agents",
@@ -15003,9 +15090,13 @@
     {
      "publisher": "ASHARQ AL-AWSAT English",
      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPVkdJeEt4OHhiSDJ3QlNKOTlVQmJoUWd2dTktVkVTaFZhSkp3M1ZCVExaUFVnY0FxU21LMjVqV205QWVDSWF5dmpDWWxBSFVTblFvVmVINU1qcUxGelM3ZjNZTThLc1Z1SjEzWkc3eHpSMmpyTm8yRjRfWnNwU0hJdU5jSmxiX2lUSk5qbDJvbmlnMGxLN3JOUlpkcmVQWmtpUFdvbWxsaGJyc0k?oc=5"
+    },
+    {
+     "publisher": "The Star",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNNjR3d0Y5UHpTVnlRenhuZTd4Rk5BNWFZUmpvNzFQSzdxM0F0ZGtZNkd0dHJ2SFFTdUhNM1ZYOTNiMDB6MzZhM2hiUWpvN0dmV19RRjk5LU9kclBrY090bW14NERFNWgwaGlsREdlSlNjaGdwVmNiLUhYNEt5eFhia1gwMDQ1V0FhOHJUNjU3UUJCU3kyVHdGODFtLVB3MFZjQnBkT3lfR1hMcUdEUVdTQWJ2MFVFekJfU2NKOE13?oc=5"
     }
    ],
-   "score": 6,
+   "score": 7,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -17867,6 +17958,7 @@
   "05de27b2f0e60aa6": "2026-12-30T07:17:56+00:00",
   "06aa14c318c5e0e5": "2026-12-30T08:14:05+00:00",
   "06aea945ff722880": "2026-12-30T07:17:56+00:00",
+  "07061d811107e33e": "2026-12-30T09:01:36+00:00",
   "07166c602aa56258": "2026-12-30T07:17:56+00:00",
   "0749bb9d96770ffd": "2026-12-30T07:17:56+00:00",
   "08123b6fbddd47ba": "2026-12-30T08:14:05+00:00",
@@ -17904,6 +17996,7 @@
   "11af01232ac10b2f": "2026-12-30T07:17:56+00:00",
   "11b03d2b5a4d6d80": "2026-12-30T08:14:05+00:00",
   "1220df4bb04c0be0": "2026-12-30T07:17:56+00:00",
+  "12484002190a3e01": "2026-12-30T09:01:36+00:00",
   "12c7b427ed93fc2c": "2026-12-30T08:56:29+00:00",
   "12cd7d16ce719661": "2026-12-30T07:17:56+00:00",
   "12ce2ce351f0cc4f": "2026-12-30T07:17:56+00:00",
@@ -18341,6 +18434,7 @@
   "87e53ef539b7c867": "2026-12-30T07:17:56+00:00",
   "8830f5f8d1d10625": "2026-12-30T07:17:56+00:00",
   "884afc15b462c79a": "2026-12-30T08:14:05+00:00",
+  "885e4bfc2deaef75": "2026-12-30T09:01:36+00:00",
   "88cfd597be0753d9": "2026-12-30T08:45:58+00:00",
   "88dd00c9223ce594": "2026-12-30T08:14:05+00:00",
   "88de948b87db3038": "2026-12-30T07:17:56+00:00",
@@ -18384,6 +18478,7 @@
   "92103eaa7b478ef3": "2026-12-30T07:33:27+00:00",
   "921f33a44e667ab4": "2026-12-30T07:17:56+00:00",
   "9228559bb9654af0": "2026-12-30T07:17:56+00:00",
+  "923ea8385877ff5e": "2026-12-30T09:01:36+00:00",
   "927b3c076db8ad65": "2026-12-30T07:17:56+00:00",
   "927cb1260cb30e40": "2026-12-30T07:17:56+00:00",
   "929df29e527f399f": "2026-12-30T07:17:56+00:00",
@@ -18440,6 +18535,7 @@
   "a137434351d12635": "2026-12-30T07:17:56+00:00",
   "a13bc945143fe93b": "2026-12-30T07:17:56+00:00",
   "a1a890e0b687450f": "2026-12-30T07:17:56+00:00",
+  "a1d2cf29ab46de25": "2026-12-30T09:01:36+00:00",
   "a22e85875d454a88": "2026-12-30T07:17:56+00:00",
   "a2515ab37e95c6fe": "2026-12-30T07:17:56+00:00",
   "a2a1b4eb5669b114": "2026-12-30T07:17:56+00:00",
@@ -18722,6 +18818,7 @@
   "f206a2133c8abeab": "2026-12-30T07:17:56+00:00",
   "f20a5c86880cdbd4": "2026-12-30T07:17:56+00:00",
   "f2ee3935f68fa0e6": "2026-12-30T07:57:29+00:00",
+  "f3bf53d7ae8f885b": "2026-12-30T09:01:36+00:00",
   "f3c823453d6996cb": "2026-12-30T07:17:56+00:00",
   "f3df2abbd9888490": "2026-12-30T07:17:56+00:00",
   "f3e7113f70edab9f": "2026-12-30T07:17:56+00:00",
