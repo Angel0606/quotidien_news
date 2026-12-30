@@ -10,8 +10,12 @@ from quotidien.config import load_yaml
 from test_digest import FakeLLM, good_digest, make_data
 
 NOW = datetime(2026, 12, 30, 4, 13, tzinfo=timezone.utc)  # 5 h 13 à Paris
-CFG = {"enabled": True, "voice": "Kore", "tts_models": ["a", "b"], "bitrate": 96}
-SCRIPT = {"paragraphes": ["mot " * 200, "mot " * 200]}
+CFG = {"enabled": True, "voices": ["Achird", "Aoede"], "tts_models": ["a", "b"], "bitrate": 96}
+SCRIPT = {"repliques": [
+    {"voix": "Aoede", "texte": "mot " * 200},
+    {"voix": "Achird", "texte": "mot " * 100},
+    {"voix": "Inconnu", "texte": "mot " * 100},
+]}
 
 
 def tone(seconds):
@@ -67,8 +71,9 @@ def test_episode_made_once(tmp_path):
     ed = edition(tmp_path)
     episode = make(tmp_path, Voice((200, wav(tone(150)))), ed)
     assert episode["duration"] == 150
-    assert "mercredi 30 décembre 2026" in episode["script"]
-    assert "générés par une intelligence artificielle" in episode["script"]
+    assert [t["voice"] for t in episode["turns"]] == ["Achird", "Aoede", "Achird", "Aoede", "Achird"]
+    assert "mercredi 30 décembre 2026" in episode["turns"][0]["text"]
+    assert "générés par une intelligence artificielle" in episode["turns"][0]["text"]
     assert (tmp_path / "audio/2026-12-30.mp3").stat().st_size == episode["size"] > 100_000
     assert make(tmp_path, Voice(), ed) is None  # déjà fait : aucun appel
 
@@ -85,8 +90,28 @@ def test_no_episode_without_written_digest(tmp_path):
     auto = digest.make_digest(make_data(NOW), NOW, tmp_path / "d", None)
     assert make(tmp_path, Voice(), auto) is None
     assert make(tmp_path, Voice(), now=NOW + timedelta(days=1), ed=edition(tmp_path)) is None  # digest de la veille
-    assert make(tmp_path, Voice(), llm=FakeLLM({"paragraphes": ["trop court"]})) is None
+    assert make(tmp_path, Voice(), llm=FakeLLM({"repliques": [{"voix": "Achird", "texte": "trop court"}]})) is None
     assert make(tmp_path, Voice(), llm=FakeLLM(fail=True)) is None
+
+
+def test_script_rewritten_when_unbalanced(tmp_path):
+    ed = edition(tmp_path)
+    good = {"repliques": [{"voix": "Achird", "texte": "long " * 300}, {"voix": "Aoede", "texte": "bref " * 100}]}
+    bad = {"repliques": [{"voix": "Achird", "texte": "a " * 80}, {"voix": "Aoede", "texte": "b " * 100}]}
+    answers = [bad, good]
+    llm = FakeLLM(lambda prompt: answers.pop(0))
+    script = podcast.make_script(ed, llm, CFG["voices"])
+    assert len(llm.prompts) == 2 and "180 mots" in llm.prompts[1]
+    assert sum(len(t["text"].split()) for t in script) > 400
+
+
+def test_speech_request_formats():
+    turns = [{"voice": "Achird", "text": "Bonjour."}, {"voice": "Aoede", "text": "Salut."}]
+    voices = ["Achird", "Aoede"]
+    recent = podcast._speech_request(turns, voices, "gemini-3.8-flash-tts")
+    assert recent["contents"][0]["parts"][1] == {"text": "Salut.", "speechMetadata": {"speaker": "Aoede"}}
+    old = podcast._speech_request(turns, voices, "gemini-3.1-flash-tts-preview")
+    assert old["contents"][0]["parts"] == [{"text": "Achird: Bonjour.\nAoede: Salut."}]
 
 
 def test_prune_keeps_latest(tmp_path):
@@ -135,3 +160,9 @@ def test_episode_redone_when_digest_rewritten(tmp_path):
     make(tmp_path, Voice((200, tone(150))), ed)
     rewritten = ed | {"generated_at": "2026-12-30T10:00:00+00:00"}
     assert make(tmp_path, Voice((200, tone(150))), rewritten) is not None
+    before = CFG["voices"]
+    try:
+        CFG["voices"] = ["Charon", "Aoede"]
+        assert make(tmp_path, Voice((200, tone(150))), rewritten) is not None  # voix changée
+    finally:
+        CFG["voices"] = before

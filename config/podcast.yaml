@@ -11,8 +11,10 @@ author: Quotidien IA
 # Vide = aucune adresse dans le flux.
 email: ""
 
-# Voix Gemini, avec la clé LLM_API_KEY. Modèles essayés dans l'ordre.
-voice: Kore
+# Les deux voix Gemini : la première mène l'épisode, la seconde intervient.
+# Changer une voix ici refait l'épisode du jour. Exemples : Kore, Sulafat, Charon, Puck.
+voices: [Achird, Aoede]
+# Modèles vocaux essayés dans l'ordre, avec la clé LLM_API_KEY.
 tts_models:
   - gemini-3.8-flash-tts
   - gemini-3.8-flash-lite-tts

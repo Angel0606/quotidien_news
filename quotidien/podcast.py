@@ -30,17 +30,21 @@ MONTHS = [
 ]
 
 SCRIPT_SYSTEM = """Tu écris l'épisode du jour du podcast « Quotidien IA », en français, pour un auditeur curieux mais non spécialiste.
-Un seul présentateur, ton de flash info chaleureux.
+Flash info chaleureux à deux voix : {main} présente et mène l'épisode, {second} intervient.
 
 Règles impératives :
 1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
 2. Texte destiné à l'oreille : phrases courtes, transitions naturelles, aucun emoji, aucune liste, aucun lien, aucun titre. Écris les nombres en toutes lettres.
-3. 3 à 5 sujets, les agents IA d'abord : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
-4. 420 à 550 mots au total.
-5. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
-6. Réponds uniquement en JSON : {"paragraphes": ["premier paragraphe", "deuxième paragraphe"]}"""
+3. 5 à 6 sujets, les agents IA d'abord : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
+4. 420 à 550 mots au total : c'est important, un texte plus court est refusé.
+5. {main} raconte : pour chaque sujet, 3 à 5 phrases complètes (50 à 70 mots) qui disent ce qui se passe, comment ça marche et pour qui. {second} complète en 1 ou 2 phrases courtes (15 à 25 mots) : elle apporte une précision, un chiffre, une réserve ou ce que ça change pour l'auditeur, tirés du digest eux aussi. Pas de bavardage, pas de « absolument » ni de « tout à fait », et ils ne s'appellent jamais par leur nom.
+6. Une réplique de {main} puis une de {second} par sujet. {main} dit au moins les deux tiers du texte.
+7. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
+8. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "texte": "..."}, {"voix": "{second}", "texte": "..."}]}"""
 
 MIN_WORDS, MAX_WORDS = 150, 1000
+# Visé : si le premier jet est trop court ou si la seconde voix domine, on en demande un autre.
+GOOD_WORDS, GOOD_SHARE = 360, 0.6
 # Débit de parole plausible (mots par minute) : en dehors, l'audio est tronqué ou défectueux.
 MIN_PACE, MAX_PACE = 100, 270
 
@@ -54,23 +58,69 @@ def spoken_date(day: date) -> str:
     return f"{DAYS[day.weekday()]} {number} {MONTHS[day.month - 1]} {day.year}"
 
 
-def make_script(edition: dict[str, Any], llm: LLM) -> str:
-    """Texte complet de l'épisode. L'ouverture et la fin sont fixes : la date est donc toujours juste."""
-    raw = llm.chat_json(SCRIPT_SYSTEM, "Digest du jour :\n" + json.dumps(edition["content"], ensure_ascii=False))
-    paragraphs = raw.get("paragraphes")
-    if not isinstance(paragraphs, list):
-        raise PodcastError("script sans paragraphes")
-    body = [" ".join(p.split()) for p in paragraphs if isinstance(p, str) and p.strip()]
-    words = sum(len(p.split()) for p in body)
+def _body(raw: dict[str, Any], main: str, second: str) -> list[tuple[str, str]]:
+    """Répliques (voix, texte) de la réponse de l'IA, vérifiées."""
+    lines = raw.get("repliques")
+    if not isinstance(lines, list):
+        raise PodcastError("script sans répliques")
+    body = [
+        (second if line.get("voix") == second else main, " ".join(line["texte"].split()))
+        for line in lines
+        if isinstance(line, dict) and isinstance(line.get("texte"), str) and line["texte"].strip()
+    ]
+    words = sum(len(text.split()) for _, text in body)
     if not MIN_WORDS <= words <= MAX_WORDS:
         raise PodcastError(f"script de {words} mots")
+    return body
+
+
+def _balance(body: list[tuple[str, str]], main: str) -> tuple[int, float]:
+    """Nombre de mots, et part dite par la voix principale."""
+    words = sum(len(text.split()) for _, text in body)
+    return words, sum(len(text.split()) for voice, text in body if voice == main) / words
+
+
+def _is_good(body: list[tuple[str, str]], main: str) -> bool:
+    words, share = _balance(body, main)
+    return words >= GOOD_WORDS and share >= GOOD_SHARE
+
+
+def make_script(edition: dict[str, Any], llm: LLM, voices: list[str]) -> list[dict[str, str]]:
+    """Répliques de l'épisode. L'ouverture et la fin sont fixes : la date est donc toujours juste."""
+    main, second = voices
+    system = SCRIPT_SYSTEM.replace("{main}", main).replace("{second}", second)
+    request = "Digest du jour :\n" + json.dumps(edition["content"], ensure_ascii=False)
+    body = _body(llm.chat_json(system, request), main, second)
+    if not _is_good(body, main):
+        words, share = _balance(body, main)
+        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}.")
+        request += (
+            f"\n\nTon premier essai faisait {words} mots, dont {share:.0%} pour {main}. "
+            f"Il faut 420 à 550 mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
+        )
+        try:
+            retry = _body(llm.chat_json(system, request), main, second)
+            if _is_good(retry, main) or _balance(retry, main) > _balance(body, main):
+                body = retry
+        except (PodcastError, LLMError) as exc:
+            print(f"  ! Seconde version du script impossible ({exc}) : on garde la première.")
     day = date.fromisoformat(edition["key"])
     intro = (
         f"Bonjour, et bienvenue dans Quotidien IA. Nous sommes le {spoken_date(day)}. "
-        "Le texte et la voix de cet épisode sont générés par une intelligence artificielle."
+        "Le texte et les voix de cet épisode sont générés par une intelligence artificielle."
     )
-    outro = "C'était Quotidien IA. Les sources sont sur le site. Bonne journée, et à demain !"
-    return "\n\n".join([intro, *body, outro])
+    script: list[dict[str, str]] = []
+    for voice, text in [
+        (main, intro),
+        *body,
+        (second, "Toutes les sources sont sur le site."),
+        (main, "C'était Quotidien IA. Bonne journée, et à demain !"),
+    ]:
+        if script and script[-1]["voice"] == voice:
+            script[-1]["text"] += " " + text  # même voix deux fois de suite : une seule réplique
+        else:
+            script.append({"voice": voice, "text": text})
+    return script
 
 
 def _pcm(response: dict[str, Any]) -> tuple[bytes, int, int]:
@@ -96,29 +146,38 @@ def _pcm(response: dict[str, Any]) -> tuple[bytes, int, int]:
     return raw, SAMPLE_RATE, 1
 
 
-def speak(text: str, cfg: dict[str, Any], api_key: str, session: requests.Session | None = None) -> tuple[bytes, int, int, str]:
-    """Fait lire le texte. Un essai par modèle : le quota gratuit est petit, le passage suivant réessaiera."""
-    session = session or requests.Session()
-    payload = {
-        "contents": [{"parts": [{"text": text}]}],
+def _speech_request(turns: list[dict[str, str]], voices: list[str], model: str) -> dict[str, Any]:
+    if "gemini-3.1" in model:  # ancien format : les noms sont écrits dans le texte
+        parts = [{"text": "\n".join(f"{t['voice']}: {t['text']}" for t in turns)}]
+    else:
+        parts = [{"text": t["text"], "speechMetadata": {"speaker": t["voice"]}} for t in turns]
+    speakers = [{"speaker": v, "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": v}}} for v in voices]
+    return {
+        "contents": [{"role": "user", "parts": parts}],
         "generationConfig": {
             "responseModalities": ["AUDIO"],
-            "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": cfg.get("voice", "Kore")}}},
+            "speechConfig": {"multiSpeakerVoiceConfig": {"speakerVoiceConfigs": speakers}},
         },
     }
+
+
+def speak(turns: list[dict[str, str]], cfg: dict[str, Any], api_key: str, session: requests.Session | None = None) -> tuple[bytes, int, int, str]:
+    """Fait lire les répliques. Un essai par modèle : le quota gratuit est petit, le passage suivant réessaiera."""
+    session = session or requests.Session()
+    words = sum(len(t["text"].split()) for t in turns)
     errors = []
     for model in cfg["tts_models"]:
         try:
             response = session.post(
                 GEMINI_URL.format(model=model),
-                json=payload,
+                json=_speech_request(turns, cfg["voices"], model),
                 headers={"x-goog-api-key": api_key},
                 timeout=int(cfg.get("timeout", 120)),
             )
             if response.status_code != 200:
                 raise PodcastError(f"HTTP {response.status_code}")
             pcm, rate, channels = _pcm(response.json())
-            pace = len(text.split()) / (len(pcm) / 2 / channels / rate / 60)
+            pace = words / (len(pcm) / 2 / channels / rate / 60)
             if not MIN_PACE <= pace <= MAX_PACE:
                 raise PodcastError(f"durée anormale ({pace:.0f} mots par minute)")
             return pcm, rate, channels, model
@@ -166,10 +225,10 @@ def make_episode(
     info_path = directory / f"{key}.json"
     if mp3_path.exists() and info_path.exists():
         done = json.loads(info_path.read_text(encoding="utf-8"))
-        if done.get("digest_at") == edition["generated_at"]:
-            return None  # déjà fait ; si le digest a été réécrit depuis, l'épisode est refait
+        if done.get("digest_at") == edition["generated_at"] and done.get("voices") == cfg["voices"]:
+            return None  # déjà fait ; refait si le digest a été réécrit ou si les voix ont changé
     try:
-        script = make_script(edition, llm)
+        script = make_script(edition, llm, cfg["voices"])
         pcm, rate, channels, model = speak(script, cfg, api_key, session)
         mp3 = to_mp3(pcm, rate, channels, int(cfg.get("bitrate", 96)))
     except (PodcastError, LLMError) as exc:
@@ -184,7 +243,8 @@ def make_episode(
         "digest_at": edition["generated_at"],
         "title": edition["content"]["titre"],
         "description": edition["content"].get("chapo", ""),
-        "script": script,
+        "voices": cfg["voices"],
+        "turns": script,
         "duration": round(len(pcm) / 2 / channels / rate),
         "size": len(mp3),
         "model": llm.model,

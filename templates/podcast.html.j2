@@ -4,7 +4,7 @@
 {% block content %}
 <header class="page-head page-head-inline">
   <h1>Podcast</h1>
-  <p class="lede">Le flash des agents IA, chaque matin, en trois minutes environ. Texte et voix générés par une IA.</p>
+  <p class="lede">Le flash des agents IA, chaque matin, en trois minutes environ. Deux voix, un texte : tout est généré par une IA.</p>
 </header>
 
 {% if episodes %}
@@ -18,7 +18,7 @@
     <p class="meta">{{ e.length }} · <a href="{{ e.digest_url }}">Lire le digest et ses sources →</a></p>
     <details class="pod-script">
       <summary>Lire le texte de l'épisode</summary>
-      {% for p in e.script.split("\n\n") %}<p>{{ p }}</p>{% endfor %}
+      {% for t in e.turns %}<p><strong>{{ t.voice }}.</strong> {{ t.text }}</p>{% endfor %}
     </details>
   </section>
 

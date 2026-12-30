@@ -5,7 +5,7 @@ Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque mati
 **👉 Lire le site : https://angel0606.github.io/quotidien_news/**
 
 - 📰 **Digest du jour** : une édition rédigée en français (« Aujourd'hui », sommaire, rubriques, « Les points essentiels », « Pourquoi ça compte », sources)
-- 🎧 **Podcast** : le digest en flash audio de trois minutes environ, lu par une voix de synthèse, avec un flux à ajouter dans une appli de podcasts (`podcast.xml`)
+- 🎧 **Podcast** : le digest en flash audio de trois minutes environ, lu par deux voix de synthèse, avec un flux à ajouter dans une appli de podcasts (`podcast.xml`)
 - 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
 - 🏆 **Quel modèle ?** : le classement des modèles d'IA, mis à jour chaque jour d'après [Artificial Analysis](https://artificialanalysis.ai/) (indice d'intelligence, prix, vitesse, meilleurs modèles ouverts, meilleur par domaine), avec une alerte quand un nouveau modèle entre dans le top 10 ; puis le tableau des agents par usage et les sondages
 - ✍️ **Prompting** : les bases qui marchent (exemples avant/après), le prompt qui améliore vos prompts, les guides officiels, une fiche rédigée chaque semaine et l'actu des méthodes
@@ -27,7 +27,7 @@ Chaque matin (quatre essais entre 5 h 13 et 6 h 43, heure de Paris, car GitHub d
 
 **Rédaction par IA.** L'IA ne reçoit que les articles collectés et répond en JSON ; les liens affichés viennent toujours des données collectées, jamais de son texte. Si l'IA gratuite est saturée, une édition automatique (titres et résumés d'origine) est publiée, puis remplacée aux passages suivants (rattrapages à 11 h 07 et 15 h 07). La clé est le secret `LLM_API_KEY` du dépôt (clé gratuite sur https://aistudio.google.com/apikey).
 
-**Podcast.** Quand le digest est rédigé, l'IA en tire un script, puis une voix Gemini le lit (même clé `LLM_API_KEY`, réglages dans `config/podcast.yaml`). Si le quota gratuit est épuisé, le passage suivant réessaie. Les MP3 sont conservés dans la release GitHub « podcast » (ne pas la supprimer), et les 60 derniers épisodes sont publiés sur le site. Les alertes créées avant 7 h, dont « Le podcast du jour est prêt », sont délivrées à 7 h.
+**Podcast.** Quand le digest est rédigé, l'IA en tire un script, puis deux voix Gemini le lisent (même clé `LLM_API_KEY`, réglages dans `config/podcast.yaml`). Si le quota gratuit est épuisé, le passage suivant réessaie. Les MP3 sont conservés dans la release GitHub « podcast » (ne pas la supprimer), et les 60 derniers épisodes sont publiés sur le site. Les alertes créées avant 7 h, dont « Le podcast du jour est prêt », sont délivrées à 7 h.
 
 ## En local
 
