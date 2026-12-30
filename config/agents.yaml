@@ -4,6 +4,8 @@
 # - Un agent connu mais qu'on ne veut pas dans le tableau : l'ajouter à `known_names`
 #   (il ne sera plus signalé comme « nouvel agent », seulement comme mise à jour).
 # - `aliases` : autres noms sous lesquels l'agent apparaît dans les titres.
+# - `released` : date de sortie ("2026-09-08", "2026-09" ou "2026"). Un article qui
+#   « lance » un agent sorti depuis plus d'un mois n'est pas traité comme une nouveauté.
 # - prix : gratuit | freemium | payant | à l'usage
 
 updated: 2026-12-30
@@ -34,6 +36,7 @@ usages:
 agents:
   - name: Claude Code
     vendor: Anthropic
+    released: "2025"
     usage: code-terminal
     price: payant
     evidence: "N°1 des deux sondages développeurs 2026 : Stack Overflow ~66 % des utilisateurs d'agents, JetBrains 39 % au travail."
@@ -41,6 +44,7 @@ agents:
 
   - name: Cline
     vendor: Open source
+    released: "2024"
     usage: code-terminal
     price: gratuit
     evidence: "Gratuit et open source, mais vous payez l'API du modèle. Stack Overflow 2026 : 4,5 %."
@@ -48,6 +52,7 @@ agents:
 
   - name: GitHub Copilot
     vendor: GitHub / Microsoft
+    released: "2021"
     usage: code-editeur
     price: freemium
     evidence: "N°2 : Stack Overflow 2026 ~59 %, JetBrains 2026 21 %. Offre Copilot Free."
@@ -55,6 +60,7 @@ agents:
 
   - name: Cursor
     vendor: Anysphere
+    released: "2023"
     usage: code-editeur
     price: freemium
     evidence: "Stack Overflow 2026 : 25,5 % des utilisateurs d'agents."
@@ -63,6 +69,7 @@ agents:
   - name: Google Antigravity
     aliases: [Antigravity]
     vendor: Google
+    released: "2025"
     usage: code-editeur
     price: freemium
     evidence: "Offre gratuite ; plusieurs agents en arrière-plan avec un navigateur intégré."
@@ -71,6 +78,7 @@ agents:
   - name: OpenAI Codex
     aliases: [Codex]
     vendor: OpenAI
+    released: "2025"
     usage: code-delegation
     price: payant
     evidence: "N°3 : Stack Overflow 2026 ~30 %, JetBrains 2026 16 %. Fort pour l'exécution en parallèle dans le cloud."
@@ -78,6 +86,7 @@ agents:
 
   - name: Devin
     vendor: Cognition
+    released: "2024"
     usage: code-delegation
     price: payant
     evidence: "Pour déléguer un ticket entier. Stack Overflow 2026 : 2,9 %."
@@ -85,6 +94,7 @@ agents:
 
   - name: Claude in Chrome
     vendor: Anthropic
+    released: "2025"
     usage: navigateur
     price: payant
     evidence: "Cité comme meilleur agent navigateur pour agir sur des sites où vous êtes connecté (revue, pas un sondage)."
@@ -92,6 +102,7 @@ agents:
 
   - name: Gemini in Chrome
     vendor: Google
+    released: "2025"
     usage: navigateur
     price: freemium
     evidence: "Recommandé pour les tâches sur des sites web (revue, pas un sondage)."
@@ -100,6 +111,7 @@ agents:
   - name: Perplexity Comet
     aliases: [Comet]
     vendor: Perplexity
+    released: "2025"
     usage: navigateur
     price: gratuit
     evidence: "Cité comme meilleur navigateur IA gratuit (revue, pas un sondage)."
@@ -107,6 +119,7 @@ agents:
 
   - name: Browser Use
     vendor: Open source
+    released: "2024"
     usage: navigateur
     price: à l'usage
     evidence: "Pour les développeurs qui construisent leurs propres agents web ; paiement à l'usage."
@@ -115,6 +128,7 @@ agents:
   - name: Meta Muse
     aliases: [Muse]
     vendor: Meta
+    released: "2026-09-08"
     usage: perso
     price: freemium
     evidence: "Lancé le 8 sept. 2026, gratuit avec limite (Power 20 $, Maximum 100 $/mois). Disponible dans l'UE depuis le 7 déc. 2026."
@@ -123,6 +137,7 @@ agents:
   - name: OpenAI Dots
     aliases: [Dots]
     vendor: OpenAI
+    released: "2026-09-29"
     usage: perso
     price: payant
     evidence: "Lancé le 29 sept. 2026, inclus dans ChatGPT Plus (20 $/mois) et plus. Orienté travail."
@@ -131,6 +146,7 @@ agents:
   - name: Gemini agent
     aliases: [Gemini AI agent]
     vendor: Google
+    released: "2025"
     usage: perso
     price: gratuit
     evidence: "Refonte du 14 déc. 2026 : appels, rendez-vous, achats. Gratuit, mais seulement aux USA, au Canada, en Australie et en Corée du Sud pour l'instant."
@@ -138,6 +154,7 @@ agents:
 
   - name: ChatGPT Agent
     vendor: OpenAI
+    released: "2025"
     usage: general
     price: freemium
     evidence: "Cité comme meilleur agent généraliste ; environ 3 tâches par mois en version gratuite (revues, pas un sondage)."
@@ -145,6 +162,7 @@ agents:
 
   - name: Manus
     vendor: Manus
+    released: "2025"
     usage: general
     price: freemium
     evidence: "Le plus autonome selon les revues ; crédits gratuits chaque jour."
@@ -152,6 +170,7 @@ agents:
 
   - name: Perplexity
     vendor: Perplexity
+    released: "2022"
     usage: recherche
     price: freemium
     evidence: "Cité comme référence pour la recherche avec sources (revue, pas un sondage)."

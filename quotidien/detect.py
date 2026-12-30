@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from datetime import datetime
 from typing import Any
 
 
@@ -14,6 +15,14 @@ def terms_pattern(terms: list[str]) -> re.Pattern[str]:
         return re.compile(r"(?!x)x")  # ne trouve jamais rien
     body = "|".join(re.escape(t).replace(r"\ ", r"\s+") for t in cleaned)
     return re.compile(rf"(?<!\w)(?:{body})(?!\w)", re.IGNORECASE)
+
+
+RECENT_DAYS = 30  # au-delà, un agent connu n'est plus une nouveauté
+VERSION = re.compile(r"(?<![\w.])v?\d+\.\d+(?![\w.])", re.IGNORECASE)
+# « Meta launches Muse AI agent… », « Meta lance l'agent Muse : … » : l'article annonce la sortie de
+# l'agent lui-même, et non un produit autour (« launches a plugin for Muse », « launches Codex Security »).
+_BEFORE = r"(?:\s+(?:its|the|an?|new|son|sa|le|la|une?|ai|ia|agent|assistant|personal|personnel))*\s+(?:l['’]\s*)?(?:agent\s+(?:ia\s+)?)?"
+_AFTER = r"(?=\s*(?:$|[,:;.!?|–—-])|\s+(?:ai|ia|agent|assistant|an?|une?|to|that|which|qui|despite|malgré|amid)(?!\w))"
 
 
 @dataclass
@@ -31,6 +40,9 @@ class Rules:
     known: re.Pattern[str]
     known_names: dict[str, str]  # nom en minuscules -> nom affiché
     scoring: dict[str, int]
+    update: re.Pattern[str]
+    announces_known: re.Pattern[str]
+    released: dict[str, str] = field(default_factory=dict)  # nom affiché -> date de sortie
 
     def is_ai(self, text: str) -> bool:
         return bool(self.ai.search(text))
@@ -58,6 +70,12 @@ def load_rules(keywords: dict[str, Any], agents: dict[str, Any]) -> Rules:
         known=terms_pattern(list(known_names)),
         known_names=known_names,
         scoring={k: int(v) for k, v in (keywords.get("scoring") or {}).items()},
+        update=terms_pattern(keywords.get("update_terms", [])),
+        announces_known=re.compile(
+            terms_pattern(keywords.get("launch_terms", [])).pattern + _BEFORE + terms_pattern(list(known_names)).pattern + _AFTER,
+            re.IGNORECASE,
+        ),
+        released={a["name"]: str(a["released"]) for a in agents.get("agents", []) if a.get("released")},
     )
 
 
@@ -67,6 +85,15 @@ def _known_name(rules: Rules, title: str) -> str | None:
         return None
     key = re.sub(r"\s+", " ", match.group(0)).lower()
     return rules.known_names.get(key, match.group(0))
+
+
+def _recent_release(rules: Rules, known: str, published: str | None) -> bool:
+    """L'agent est-il sorti dans le mois qui précède l'article ? (date au jour près nécessaire)"""
+    released = rules.released.get(known, "")
+    if len(released) != 10 or not published:
+        return False
+    age = datetime.fromisoformat(published).date() - datetime.fromisoformat(released).date()
+    return age.days <= RECENT_DAYS
 
 
 def _is_prompting(article: dict[str, Any], rules: Rules, text: str) -> bool:
@@ -113,12 +140,22 @@ def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
         and score >= s.get("launch_threshold", 7)
     )
     known = _known_name(rules, title)
+    update = stale = False
+    if known:
+        # Un article récent peut « lancer » un agent sorti il y a des mois : on ne le suit pas.
+        update = launch and bool(rules.update.search(title) or VERSION.search(title))
+        recent = _recent_release(rules, known, article.get("published"))
+        stale = not update and not recent and bool(rules.announces_known.search(title))
+        launch = launch and (update or recent)
 
     return {
         "score": score,
         "launch": launch,
         "new_agent": launch and known is None,
         "known": known,
+        "released": rules.released.get(known) if known else None,
+        "update": update,
+        "stale": stale,
         "survey": bool(rules.survey.search(title)) and rules.is_ai(text),
         "prompting": _is_prompting(article, rules, text),
         "tags": [tag for tag, pattern in rules.tags.items() if pattern.search(text)],

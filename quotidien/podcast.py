@@ -33,7 +33,7 @@ SCRIPT_SYSTEM = """Tu écris l'épisode du jour du podcast « Quotidien IA », e
 Un seul présentateur, ton de flash info chaleureux.
 
 Règles impératives :
-1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »).
+1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
 2. Texte destiné à l'oreille : phrases courtes, transitions naturelles, aucun emoji, aucune liste, aucun lien, aucun titre. Écris les nombres en toutes lettres.
 3. 3 à 5 sujets, les agents IA d'abord : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
 4. 420 à 550 mots au total.
@@ -163,8 +163,11 @@ def make_episode(
     if key != digest.paris_now(now).date().isoformat():
         return None
     mp3_path = audio_dir / f"{key}.mp3"
-    if mp3_path.exists() and (directory / f"{key}.json").exists():
-        return None
+    info_path = directory / f"{key}.json"
+    if mp3_path.exists() and info_path.exists():
+        done = json.loads(info_path.read_text(encoding="utf-8"))
+        if done.get("digest_at") == edition["generated_at"]:
+            return None  # déjà fait ; si le digest a été réécrit depuis, l'épisode est refait
     try:
         script = make_script(edition, llm)
         pcm, rate, channels, model = speak(script, cfg, api_key, session)
@@ -178,6 +181,7 @@ def make_episode(
         "kind": "podcast",
         "key": key,
         "generated_at": now.isoformat(timespec="seconds"),
+        "digest_at": edition["generated_at"],
         "title": edition["content"]["titre"],
         "description": edition["content"].get("chapo", ""),
         "script": script,

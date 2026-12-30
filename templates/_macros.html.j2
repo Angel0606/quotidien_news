@@ -4,7 +4,7 @@
     {% if a.new_agent %}
       <span class="badge badge-new">Nouvel agent</span>
     {% else %}
-      <span class="badge badge-update">Mise à jour · {{ a.known }}</span>
+      <span class="badge badge-update">{{ "Mise à jour" if a.update else "Sortie récente" }} · {{ a.known }}</span>
     {% endif %}
   {% endif %}
   <h3><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a></h3>
@@ -42,7 +42,7 @@
 <li class="row-item" data-f="{% if a.launch %}launch {{ 'new' if a.new_agent else 'update' }} {% endif %}{% if a.category == 'officiel' %}official {% endif %}{% for tag in a.tags %}t-{{ tag | replace(' ', '-') }} {% endfor %}">
   <a class="row-title" href="{{ a.link }}" target="_blank" rel="noopener"{% if a.summary %} title="{{ a.summary | truncate(320) }}"{% endif %}>
     {%- if show_badge and a.launch -%}
-      {%- if a.new_agent %}<span class="badge badge-new">Nouvel agent</span>{% else %}<span class="badge badge-update">Mise à jour · {{ a.known }}</span>{% endif %} {% endif -%}
+      {%- if a.new_agent %}<span class="badge badge-new">Nouvel agent</span>{% else %}<span class="badge badge-update">{{ "Mise à jour" if a.update else "Sortie récente" }} · {{ a.known }}</span>{% endif %} {% endif -%}
     {{ a.title }}</a>
   <span class="meta">
     <span class="publisher{% if a.category == 'officiel' %} official{% endif %}">{{ a.publisher }}</span>

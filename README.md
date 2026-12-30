@@ -54,6 +54,8 @@ Ouvrez ensuite `site/index.html` dans le navigateur.
 | ajouter ou retirer une source | `config/sources.yaml` |
 | moins de fausses alertes | `config/keywords.yaml` : `exclude_terms`, `launch_threshold` |
 | ajouter un agent au tableau | `config/agents.yaml` : rubrique `agents` |
+| date de sortie d'un agent (évite de le présenter comme nouveau) | `config/agents.yaml` : `released` |
+| refaire le digest et le podcast du jour | GitHub → Actions → Quotidien IA → Run workflow → cocher « Réécrire » |
 | ne plus signaler un agent comme nouveau | `config/agents.yaml` : `known_names` |
 | mettre à jour les sondages | `config/agents.yaml` : `surveys` |
 | changer d'IA ou de modèle | `config/llm.yaml` |

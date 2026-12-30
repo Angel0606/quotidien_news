@@ -107,7 +107,7 @@ def test_launches_are_sent_first(tmp_path):
     llm = FakeLLM(good_digest)
     digest.make_digest(make_data(), NOW, tmp_path, llm)
     first = json.loads(next(line for line in llm.prompts[0].splitlines() if line.startswith('{"id"')))
-    assert "Nova" in first["titre"] and first["lancement_agent"] == "nouvel agent"
+    assert "Nova" in first["titre"] and first["lancement_agent"].startswith("nouvel agent")
 
 
 def test_fallback_then_replaced_by_llm(tmp_path):
@@ -206,3 +206,16 @@ def test_llm_stops_when_time_is_up():
     llm = LLM({"base_url": "https://x", "models": ["a", "b"], "budget": 5}, "cle", Never())
     with pytest.raises(LLMError, match="temps imparti"):
         llm.chat_json("s", "u")
+
+
+def test_late_launch_articles_stay_out_of_digest():
+    data = make_data()
+    items = list(data["articles"].values())
+    items[0]["stale"] = True
+    assert items[0]["id"] not in {a["id"] for a in digest.select(items, 30)}
+
+
+def test_forced_digest_keeps_existing_when_ai_fails(tmp_path):
+    first = digest.make_digest(make_data(), NOW, tmp_path, FakeLLM(good_digest))
+    assert digest.make_digest(make_data(), NOW, tmp_path, FakeLLM(fail=True), force=True) is None
+    assert digest.load_editions(tmp_path) == [first]

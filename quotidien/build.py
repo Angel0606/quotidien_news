@@ -269,7 +269,7 @@ def filter_counts(launches: list[dict[str, Any]], news: list[dict[str, Any]]) ->
             counts["official"] += 1
         for tag in a.get("tags", []):
             counts["t-" + tag.replace(" ", "-")] += 1
-    labels = {"launch": "Lancements", "new": "Nouveaux agents", "update": "Mises à jour", "official": "Sources officielles ✓"}
+    labels = {"launch": "Lancements", "new": "Nouveaux agents", "update": "Agents connus", "official": "Sources officielles ✓"}
     fixed = [{"key": k, "label": v, "count": counts[k]} for k, v in labels.items() if counts[k]]
     tags = sorted((k for k in counts if k.startswith("t-")), key=lambda k: (-counts[k], k))
     return fixed[:3] + [{"key": k, "label": k[2:].replace("-", " ").capitalize(), "count": counts[k]} for k in tags] + fixed[3:]

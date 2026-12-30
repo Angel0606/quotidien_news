@@ -38,7 +38,7 @@
         {% for a in launches %}
           <li>
             <a class="row-title" href="{{ a.link }}" target="_blank" rel="noopener" title="{{ a.title }}">
-              {%- if a.new_agent %}<span class="badge badge-new">Nouveau</span>{% else %}<span class="badge badge-update">Mise à jour</span>{% endif %} {{ a.title }}</a>
+              {%- if a.new_agent %}<span class="badge badge-new">Nouveau</span>{% else %}<span class="badge badge-update">{{ "Mise à jour" if a.update else "Sortie récente" }}</span>{% endif %} {{ a.title }}</a>
             <span class="meta">{{ a.publisher }} · {{ ago(a.published) }}</span>
           </li>
         {% endfor %}

@@ -120,7 +120,13 @@ def _payload(a: dict[str, Any]) -> dict[str, Any]:
     if a.get("summary"):
         item["resume"] = a["summary"][:300]
     if a.get("launch"):
-        item["lancement_agent"] = "nouvel agent" if a.get("new_agent") else f"mise à jour de {a.get('known')}"
+        item["lancement_agent"] = (
+            "nouvel agent, d'après le titre"
+            if a.get("new_agent")
+            else f"mise à jour de {a.get('known')}" if a.get("update") else f"sortie récente de {a.get('known')}"
+        )
+    if a.get("known"):
+        item["agent_deja_connu"] = a["known"] + (f", sorti en {a['released']}" if a.get("released") else "")
     if a.get("survey"):
         item["sondage_ou_classement"] = True
     if a.get("prompting"):
@@ -132,6 +138,7 @@ def _payload(a: dict[str, Any]) -> dict[str, Any]:
 
 def select(articles: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
     """Lancements et sondages d'abord (c'est le cœur du site), puis le reste par importance."""
+    articles = [a for a in articles if not a.get("stale")]  # « lancement » d'un agent sorti depuis longtemps
     launches = sorted((a for a in articles if a.get("launch")), key=lambda a: a.get("score", 0), reverse=True)
     surveys = [a for a in store_mod.ranked([a for a in articles if a.get("survey")], PER_SOURCE)]
     chosen: dict[str, dict[str, Any]] = {}
@@ -153,7 +160,10 @@ Règles impératives :
 3. Écris en français clair : phrases courtes, sans jargon, termes techniques expliqués en quelques mots. Traduis les titres anglais.
 4. Désigne les articles uniquement par leur champ "id".
 5. Ne recopie pas les titres : reformule et explique.
-6. Réponds uniquement par un objet JSON valide, sans texte autour."""
+6. La date d'un article n'est PAS la date de sortie du produit. Un agent marqué "agent_deja_connu" est déjà sorti : n'écris jamais qu'il est lancé, déployé ou nouveau. Dis seulement ce qui est nouveau à son sujet, en rappelant depuis quand il existe si la date est donnée. S'il n'y a rien de neuf, n'en parle pas.
+7. Ne parle de « mise à jour » ou de « nouvelle version » que si l'article l'annonce explicitement.
+8. Un article sans "resume" ne te donne que son titre : n'ajoute aucun détail, reste bref.
+9. Réponds uniquement par un objet JSON valide, sans texte autour."""
 
 DIGEST_FORMAT = """Format de réponse (JSON) :
 {
@@ -448,6 +458,8 @@ def make_digest(
         except LLMError as exc:
             error = str(exc)
             print(f"  ! IA indisponible pour le digest : {error}")
+    if force and content is None and (directory / f"{key}.json").exists():
+        return None  # l'IA n'a pas répondu : garder l'édition existante
     edition = {
         "kind": "digest",
         "key": key,

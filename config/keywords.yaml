@@ -35,6 +35,40 @@ launch_terms:
   - nouvel agent
   - nouveaux agents
 
+# Pour un agent DÉJÀ CONNU, le titre doit contenir un de ces mots (ou un numéro de
+# version) pour parler de « mise à jour ».
+update_terms:
+  - new version
+  - new feature
+  - new features
+  - update
+  - updates
+  - updated
+  - upgrade
+  - upgrades
+  - adds
+  - gains
+  - expands
+  - overhaul
+  - overhauls
+  - revamps
+  - redesign
+  - rolls out
+  - rolling out
+  - now available
+  - in Europe
+  - in the EU
+  - nouvelle version
+  - nouvelle fonction
+  - nouvelles fonctions
+  - nouvelles fonctionnalités
+  - mise à jour
+  - ajoute
+  - s'enrichit
+  - refonte
+  - en Europe
+  - en France
+
 # Mots qui signalent qu'on parle d'un agent.
 agent_terms:
   - agent

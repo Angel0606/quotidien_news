@@ -19,7 +19,12 @@ on:
       timezone: "Europe/Paris"
     - cron: "7 15 * * *"
       timezone: "Europe/Paris"
-  workflow_dispatch: {} # bouton « Run workflow » pour lancer à la main
+  workflow_dispatch: # bouton « Run workflow » pour lancer à la main
+    inputs:
+      refaire:
+        description: "Réécrire le digest et le podcast du jour"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["config/**", "templates/**", "static/**", "quotidien/**"]
@@ -77,7 +82,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Un push de config régénère le site sans renvoyer d'alertes.
           NO_NOTIFY: ${{ github.event_name == 'push' && '--no-notify' || '' }}
-        run: python -m quotidien run $NO_NOTIFY
+          REFAIRE: ${{ inputs.refaire && '--force-digest' || '' }}
+        run: python -m quotidien run $NO_NOTIFY $REFAIRE
 
       - name: Conserver le nouvel épisode
         if: steps.run.outputs.episode

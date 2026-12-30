@@ -31,8 +31,8 @@ def test_new_agent_detected(rules, title):
 @pytest.mark.parametrize(
     ("title", "known"),
     [
-        ("OpenAI launches Dots, always-on agents inside ChatGPT", "OpenAI Dots"),
-        ("Meta lance Muse : cet agent IA réserve vos rendez-vous", "Meta Muse"),
+        ("OpenAI rolls out Dots agents in Europe", "OpenAI Dots"),
+        ("Google unveils Antigravity 3.0, its coding agent", "Google Antigravity"),
         ("Anthropic releases a new version of the Claude Code agent", "Claude Code"),
     ],
 )
@@ -41,7 +41,40 @@ def test_known_agent_is_update(rules, title, known):
     assert result["launch"] is True
     assert result["new_agent"] is False
     assert result["known"] == known
+    assert result["update"] is True and result["stale"] is False
 
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Meta lance Muse : Cet agent IA réserve vos rendez-vous, fait vos courses",
+        "Meta launches Muse AI agent despite internal privacy concerns",
+        "Meta lance l'agent Muse",
+        "OpenAI launches Dots, always-on agents inside ChatGPT",
+    ],
+)
+def test_late_article_is_not_a_launch(rules, title):
+    late = article(title) | {"published": "2026-12-29T10:00:00+00:00"}
+    result = detect.analyse(late, rules)
+    assert result["stale"] is True and result["launch"] is False
+
+
+def test_real_release_day_is_a_launch(rules):
+    result = detect.analyse(article("Meta launches Muse AI agent") | {"published": "2026-09-09T10:00:00+00:00"}, rules)
+    assert result["launch"] is True and result["stale"] is False and result["update"] is False
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Smartsheet Launches Plugin for Google Cloud's Gemini Agent",
+        "OpenAI launches Codex Security for agents",
+        "Meta's AI agent Muse imposes 'unfair' terms, German consumer group warns",
+    ],
+)
+def test_news_about_known_agent_is_kept(rules, title):
+    result = detect.analyse(article(title) | {"published": "2026-12-29T10:00:00+00:00"}, rules)
+    assert result["stale"] is False and result["launch"] is False
 
 @pytest.mark.parametrize(
     "title",

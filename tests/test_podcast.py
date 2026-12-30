@@ -128,3 +128,10 @@ def test_early_alerts_wait_until_seven():
     assert notify._hold({}, NOW.replace(hour=6)) == {}
     summer = notify._hold({}, datetime(2027, 7, 1, 3, 13, tzinfo=timezone.utc))
     assert datetime.fromtimestamp(int(summer["delay"]), timezone.utc).hour == 5
+
+
+def test_episode_redone_when_digest_rewritten(tmp_path):
+    ed = edition(tmp_path)
+    make(tmp_path, Voice((200, tone(150))), ed)
+    rewritten = ed | {"generated_at": "2026-12-30T10:00:00+00:00"}
+    assert make(tmp_path, Voice((200, tone(150))), rewritten) is not None
