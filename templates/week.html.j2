@@ -1,18 +1,17 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import article_card %}
+{% from "_macros.html.j2" import article_row %}
 {% block title %}{{ key | week_label }} · {{ site.title }}{% endblock %}
-{% block main_class %}page page-wide{% endblock %}
 {% block content %}
-<section class="section">
-  <header class="page-head">
+<section>
+  <header class="page-head page-head-inline">
     <h1>{{ key | week_label }}</h1>
     <p class="lede">{{ count }} articles · <a href="index.html">toutes les semaines</a></p>
   </header>
   {% for day, items in days %}
-    <h3 class="subhead">{{ day }}</h3>
-    <div class="list">
-      {% for a in items %}{{ article_card(a, ago) }}{% endfor %}
-    </div>
+    <h2 class="section-label">{{ day }} · {{ items | length }}</h2>
+    <ul class="rows rows-2">
+      {% for a in items %}{{ article_row(a, ago) }}{% endfor %}
+    </ul>
   {% endfor %}
 </section>
 {% endblock %}

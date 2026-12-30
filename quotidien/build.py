@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import shutil
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
@@ -117,6 +117,7 @@ def edition_view(edition: dict[str, Any]) -> dict[str, Any]:
         view["url"] = f"digest-{edition['key']}.html"
         view["label"] = day_fr(d)
         view["short_label"] = short_day_fr(d)
+        view["tiny_label"] = f"{d.day} {MONTHS[d.month - 1]}"
         view["kind_label"] = "Digest IA"
     elif edition["kind"] == "prompting":
         view["url"] = f"prompting-{edition['key']}.html"
@@ -237,6 +238,24 @@ def _feed_items(editions: list[dict], site_url: str) -> list[dict[str, Any]]:
     return sorted(items, key=lambda i: i["published"], reverse=True)[:FEED_LIMIT]
 
 
+def filter_counts(launches: list[dict[str, Any]], news: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Filtres de la page Veille : clé (reprise dans data-f des lignes), libellé, nombre d'articles."""
+    items = {a["id"]: a for a in launches + news}.values()
+    counts: Counter[str] = Counter()
+    for a in items:
+        if a.get("launch"):
+            counts["launch"] += 1
+            counts["new" if a.get("new_agent") else "update"] += 1
+        if a.get("category") == "officiel":
+            counts["official"] += 1
+        for tag in a.get("tags", []):
+            counts["t-" + tag.replace(" ", "-")] += 1
+    labels = {"launch": "Lancements", "new": "Nouveaux agents", "update": "Mises à jour", "official": "Sources officielles ✓"}
+    fixed = [{"key": k, "label": v, "count": counts[k]} for k, v in labels.items() if counts[k]]
+    tags = sorted((k for k in counts if k.startswith("t-")), key=lambda k: (-counts[k], k))
+    return fixed[:3] + [{"key": k, "label": k[2:].replace("-", " ").capitalize(), "count": counts[k]} for k in tags] + fixed[3:]
+
+
 def build_site(
     store: dict[str, Any],
     agents_cfg: dict[str, Any],
@@ -283,9 +302,11 @@ def build_site(
         digest=digests[0] if digests else None,
         review=reviews[0] if reviews else None,
         previous=digests[1:6],
-        launches=v["launches"][:6],
+        launches=v["launches"][:5],
+        launches_total=len(v["launches"]),
         sheet=sheets[0] if sheets else None,
         models=models_view,
+        guide=prompting_cfg or {},
     )
 
     for i, e in enumerate(digests):
@@ -339,7 +360,16 @@ def build_site(
         news=v["prompting_news"],
         guide=prompting_cfg or {},
     )
-    write("veille.html", "veille.html.j2", page="veille", launches=v["launches"], news=v["news"], news_total=v["news_total"])
+    write(
+        "veille.html",
+        "veille.html.j2",
+        page="veille",
+        launches=v["launches"],
+        news=v["news"],
+        news_total=v["news_total"],
+        filters=filter_counts(v["launches"], v["news"]),
+        filter_total=len({a["id"] for a in v["launches"] + v["news"]}),
+    )
 
     by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for e in digests:
@@ -382,6 +412,7 @@ def build_site(
     ]
     write("lancements.xml", "feed.xml.j2", feed_title=f"{site_cfg['title']} : lancements d'agents", items=launch_items)
 
-    shutil.copy(STATIC_DIR / "style.css", out_dir / "style.css")
+    for asset in ("style.css", "site.js"):
+        shutil.copy(STATIC_DIR / asset, out_dir / asset)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     return out_dir / "index.html"

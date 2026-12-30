@@ -1,85 +1,112 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import article_card, edition_link %}
+{% from "_macros.html.j2" import article_row, edition_link %}
 {% block title %}Prompting : bien écrire ses prompts · {{ site.title }}{% endblock %}
-{% block main_class %}page page-wide{% endblock %}
 {% block content %}
 
-<header class="page-head">
+<header class="page-head page-head-inline">
   <h1>Prompting</h1>
-  <p class="lede">Ce qui marche pour obtenir de meilleures réponses des IA : les bases, la fiche de la semaine et l'actu des méthodes, pour garder ses compétences à jour.</p>
+  <p class="lede">Ce qui marche pour obtenir de meilleures réponses des IA, et l'actu des méthodes pour garder ses compétences à jour</p>
 </header>
 
-<div class="home-grid">
-  <section class="lead">
-    {% if sheet %}
-      <a class="lead-card" href="{{ sheet.url }}">
-        <span class="kicker">Fiche prompting · {{ sheet.label }}</span>
-        <span class="lead-title">{{ sheet.content.titre }}</span>
-        {% if sheet.content.chapo %}<span class="lead-chapo">{{ sheet.content.chapo }}</span>{% endif %}
-        <span class="meta">{{ sheet.minutes }} min de lecture{% if not sheet.llm %} · fiche automatique{% endif %} · Lire la fiche →</span>
-      </a>
-      {% if sheet.content.techniques %}
-        <h2 class="section-label">Les techniques de la semaine</h2>
-        <ul class="today">
-          {% for t in sheet.content.techniques %}
-            <li><span class="emoji" aria-hidden="true">✍️</span> <strong>{{ t.nom }}</strong> : {{ t.quand }}</li>
+<div class="tabs" data-tabs>
+  <nav class="tabbar" role="tablist" aria-label="Rubriques de la page">
+    <a role="tab" href="#essentiel">L'essentiel</a>
+    <a role="tab" href="#actu">Actu du prompting · {{ news | length }}</a>
+    <a role="tab" href="#guides">Guides officiels · {{ (guide.guides or []) | length }}</a>
+    {% if sheets | length > 1 %}<a role="tab" href="#fiches">Fiches précédentes · {{ sheets | length - 1 }}</a>{% endif %}
+  </nav>
+
+  <section class="tabpanel" id="essentiel" aria-label="L'essentiel">
+    <div class="split">
+      <div>
+        {% if sheet %}
+          <div class="card sheet-band">
+            <a class="card-link" href="{{ sheet.url }}">
+              <span class="kicker">Fiche de la semaine · {{ sheet.label }}</span>
+              <span class="card-title">{{ sheet.content.titre }}</span>
+              <span class="meta">{{ sheet.minutes }} min de lecture{% if not sheet.llm %} · fiche automatique{% endif %} · Lire la fiche →</span>
+            </a>
+            {% if sheet.content.techniques %}
+              <ul class="mini-list">
+                {% for t in sheet.content.techniques %}
+                  <li>✍️ <strong>{{ t.nom }}</strong>{% if t.quand %} : {{ t.quand }}{% endif %}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="empty">La première fiche de la semaine sera publiée lundi prochain.</p>
+        {% endif %}
+
+        <h2 class="section-label" id="bases">Les bases qui marchent</h2>
+        {% if guide.intro %}<p class="side-text">{{ guide.intro }}</p>{% endif %}
+        <div class="grid grid-3 bases">
+          {% for b in guide.bases or [] %}
+            <article class="card basis">
+              <h3><span class="rank">{{ loop.index }}.</span> {{ b.title }}</h3>
+              <p>{{ b.text }}</p>
+              {% if b.before %}
+                <details class="example-box">
+                  <summary>Avant / après</summary>
+                  <p class="example"><span class="example-label bad">Au lieu de</span> {{ b.before }}</p>
+                  <p class="example"><span class="example-label good">Écrivez plutôt</span> {{ b.after }}</p>
+                </details>
+              {% endif %}
+            </article>
           {% endfor %}
-        </ul>
-      {% endif %}
+        </div>
+      </div>
+
+      <aside class="glance">
+        {% if guide.meta_prompt %}
+          <div class="card">
+            <span class="kicker">{{ guide.meta_prompt.title }}</span>
+            <p class="side-text">{{ guide.meta_prompt.text }}</p>
+            <pre class="prompt" id="meta-prompt">{{ guide.meta_prompt.prompt }}</pre>
+            <button class="btn" type="button" data-copy="#meta-prompt" hidden>📋 Copier le prompt</button>
+          </div>
+        {% endif %}
+        {% if news %}
+          <div class="card">
+            <span class="kicker muted-kicker">Dernières actus</span>
+            <ul class="rows">
+              {% for a in news[:4] %}{{ article_row(a, ago, show_badge=False) }}{% endfor %}
+            </ul>
+            <a class="more" href="#actu">Les {{ news | length }} articles →</a>
+          </div>
+        {% endif %}
+      </aside>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="actu" aria-label="Actu du prompting">
+    <h2 class="section-label">L'actu du prompting · 30 derniers jours</h2>
+    {% if news %}
+      <ul class="rows rows-2">
+        {% for a in news %}{{ article_row(a, ago, show_badge=False) }}{% endfor %}
+      </ul>
     {% else %}
-      <p class="empty">La première fiche de la semaine sera publiée lundi prochain.</p>
+      <p class="empty">Aucun article sur le prompting ce mois-ci.</p>
     {% endif %}
   </section>
 
-  <aside class="side">
-    {% if guide.meta_prompt %}
-      <h2 class="section-label">{{ guide.meta_prompt.title }}</h2>
-      <p class="side-text">{{ guide.meta_prompt.text }}</p>
-      <pre class="prompt">{{ guide.meta_prompt.prompt }}</pre>
-    {% endif %}
+  <section class="tabpanel" id="guides" aria-label="Guides officiels">
     <h2 class="section-label">Guides officiels</h2>
-    <ul class="link-list">
+    <p class="side-text">Les guides publiés par les éditeurs, mis à jour à chaque nouvelle génération de modèles.</p>
+    <ul class="link-list link-cols">
       {% for g in guide.guides or [] %}
         <li><a href="{{ g.url }}" target="_blank" rel="noopener">{{ g.name }}</a></li>
       {% endfor %}
     </ul>
-  </aside>
-</div>
-
-<section class="section" id="bases">
-  <h2 class="section-label">Les bases qui marchent</h2>
-  {% if guide.intro %}<p class="side-text">{{ guide.intro }}</p>{% endif %}
-  <div class="grid bases">
-    {% for b in guide.bases or [] %}
-      <article class="card basis">
-        <h3><span class="rank">{{ loop.index }}.</span> {{ b.title }}</h3>
-        <p>{{ b.text }}</p>
-        {% if b.before %}
-          <p class="example"><span class="example-label bad">Au lieu de</span> {{ b.before }}</p>
-          <p class="example"><span class="example-label good">Écrivez plutôt</span> {{ b.after }}</p>
-        {% endif %}
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section" id="actu">
-  <h2 class="section-label">L'actu du prompting · 30 derniers jours</h2>
-  {% if news %}
-    <div class="list">
-      {% for a in news %}{{ article_card(a, ago, show_badge=False) }}{% endfor %}
-    </div>
-  {% else %}
-    <p class="empty">Aucun article sur le prompting ce mois-ci.</p>
-  {% endif %}
-</section>
-
-{% if sheets | length > 1 %}
-  <section class="section">
-    <h2 class="section-label">Fiches précédentes</h2>
-    <div class="edition-list">
-      {% for e in sheets[1:] %}{{ edition_link(e, root) }}{% endfor %}
-    </div>
   </section>
-{% endif %}
+
+  {% if sheets | length > 1 %}
+    <section class="tabpanel" id="fiches" aria-label="Fiches précédentes">
+      <h2 class="section-label">Fiches précédentes</h2>
+      <div class="edition-list">
+        {% for e in sheets[1:] %}{{ edition_link(e, root) }}{% endfor %}
+      </div>
+    </section>
+  {% endif %}
+</div>
 {% endblock %}

@@ -17,29 +17,28 @@
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="masthead">
     <div class="masthead-inner">
-      <a class="brand" href="{{ root }}index.html">
-        <span class="brand-name">{{ site.title }}</span>
-        <span class="brand-tag">{{ site.subtitle }}</span>
-      </a>
+      <a class="brand" href="{{ root }}index.html" title="{{ site.subtitle }}">{{ site.title }}</a>
       <nav class="nav" aria-label="Sections">
+        <a href="{{ root }}index.html"{% if page == 'accueil' %} aria-current="page"{% endif %}>Accueil</a>
         <a href="{{ root }}digest.html"{% if page == 'digest' %} aria-current="page"{% endif %} title="Dernier digest (quotidien)">Digest du jour</a>
         <a href="{{ root }}revue.html"{% if page == 'revue' %} aria-current="page"{% endif %} title="Revue de la semaine">Revue de la semaine</a>
         <a href="{{ root }}modeles.html"{% if page == 'modeles' %} aria-current="page"{% endif %} title="Classement des modèles d'IA, mis à jour chaque jour">Quel modèle ?</a>
         <a href="{{ root }}prompting.html"{% if page == 'prompting' %} aria-current="page"{% endif %} title="Bien écrire ses prompts : bases, fiche de la semaine, actu">Prompting</a>
-        <a href="{{ root }}veille.html"{% if page == 'veille' %} aria-current="page"{% endif %} title="Tous les articles collectés, en direct">Veille en direct</a>
+        <a href="{{ root }}veille.html"{% if page == 'veille' %} aria-current="page"{% endif %} title="Tous les articles collectés, en direct">Veille</a>
         <a href="{{ root }}archives.html"{% if page == 'archives' %} aria-current="page"{% endif %} title="Toutes les éditions">Archives</a>
       </nav>
+      <span class="updated">Mis à jour le {{ updated }}</span>
     </div>
   </header>
 
-  <main id="contenu" class="{% block main_class %}page{% endblock %}">
+  <main id="contenu" class="{% block main_class %}page page-wide{% endblock %}">
     {% block content %}{% endblock %}
   </main>
 
   <footer class="footer">
-    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %}</p>
-    <p>Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a></p>
+    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a></p>
     <p class="muted">Éditions rédigées automatiquement par une IA à partir des articles cités, sans vérification humaine. Les liens mènent aux sources d'origine : vérifiez avant de vous y fier.</p>
   </footer>
+  <script src="{{ root }}site.js" defer></script>
 </body>
 </html>

@@ -1,34 +1,50 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import article_card %}
+{% from "_macros.html.j2" import article_row %}
 {% block title %}Veille en direct · {{ site.title }}{% endblock %}
-{% block main_class %}page page-wide{% endblock %}
 {% block content %}
 
-<header class="page-head">
+<header class="page-head page-head-inline">
   <h1>Veille en direct</h1>
-  <p class="lede">Tous les articles collectés automatiquement, avant rédaction. Lancements détectés par mots-clés : à vérifier.</p>
+  <p class="lede">Les articles collectés automatiquement, avant rédaction · lancements détectés par mots-clés : à vérifier</p>
 </header>
 
-<section class="section" id="lancements">
-  <h2 class="section-label">Lancements d'agents · 7 derniers jours</h2>
-  {% if launches %}
-    <div class="grid">
-      {% for a in launches %}{{ article_card(a, ago) }}{% endfor %}
+<div data-filter>
+  <div class="filter-bar">
+    <div class="chips" role="group" aria-label="Filtrer">
+      <button type="button" class="chip" data-f="all" aria-pressed="true">Tout <span>{{ filter_total }}</span></button>
+      {% for f in filters %}
+        <button type="button" class="chip" data-f="{{ f.key }}" aria-pressed="false">{{ f.label }} <span>{{ f.count }}</span></button>
+      {% endfor %}
     </div>
-  {% else %}
-    <p class="empty">Aucun lancement d'agent détecté cette semaine.</p>
-  {% endif %}
-</section>
+    <input type="search" class="search" placeholder="🔎 Filtrer les titres…" aria-label="Filtrer les titres">
+  </div>
 
-<section class="section" id="actu">
-  <h2 class="section-label">Actu IA · dernières 48 h{% if news_total > news | length %} · {{ news | length }} sur {{ news_total }}{% endif %}</h2>
-  {% if news %}
-    <div class="list">
-      {% for a in news %}{{ article_card(a, ago) }}{% endfor %}
-    </div>
-  {% else %}
-    <p class="empty">Rien de neuf ces dernières 48 heures.</p>
-  {% endif %}
-  <p><a class="more" href="archives/index.html">Toute la veille, semaine par semaine →</a></p>
-</section>
+  <div class="cols-2">
+    <section id="lancements">
+      <h2 class="section-label">Lancements d'agents · 7 derniers jours · {{ launches | length }}</h2>
+      {% if launches %}
+        <ul class="rows" data-list>
+          {% for a in launches %}{{ article_row(a, ago) }}{% endfor %}
+        </ul>
+        <p class="empty" data-empty hidden>Aucun lancement pour ce filtre.</p>
+      {% else %}
+        <p class="empty">Aucun lancement d'agent détecté cette semaine.</p>
+      {% endif %}
+    </section>
+
+    <section id="actu">
+      <h2 class="section-label">Actu IA · dernières 48 h{% if news_total > news | length %} · {{ news | length }} sur {{ news_total }}{% else %} · {{ news | length }}{% endif %}</h2>
+      {% if news %}
+        <ul class="rows" data-list data-limit="20">
+          {% for a in news %}{{ article_row(a, ago) }}{% endfor %}
+        </ul>
+        <p class="empty" data-empty hidden>Aucun article pour ce filtre.</p>
+        <button type="button" class="more-btn" data-more hidden>Afficher plus ↓</button>
+      {% else %}
+        <p class="empty">Rien de neuf ces dernières 48 heures.</p>
+      {% endif %}
+      <p><a class="more" href="archives/index.html">Toute la veille, semaine par semaine →</a></p>
+    </section>
+  </div>
+</div>
 {% endblock %}

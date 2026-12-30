@@ -1,87 +1,106 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import edition_link %}
-{% block main_class %}page page-wide{% endblock %}
 {% block content %}
+<h1 class="sr-only">{{ site.title }} · {{ site.subtitle }}</h1>
 
-<header class="page-head">
-  <h1>Les agents IA, chaque matin</h1>
-  <p class="lede">Un digest rédigé chaque jour, une revue chaque semaine, et ce que disent les sondages sur quel agent utiliser · mis à jour le {{ updated }}</p>
-</header>
-
-<div class="home-grid">
-  <section class="lead">
+<div class="dash">
+  <section class="dash-lead" aria-label="Digest du jour">
     {% if digest %}
-      <a class="lead-card" href="{{ digest.url }}">
-        <span class="kicker">Dernier digest · {{ digest.label }}</span>
-        <span class="lead-title">{{ digest.content.titre }}</span>
-        {% if digest.content.chapo %}<span class="lead-chapo">{{ digest.content.chapo }}</span>{% endif %}
-        <span class="meta">{{ digest.minutes }} min de lecture{% if not digest.llm %} · édition automatique{% endif %} · Lire l'édition →</span>
-      </a>
+      <p class="kicker">Digest du jour · {{ digest.label }}</p>
+      <h2 class="lead-title"><a href="{{ digest.url }}">{{ digest.content.titre }}</a></h2>
+      {% if digest.content.chapo %}<p class="lead-chapo">{{ digest.content.chapo }}</p>{% endif %}
+      <p class="meta">{{ digest.minutes }} min de lecture · {{ digest.sources | length }} sources{% if not digest.llm %} · édition automatique{% endif %} · <a href="{{ digest.url }}">Lire l'édition →</a></p>
       {% if digest.content.aujourdhui %}
-        <h2 class="section-label">Aujourd'hui</h2>
+        <h2 class="section-label">Aujourd'hui en {{ digest.content.aujourdhui | length }} points</h2>
         <ul class="today">
           {% for item in digest.content.aujourdhui %}
             <li><span class="emoji" aria-hidden="true">{{ item.emoji }}</span> {{ item.texte }}</li>
           {% endfor %}
         </ul>
       {% endif %}
+      <p class="meta previous">
+        {% if previous %}Éditions précédentes :
+          {% for e in previous %}<a href="{{ e.url }}" title="{{ e.content.titre }}">{{ e.tiny_label }}</a>{% if not loop.last %} · {% endif %}{% endfor %} ·
+        {% endif %}
+        <a href="archives.html">toutes les archives →</a>
+      </p>
     {% else %}
       <p class="empty">Le premier digest sera publié au prochain passage.</p>
     {% endif %}
   </section>
 
-  <aside class="side">
-    {% if review %}
-      <h2 class="section-label">Revue de la semaine</h2>
-      {{ edition_link(review, root) }}
-    {% endif %}
-
-    <h2 class="section-label">Lancements détectés cette semaine</h2>
+  <section class="dash-mid">
+    <details class="fold" open data-fold-mobile>
+    <summary><h2 class="section-label">Lancements détectés · 7 jours{% if launches_total %} · {{ launches_total }}{% endif %}</h2></summary>
     {% if launches %}
-      <ul class="compact">
+      <ul class="rows">
         {% for a in launches %}
           <li>
-            {% if a.new_agent %}<span class="badge badge-new">Nouveau</span>{% endif %}
-            <a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a>
+            <a class="row-title" href="{{ a.link }}" target="_blank" rel="noopener" title="{{ a.title }}">
+              {%- if a.new_agent %}<span class="badge badge-new">Nouveau</span>{% else %}<span class="badge badge-update">Mise à jour</span>{% endif %} {{ a.title }}</a>
             <span class="meta">{{ a.publisher }} · {{ ago(a.published) }}</span>
           </li>
         {% endfor %}
       </ul>
-      <p><a class="more" href="veille.html#lancements">Tous les lancements →</a></p>
+      <p><a class="more" href="veille.html">Tous les lancements ({{ launches_total }}) →</a></p>
     {% else %}
       <p class="muted">Aucun lancement détecté cette semaine.</p>
     {% endif %}
+    </details>
 
-    <h2 class="section-label">Les modèles les plus performants</h2>
+    <details class="fold" open data-fold-mobile>
+    <summary><h2 class="section-label">Les modèles les plus performants</h2></summary>
     {% if models.available %}
-      <ol class="mini-rank">
+      {% set best = models.top[0].index %}
+      <ol class="top-mini">
         {% for m in models.top[:5] %}
-          <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · indice {{ m.index | num }}</span></li>
+          <li title="{{ m.creator }}">
+            <span class="top-rank">{{ m.rank }}</span>
+            <span class="top-name">{{ m.name }}</span>
+            <span class="bar" style="--w: {{ (m.index / best * 100) | round(1) }}%{% if m.color %}; --c: {{ m.color }}{% endif %}"></span>
+            <span class="index-value">{{ m.index | num(0) }}</span>
+          </li>
         {% endfor %}
       </ol>
-      <p><a class="more" href="modeles.html">Tout le classement, mis à jour chaque jour →</a></p>
+      <p><a class="more" href="modeles.html">Tout le classement →</a></p>
     {% else %}
       <p><a class="more" href="modeles.html">Quel modèle choisir ? →</a></p>
     {% endif %}
+    </details>
+  </section>
 
-    <h2 class="section-label">Prompting</h2>
-    {% if sheet %}
-      {{ edition_link(sheet, root) }}
-    {% else %}
-      <p class="side-text">Les bases pour bien écrire ses prompts, et chaque semaine les techniques qui marchent.</p>
+  <aside class="dash-side">
+    {% if review %}
+      <a class="card card-link" href="{{ review.url }}">
+        <span class="kicker">Revue de la semaine · S{{ review.key[-2:] }}</span>
+        <span class="card-title">{{ review.content.titre }}</span>
+        <span class="meta">{{ review.minutes }} min de lecture · Lire →</span>
+      </a>
     {% endif %}
-    <p><a class="more" href="prompting.html">La page Prompting →</a></p>
+    <div class="card">
+      {% if sheet %}
+        <a class="card-link" href="{{ sheet.url }}">
+          <span class="kicker">Fiche prompting · S{{ sheet.key[-2:] }}</span>
+          <span class="card-title">{{ sheet.content.titre }}</span>
+        </a>
+        {% if sheet.content.techniques %}
+          <ul class="mini-list">
+            {% for t in sheet.content.techniques[:3] %}<li>✍️ {{ t.nom }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+      {% else %}
+        <span class="kicker">Prompting</span>
+        <p class="side-text">Les bases pour bien écrire ses prompts, et chaque semaine les techniques qui marchent.</p>
+      {% endif %}
+      <a class="more" href="prompting.html">La page Prompting →</a>
+    </div>
+    {% if guide.meta_prompt %}
+      <div class="card">
+        <span class="kicker">{{ guide.meta_prompt.title }}</span>
+        <pre class="prompt prompt-clamp" id="meta-prompt">{{ guide.meta_prompt.prompt }}</pre>
+        <button class="btn" type="button" data-copy="#meta-prompt" hidden>Copier le prompt</button>
+        <a class="more" href="prompting.html">Comment s'en servir →</a>
+      </div>
+    {% endif %}
   </aside>
 </div>
-
-{% if previous %}
-  <section class="section">
-    <h2 class="section-label">Éditions précédentes</h2>
-    <div class="edition-list">
-      {% for e in previous %}{{ edition_link(e, root) }}{% endfor %}
-    </div>
-    <p><a class="more" href="archives.html">Toutes les archives →</a></p>
-  </section>
-{% endif %}
-
 {% endblock %}

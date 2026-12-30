@@ -1,18 +1,17 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import article_card %}
+{% from "_macros.html.j2" import article_row %}
 {% block title %}Quel modèle d'IA choisir ? · {{ site.title }}{% endblock %}
-{% block main_class %}page page-wide{% endblock %}
 
 {% macro access_link(m) %}
-{% if m.access %}<a href="{{ m.access.url }}" target="_blank" rel="noopener">{{ m.access.app }}</a><span class="access-note">{{ m.access.free }}</span>{% else %}<span class="muted">via API</span>{% endif %}
+{% if m.access %}<a href="{{ m.access.url }}" target="_blank" rel="noopener" title="{{ m.access.free }}">{{ m.access.app }}</a> <span class="access-note">{{ m.access.free }}</span>{% else %}<span class="muted">via API</span>{% endif %}
 {% endmacro %}
 
 {% macro mini_list(items, value_label) %}
-<ol class="mini-rank">
+<ol class="mini-rank mini-cols">
   {% for m in items %}
     <li>
       <span class="mini-name">{{ m.name }}</span>
-      <span class="meta">{{ m.creator }} · indice {{ m.index | num }}{% if value_label == 'speed' %} · {{ m.speed | num(0) }} jetons/s{% elif value_label == 'value' %} · {{ m.cost_per_task | usd }} par tâche{% endif %}</span>
+      <span class="meta">{{ m.creator }} · indice {{ m.index | num }}{% if value_label == 'speed' %} · {{ m.speed | num(0) }} jetons/s{% elif value_label == 'value' %} · {{ m.cost_per_task | usd }} par tâche{% endif %}{% if m.access %} · <a href="{{ m.access.url }}" target="_blank" rel="noopener">{{ m.access.app }}</a>{% endif %}</span>
     </li>
   {% endfor %}
 </ol>
@@ -20,159 +19,203 @@
 
 {% block content %}
 
-<header class="page-head">
+<header class="page-head page-head-inline">
   <h1>Quel modèle d'IA choisir ?</h1>
   {% if models.available %}
-    <p class="lede">Les {{ models.count }} modèles évalués par les tests indépendants d'<a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>, du plus au moins performant. Mis à jour chaque jour · relevé du {{ models.fetched_at | date_fr }}.</p>
+    <p class="lede">{{ models.count }} modèles évalués par <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a> · relevé du {{ models.fetched_at | date_fr }}</p>
   {% else %}
     <p class="lede">Le classement des modèles sera affiché après le prochain relevé quotidien.</p>
   {% endif %}
 </header>
 
 {% if models.available %}
-  <p class="howto"><strong>Comment lire ce classement.</strong> L'<em>indice d'intelligence</em> (version {{ models.index_version | num }}) est une note sur 100 qui combine de nombreux tests indépendants : raisonnement, connaissances, code, tâches professionnelles. Un écart de 2 à 3 points est faible ; au-delà de 10 points, la différence se sent à l'usage. Les versions gratuites des applis donnent souvent accès à un modèle plus léger que celui du classement.</p>
+  <details class="howto">
+    <summary>ⓘ Comment lire ce classement</summary>
+    <p>L'<em>indice d'intelligence</em> (version {{ models.index_version | num }}) est une note sur 100 qui combine de nombreux tests indépendants : raisonnement, connaissances, code, tâches professionnelles. Un écart de 2 à 3 points est faible ; au-delà de 10 points, la différence se sent à l'usage. Les versions gratuites des applis donnent souvent accès à un modèle plus léger que celui du classement. Prix pour les développeurs (API), en dollars par million de jetons ; vitesse en jetons par seconde (un jeton ≈ ¾ de mot).</p>
+  </details>
+{% endif %}
 
-  {% if models.events %}
-    <section class="section">
-      <h2 class="section-label">🆕 Entrés récemment dans le top 10</h2>
-      <ul class="compact">
-        {% for e in models.events %}
-          <li><strong>{{ e.name }}</strong> <span class="meta">{{ e.creator }} · entré {{ e.rank }}<sup>e</sup> avec un indice de {{ e.index | num }} · le {{ e.date | date_fr }}</span></li>
-        {% endfor %}
-      </ul>
+<div class="tabs" data-tabs>
+  <nav class="tabbar" role="tablist" aria-label="Rubriques de la page">
+    {% if models.available %}
+      <a role="tab" href="#classement">Classement</a>
+      <a role="tab" href="#qualite-prix">Qualité-prix</a>
+      <a role="tab" href="#rapides">Les plus rapides</a>
+      <a role="tab" href="#ouverts">Modèles ouverts</a>
+      {% if models.domain_leaders %}<a role="tab" href="#domaines">Par domaine</a>{% endif %}
+    {% endif %}
+    <a role="tab" href="#agents">Et les agents ?</a>
+    <a role="tab" href="#sondages">Sondages</a>
+  </nav>
+
+  {% if models.available %}
+    <section class="tabpanel" id="classement" aria-label="Classement">
+      <div class="split">
+        <div>
+          <div class="table-wrap">
+            <table class="models">
+              <thead>
+                <tr>
+                  <th class="num">#</th>
+                  <th>Modèle</th>
+                  <th>Indice</th>
+                  <th class="num" title="Entrée / sortie, en dollars par million de jetons">Prix API</th>
+                  <th class="num">Vitesse</th>
+                  <th>Où l'essayer</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% set best = models.top[0].index if models.top else 100 %}
+                {% for m in models.top %}
+                  <tr>
+                    <td class="num rank-cell">{{ m.rank }}</td>
+                    <td class="name-cell" title="{% if m.release_date %}Sorti le {{ m.release_date | date_short }}{% endif %}{% if m.variant %} · réglage {{ m.variant | lower }}{% endif %}">
+                      <strong>{{ m.name }}</strong>{% if m.open_weights %} <span class="badge badge-open" title="Poids téléchargeables : utilisable chez soi ou chez n'importe quel hébergeur (d'après la famille du modèle)">ouvert</span>{% endif %}
+                      <span class="model-sub">{{ m.creator }}{% if m.release_date %} · {{ m.release_date | date_short }}{% endif %}</span>
+                    </td>
+                    <td class="index-cell">
+                      <span class="bar" style="--w: {{ (m.index / best * 100) | round(1) }}%{% if m.color %}; --c: {{ m.color }}{% endif %}"></span>
+                      <span class="index-value">{{ m.index | num }}</span>
+                    </td>
+                    <td class="num price-cell">{% if m.price_in is not none %}{{ m.price_in | usd }} / {{ m.price_out | usd }}{% else %}—{% endif %}</td>
+                    <td class="num speed-cell">{% if m.speed %}{{ m.speed | num(0) }} j/s{% else %}—{% endif %}</td>
+                    <td class="access">{{ access_link(m) }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          <p class="meta">j/s : jetons par seconde. Données : <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>, mises à jour chaque jour.</p>
+        </div>
+
+        <aside class="glance" aria-label="En un coup d'œil">
+          <h2 class="section-label">En un coup d'œil</h2>
+          {% if models.events %}
+            <div class="card glance-card glance-new">
+              <span class="kicker">🆕 Entré récemment dans le top 10</span>
+              {% for e in models.events[:2] %}
+                <span class="card-title">{{ e.name }}</span>
+                <span class="meta">{{ e.creator }} · entré {{ e.rank }}<sup>e</sup> · le {{ e.date | date_fr }}</span>
+              {% endfor %}
+            </div>
+          {% endif %}
+          {% if models.top %}
+            <a class="card glance-card" href="#classement"><span class="kicker muted-kicker">🏆 Le plus performant</span><span class="card-title">{{ models.top[0].name }}</span><span class="meta">{{ models.top[0].creator }} · indice {{ models.top[0].index | num }}</span></a>
+          {% endif %}
+          {% if models.value %}
+            <a class="card glance-card" href="#qualite-prix"><span class="kicker muted-kicker">💶 Meilleur qualité-prix</span><span class="card-title">{{ models.value[0].name }}</span><span class="meta">indice {{ models.value[0].index | num }} · {{ models.value[0].cost_per_task | usd }} par tâche</span></a>
+          {% endif %}
+          {% if models.fast %}
+            <a class="card glance-card" href="#rapides"><span class="kicker muted-kicker">⚡ Le plus rapide (top 30)</span><span class="card-title">{{ models.fast[0].name }}</span><span class="meta">indice {{ models.fast[0].index | num }} · {{ models.fast[0].speed | num(0) }} jetons/s</span></a>
+          {% endif %}
+          {% if models.open_models %}
+            <a class="card glance-card" href="#ouverts"><span class="kicker muted-kicker">🔓 Meilleur modèle ouvert</span><span class="card-title">{{ models.open_models[0].name }}</span><span class="meta">{{ models.open_models[0].creator }} · indice {{ models.open_models[0].index | num }}</span></a>
+          {% endif %}
+          {% if models.domain_leaders %}
+            <a class="card glance-card" href="#domaines"><span class="kicker muted-kicker">🧑‍⚖️ Par domaine</span>
+              <span class="meta glance-domains">
+                {%- for name, group in models.domain_leaders | groupby(attribute="models.0.name") %}
+                  <strong>{{ name }}</strong> : {% for d in group %}{{ d.label }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}<br>{% endif %}
+                {%- endfor %}
+              </span>
+            </a>
+          {% endif %}
+        </aside>
+      </div>
     </section>
-  {% endif %}
 
-  <section class="section" id="classement">
-    <h2 class="section-label">Les plus performants</h2>
-    <div class="table-wrap">
-      <table class="models">
-        <thead>
-          <tr>
-            <th class="num">#</th>
-            <th>Modèle</th>
-            <th>Indice</th>
-            <th class="num">Prix API<br><span>entrée / sortie, par million de jetons</span></th>
-            <th class="num">Vitesse</th>
-            <th>Où l'essayer</th>
-          </tr>
-        </thead>
-        <tbody>
-          {% set best = models.top[0].index if models.top else 100 %}
-          {% for m in models.top %}
-            <tr>
-              <td class="num rank-cell">{{ m.rank }}</td>
-              <td>
-                <strong>{{ m.name }}</strong>{% if m.open_weights %} <span class="badge badge-open" title="Poids téléchargeables : utilisable chez soi ou chez n'importe quel hébergeur (d'après la famille du modèle)">ouvert</span>{% endif %}
-                <span class="model-sub">{{ m.creator }}{% if m.release_date %} · sorti le {{ m.release_date | date_short }}{% endif %}{% if m.variant %} · réglage {{ m.variant | lower }}{% endif %}</span>
-              </td>
-              <td class="index-cell">
-                <span class="bar" style="--w: {{ (m.index / best * 100) | round(1) }}%{% if m.color %}; --c: {{ m.color }}{% endif %}"></span>
-                <span class="index-value">{{ m.index | num }}</span>
-              </td>
-              <td class="num">{% if m.price_in is not none %}{{ m.price_in | usd }} / {{ m.price_out | usd }}{% else %}—{% endif %}</td>
-              <td class="num">{% if m.speed %}{{ m.speed | num(0) }} jetons/s{% else %}—{% endif %}</td>
-              <td class="access">{{ access_link(m) }}</td>
-            </tr>
-          {% endfor %}
-        </tbody>
-      </table>
-    </div>
-    <p class="meta">Prix pour les développeurs (API), en dollars. La vitesse est mesurée en jetons par seconde (un jeton ≈ ¾ de mot). Données : <a href="https://artificialanalysis.ai/" target="_blank" rel="noopener">Artificial Analysis</a>.</p>
-  </section>
-
-  <div class="trio">
-    <section>
+    <section class="tabpanel" id="qualite-prix" aria-label="Qualité-prix">
       <h2 class="section-label">💶 Meilleur rapport qualité-prix</h2>
       <p class="side-text">Parmi les modèles proches des meilleurs (au moins 75 % de l'indice du n°1), ceux qui coûtent le moins cher par tâche.</p>
       {{ mini_list(models.value, 'value') }}
     </section>
-    <section>
+
+    <section class="tabpanel" id="rapides" aria-label="Les plus rapides">
       <h2 class="section-label">⚡ Les plus rapides</h2>
       <p class="side-text">Parmi les 30 meilleurs, ceux qui écrivent le plus vite.</p>
       {{ mini_list(models.fast, 'speed') }}
     </section>
-    <section>
+
+    <section class="tabpanel" id="ouverts" aria-label="Modèles ouverts">
       <h2 class="section-label">🔓 Meilleurs modèles ouverts</h2>
       <p class="side-text">Téléchargeables : utilisables chez soi, chez n'importe quel hébergeur, sans dépendre de l'éditeur.</p>
-      {{ mini_list(models.open_models[:6], 'open') }}
+      {{ mini_list(models.open_models, 'open') }}
     </section>
-  </div>
 
-  {% if models.domain_leaders %}
-    <section class="section" id="domaines">
-      <h2 class="section-label">Le meilleur selon le domaine</h2>
-      <div class="grid domains">
-        {% for d in models.domain_leaders %}
-          <article class="card">
-            <h3>{{ d.label }}</h3>
-            <ol class="mini-rank">
-              {% for m in d.models %}
-                <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · {{ m.domains[d.label] | num }}</span></li>
-              {% endfor %}
-            </ol>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
-{% endif %}
-
-<section class="section" id="agents">
-  <h2 class="section-label">Et les agents ?</h2>
-  <p class="side-text">Les agents utilisent ces modèles pour agir à votre place. Le tableau, mis à jour le {{ agents_updated }}, s'appuie sur les sondages quand il y en a, sinon sur des revues spécialisées (c'est alors indiqué).</p>
-  <div class="table-wrap">
-    <table class="agents">
-      <thead>
-        <tr><th>Usage</th><th>Agent</th><th>Prix</th><th>Ce qu'en disent les sondages et revues</th></tr>
-      </thead>
-      <tbody>
-        {% for group in table %}
-          {% for agent in group.agents %}
-            <tr{% if loop.first %} class="group-start"{% endif %}>
-              {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.agents | length }}">{{ group.label }}</th>{% endif %}
-              <td><strong>{{ agent.name }}</strong><br><span class="muted">{{ agent.vendor }}</span></td>
-              <td><span class="price price-{{ agent.price | replace(' ', '-') | replace("'", '') }}">{{ agent.price }}</span></td>
-              <td>{{ agent.evidence }}{% if agent.source %} <a class="src" href="{{ agent.source }}" target="_blank" rel="noopener">source</a>{% endif %}</td>
-            </tr>
+    {% if models.domain_leaders %}
+      <section class="tabpanel" id="domaines" aria-label="Par domaine">
+        <h2 class="section-label">Le meilleur selon le domaine</h2>
+        <div class="grid grid-3 domains">
+          {% for d in models.domain_leaders %}
+            <article class="card">
+              <h3>{{ d.label }}</h3>
+              <ol class="mini-rank">
+                {% for m in d.models %}
+                  <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · {{ m.domains[d.label] | num }}</span></li>
+                {% endfor %}
+              </ol>
+            </article>
           {% endfor %}
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="section" id="sondages">
-  <h2 class="section-label">Les sondages de référence</h2>
-  <div class="grid">
-    {% for s in surveys %}
-      <article class="card survey">
-        <h3>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</h3>
-        <p class="meta">{{ s.when }}</p>
-        <p>{{ s.finding }}</p>
-        {% if s.next %}<p class="meta">Prochaine édition : {{ s.next }}</p>{% endif %}
-      </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="section" id="classements">
-  <h2 class="section-label">Autres classements à consulter</h2>
-  <ul class="link-list">
-    {% for l in leaderboards %}
-      <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a> <span class="muted">{{ l.what }}</span></li>
-    {% endfor %}
-  </ul>
-</section>
-
-<section class="section">
-  <h2 class="section-label">Sondages et études dans l'actu (30 derniers jours)</h2>
-  {% if survey_news %}
-    <div class="list">
-      {% for a in survey_news %}{{ article_card(a, ago, show_badge=False) }}{% endfor %}
-    </div>
-  {% else %}
-    <p class="empty">Aucun nouveau sondage ou classement repéré ce mois-ci.</p>
+        </div>
+      </section>
+    {% endif %}
   {% endif %}
-</section>
+
+  <section class="tabpanel" id="agents" aria-label="Et les agents ?">
+    <h2 class="section-label">Et les agents ?</h2>
+    <p class="side-text">Les agents utilisent ces modèles pour agir à votre place. Le tableau, mis à jour le {{ agents_updated }}, s'appuie sur les sondages quand il y en a, sinon sur des revues spécialisées (c'est alors indiqué).</p>
+    <div class="table-wrap">
+      <table class="agents">
+        <thead>
+          <tr><th>Usage</th><th>Agent</th><th>Prix</th><th>Ce qu'en disent les sondages et revues</th></tr>
+        </thead>
+        <tbody>
+          {% for group in table %}
+            {% for agent in group.agents %}
+              <tr{% if loop.first %} class="group-start"{% endif %}>
+                {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.agents | length }}">{{ group.label }}</th>{% endif %}
+                <td><strong>{{ agent.name }}</strong> <span class="muted">{{ agent.vendor }}</span></td>
+                <td><span class="price price-{{ agent.price | replace(' ', '-') | replace("'", '') }}">{{ agent.price }}</span></td>
+                <td>{{ agent.evidence }}{% if agent.source %} <a class="src" href="{{ agent.source }}" target="_blank" rel="noopener">source</a>{% endif %}</td>
+              </tr>
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tabpanel" id="sondages" aria-label="Sondages">
+    <div class="split split-even">
+      <div>
+        <h2 class="section-label">Les sondages de référence</h2>
+        <div class="grid grid-2">
+          {% for s in surveys %}
+            <article class="card survey">
+              <h3>{% if s.url %}<a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</h3>
+              <p class="meta">{{ s.when }}{% if s.next %} · prochaine édition : {{ s.next }}{% endif %}</p>
+              <p>{{ s.finding }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        <h2 class="section-label" id="classements">Autres classements à consulter</h2>
+        <ul class="link-list">
+          {% for l in leaderboards %}
+            <li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a> <span class="muted">{{ l.what }}</span></li>
+          {% endfor %}
+        </ul>
+        <h2 class="section-label">Sondages et études dans l'actu · 30 jours</h2>
+        {% if survey_news %}
+          <ul class="rows">
+            {% for a in survey_news %}{{ article_row(a, ago, show_badge=False) }}{% endfor %}
+          </ul>
+        {% else %}
+          <p class="empty">Aucun nouveau sondage ou classement repéré ce mois-ci.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+</div>
 {% endblock %}

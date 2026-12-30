@@ -1,77 +1,46 @@
 {% extends "base.html.j2" %}
 {% block title %}Archives · {{ site.title }}{% endblock %}
+
+{% macro archive_items(items) %}
+<ul class="archive-list">
+  {% for e in items %}
+    <li>
+      <a href="{{ e.url }}">
+        <span class="kicker">{{ e.label }}</span>
+        <span class="archive-title">{{ e.content.titre }}</span>
+      </a>
+      <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · automatique{% endif %}</span>
+    </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
 {% block content %}
 
-<header class="page-head">
+<header class="page-head page-head-inline">
   <h1>Archives</h1>
-  <p class="lede">{{ counts.total }} édition{{ 's' if counts.total > 1 }}, de la plus récente à la plus ancienne</p>
+  <p class="lede">{{ counts.total }} édition{{ 's' if counts.total > 1 }}, de la plus récente à la plus ancienne · <a href="archives/index.html">veille brute par semaine</a></p>
 </header>
 
-<p class="filters">
-  <a href="#digests">Digests IA <span>{{ counts.digests }}</span></a>
-  <a href="#revues">Revues de la semaine <span>{{ counts.reviews }}</span></a>
-  <a href="#fiches">Fiches prompting <span>{{ counts.sheets }}</span></a>
-  <a href="archives/index.html">Veille brute par semaine</a>
-</p>
+<div class="cols-3">
+  <section id="digests">
+    <h2 class="section-label">Digests IA · {{ counts.digests }}</h2>
+    {% for month, items in digest_months %}
+      <h3 class="month-title">{{ month }}</h3>
+      {{ archive_items(items) }}
+    {% else %}
+      <p class="empty">Pas encore de digest.</p>
+    {% endfor %}
+  </section>
 
-<section id="digests">
-  {% for month, items in digest_months %}
-    <section class="month">
-      <h2>{{ month }}</h2>
-      <ul class="archive-list">
-        {% for e in items %}
-          <li>
-            <a href="{{ e.url }}">
-              <span class="kicker">{{ e.label }}</span>
-              <span class="archive-title">{{ e.content.titre }}</span>
-            </a>
-            <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · automatique{% endif %}</span>
-          </li>
-        {% endfor %}
-      </ul>
-    </section>
-  {% else %}
-    <p class="empty">Pas encore de digest.</p>
-  {% endfor %}
-</section>
+  <section id="revues">
+    <h2 class="section-label">Revues de la semaine · {{ counts.reviews }}</h2>
+    {% if reviews %}{{ archive_items(reviews) }}{% else %}<p class="empty">Pas encore de revue.</p>{% endif %}
+  </section>
 
-<section id="revues" class="month">
-  <h2>Revues de la semaine</h2>
-  {% if reviews %}
-    <ul class="archive-list">
-      {% for e in reviews %}
-        <li>
-          <a href="{{ e.url }}">
-            <span class="kicker">{{ e.label }}</span>
-            <span class="archive-title">{{ e.content.titre }}</span>
-          </a>
-          <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · automatique{% endif %}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">Pas encore de revue.</p>
-  {% endif %}
-</section>
-
-<section id="fiches" class="month">
-  <h2>Fiches prompting</h2>
-  {% if sheets %}
-    <ul class="archive-list">
-      {% for e in sheets %}
-        <li>
-          <a href="{{ e.url }}">
-            <span class="kicker">{{ e.label }}</span>
-            <span class="archive-title">{{ e.content.titre }}</span>
-          </a>
-          <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · automatique{% endif %}</span>
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">Pas encore de fiche.</p>
-  {% endif %}
-</section>
-
-<p class="back"><a href="#contenu">↑ Retour en haut</a> · <a href="index.html">Accueil</a></p>
+  <section id="fiches">
+    <h2 class="section-label">Fiches prompting · {{ counts.sheets }}</h2>
+    {% if sheets %}{{ archive_items(sheets) }}{% else %}<p class="empty">Pas encore de fiche.</p>{% endif %}
+  </section>
+</div>
 {% endblock %}

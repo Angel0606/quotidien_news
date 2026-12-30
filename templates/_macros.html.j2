@@ -36,3 +36,49 @@
   <span class="meta">{{ e.minutes }} min de lecture{% if not e.llm %} · édition automatique{% endif %}</span>
 </a>
 {% endmacro %}
+
+{# Ligne compacte d'article (veille, actu du prompting, sondages) ; data-f sert aux filtres #}
+{% macro article_row(a, ago, show_badge=True) %}
+<li class="row-item" data-f="{% if a.launch %}launch {{ 'new' if a.new_agent else 'update' }} {% endif %}{% if a.category == 'officiel' %}official {% endif %}{% for tag in a.tags %}t-{{ tag | replace(' ', '-') }} {% endfor %}">
+  <a class="row-title" href="{{ a.link }}" target="_blank" rel="noopener"{% if a.summary %} title="{{ a.summary | truncate(320) }}"{% endif %}>
+    {%- if show_badge and a.launch -%}
+      {%- if a.new_agent %}<span class="badge badge-new">Nouvel agent</span>{% else %}<span class="badge badge-update">Mise à jour · {{ a.known }}</span>{% endif %} {% endif -%}
+    {{ a.title }}</a>
+  <span class="meta">
+    <span class="publisher{% if a.category == 'officiel' %} official{% endif %}">{{ a.publisher }}</span>
+    · <span title="{{ a.published | date_fr }}">{{ ago(a.published) }}</span>
+    {%- if a.also %} · <span class="also" title="{% for o in a.also %}{{ o.publisher }}{% if not loop.last %}, {% endif %}{% endfor %}">+{{ a.also | length }} source{{ 's' if a.also | length > 1 }}</span>{% endif %}
+    {%- for tag in a.tags %} <span class="tag">{{ tag }}</span>{% endfor %}
+  </span>
+</li>
+{% endmacro %}
+
+{# Colonne de gauche des pages de lecture : sommaire fixe + navigation entre éditions #}
+{% macro reader_side(items, older, newer, root, all_url, all_label) %}
+<aside class="reader-side">
+  <nav class="toc" data-spy aria-label="Sommaire">
+    <p class="toc-title">Sommaire</p>
+    <ol>
+      {% for id, label in items %}<li><a href="#{{ id }}">{{ label }}</a></li>{% endfor %}
+    </ol>
+    <p class="toc-pager">
+      {% if older %}<a href="{{ root }}{{ older.url }}" title="{{ older.short_label }}">‹ Précédente</a>{% endif %}
+      {% if older and newer %} · {% endif %}
+      {% if newer %}<a href="{{ root }}{{ newer.url }}" title="{{ newer.short_label }}">Suivante ›</a>{% endif %}
+      {% if older or newer %}<br>{% endif %}<a href="{{ root }}{{ all_url }}">{{ all_label }}</a>
+    </p>
+  </nav>
+</aside>
+{% endmacro %}
+
+{# Sources d'une édition, repliées #}
+{% macro sources_box(edition) %}
+<details class="sources" id="sources">
+  <summary>Les {{ edition.sources | length }} sources de cette édition</summary>
+  <ol>
+    {% for a in edition.sources %}
+      <li><a href="{{ a.link }}" target="_blank" rel="noopener">{{ a.title }}</a> <span class="muted">· {{ a.publisher }}</span></li>
+    {% endfor %}
+  </ol>
+</details>
+{% endmacro %}
