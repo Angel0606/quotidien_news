@@ -42,6 +42,23 @@ def test_parse_feed_cleans_and_filters():
     assert items[0]["summary"] == "Nova writes & tests code."
 
 
+def test_parse_feed_rejects_non_web_links():
+    rss = b"""<?xml version="1.0"?><rss version="2.0"><channel><title>T</title>
+    <item><title>Piege</title><link>javascript:alert(1)</link><pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate></item>
+    <item><title>Correct</title><link>https://example.com/a</link><pubDate>Tue, 29 Dec 2026 10:00:00 GMT</pubDate></item>
+    </channel></rss>"""
+    items = fetch.parse_feed(rss, SOURCE, NOW, max_age_days=14)
+    assert [i["link"] for i in items] == ["https://example.com/a"]
+
+
+def test_pages_have_security_policy(tmp_path):
+    out = tmp_path / "site"
+    index = build.build_site(make_store(), load_yaml("agents.yaml"), load_yaml("site.yaml"), out, NOW)
+    html = index.read_text(encoding="utf-8")
+    assert "Content-Security-Policy" in html and "script-src 'self'" in html
+    assert "<script>" not in html  # aucun script écrit dans la page
+
+
 class _Checker(HTMLParser):
     def __init__(self):
         super().__init__()

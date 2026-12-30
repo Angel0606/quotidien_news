@@ -55,7 +55,8 @@ def parse_feed(
     for entry in feed.entries:
         title = clean_text(entry.get("title"))
         link = (entry.get("link") or "").strip()
-        if not title or not link:
+        # Sécurité : on n'accepte que des liens web classiques (pas de « javascript: », « data: »…)
+        if not title or not link.lower().startswith(("https://", "http://")):
             continue
 
         published = entry_datetime(entry, now)
