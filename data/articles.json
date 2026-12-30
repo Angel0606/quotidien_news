@@ -1,6 +1,98 @@
 {
  "version": 1,
  "articles": {
+  "52c4d47b199c5adc": {
+   "id": "52c4d47b199c5adc",
+   "title": "Meta’s AI chief sorry for ‘dumb and wrong’ comments calling humans ‘stupid’",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1ubXphTVZQVGNFdUY5U2RXcUxjaTJBa2FWLW1hbEQxR3FnRVN3TXlIYVYybnNtTDNNMVlPNjd3Vkt6cEFMSEg1QkdZd3FoVXBwakRxU0tlaTVUTDJtbXo1ZHoyMVduWDlmMEJXZnRtVXNVdw?oc=5",
+   "summary": "",
+   "published": "2026-12-30T15:32:28+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Global News",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T15:36:38+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "5a7dfe821243d7e5": {
+   "id": "5a7dfe821243d7e5",
+   "title": "Meta’s AI Chief Apologizes After Saying Machines Will Replace Human Workers",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVGtqd1hFMXNoQWxXZlJ1Yi1mdi0wd0VnTXMxRXFpR0lOOURaOVU2eDZXeWNyUXVkTnRnNEhmR3p1MjF2MGJDalUwQU1nT2V3R0xQd25vVnJtOE9GamV5bXFvOGd6MlZrMTk5Ykd3U3ZkOWRQd3RrOVVaZUhYQU4ySmY0emhlb0xhdUlWVzlsbWNVNTZkYVJTa1diaGJpNzk5dkFRSl9nRC1Zd0MtZFB3SG9jU0JUeEtaTXE1ZkhLZGVuQQ?oc=5",
+   "summary": "",
+   "published": "2026-12-30T15:28:42+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Democracy Now!",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T15:36:38+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "3bfd50d6bfb9d3f7": {
+   "id": "3bfd50d6bfb9d3f7",
+   "title": "Meta's AI Chief Called Humans 'Stupid' in Leaked Audio, But the Real Risk Is Zuckerberg's February 9 Hearing",
+   "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOTXBPWEZmRVc4cGVEVFg4REF1X1ZWLTVrTzZRNWlHUkpFNHZlcVJPQUlIbl9MM0JCSGc5X2I2b0FKT1M2TFJVS0JwdkhPRG9EUnZNQm9ldTBaYUZSTERIZDVoYUN4SFBjeDdvYUphUExtMjVHLXNBeVNPdjNTUi1DRElxUENRbTM3RndQOUd2d2oxT0VnU3VPdFhFNVFpbGZVT0QzQmlHaEYzTFhjMzhVSTZwLWNvODVmREFYN0lBQmRZd1dWUzBEZldaMkk4N0FCSWR1eUg1SWRnQWluTEV3QnJDUQ?oc=5",
+   "summary": "",
+   "published": "2026-12-30T15:26:32+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Barchart.com",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T15:36:38+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "08bd9572e4c6344b": {
+   "id": "08bd9572e4c6344b",
+   "title": "Leaked audio: Meta AI chief says humans are 'stupid', will be replaced",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9GOEFwZDJ2S3I1bE5vSDNucmpIOFFxRnlmWmhQU0RINUs5UEJHZ0F3UGYyd1pQTUVhLTAxYmFBV3VLWDRRUWFjaExEdVJMY2tfSnNiUUdlX05pX3lnanJURmVCY1R1NUg4NnVnSzR1Y3Ztdw?oc=5",
+   "summary": "",
+   "published": "2026-12-30T15:26:00+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "Audacy",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T15:36:38+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "616c6c4cd1351f36": {
    "id": "616c6c4cd1351f36",
    "title": "OpenAI Lost More Money in 3 Months Than Anthropic Has in Its Entire History - and It Still Wants to Go Public.",
@@ -348,6 +440,29 @@
    "prompting": false,
    "tags": []
   },
+  "da50b748ff5e7eb9": {
+   "id": "da50b748ff5e7eb9",
+   "title": "'We’re such retards. Humans are so stupid': Meta AI chief's blunt take at a private event - Report",
+   "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxQZzY0aUw4NEN0dkcwLUJPbi1SY0tUa2JmSGNyWWtwcGx4RkRSMjV3aTY0ZThITjNoRmxxZmkzQ20zWmExWENhU2lEZEdJYnBXYTMxbTJ2VHRnekp5VXh4UlY3dmJ6ZlQzRTB2eW1yVUJhWVY2TG5zdEZsT084NERhNEtuekRZNTZoaU5qV1NwS25LaUdSM0RmVlJQcER5UlE3QzcwTF8wcWg4TWNRMm5rQTIxV3RkS3hEbHdvbnVXYVRuVDNkNVhfNnd1R1ItcHlyUnp1QTdXalFiNTZhRFpTLWlreW85LUZiZHRqUTVNbVA4VkJ4a080b3ZTUW12ZEVuOHpz0gGIAkFVX3lxTE9DaGRVZHdLUlJhWWZZMHc0eGt1T1ppZFE4UjBud1NXSjJLMFFIRTF0ZS1LYl8tTTNkc0FVR2JfV29ncEpZbGNJNHExNUxhcVEzMHZRenR1SXJ5ejVUWjJFb0JhbExSdHlHckFKZGs1b3MtUlFBOFo2LVR4Zk9aUkhIVFlyd3A1SlV6WlBSMXotcnVUTHkxYzItYWtqRmM4OFdPSG9BWUhqcF9hREZ2Z2phTV9PT3JjVVpjMG9YTGFiUXVrU2ItQ2oyUzM3QWhxdWxlejhzdDlsUE9sVk5DTVA2a01vNWVfX3B3Z2pVMnRoWGZQZzRHUDhDT2I1b0NfUUR3YUQ5VFc1cw?oc=5",
+   "summary": "",
+   "published": "2026-12-30T14:54:38+00:00",
+   "source": "Meta IA (Google News)",
+   "publisher": "The Economic Times",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2026-12-30T15:36:38+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "b6ccbe2a49454e15": {
    "id": "b6ccbe2a49454e15",
    "title": "Don’t Take Anthropic Safety Officer Tao Lin’s Doomsday Prophecy Too Seriously for Now",
@@ -411,9 +526,13 @@
     {
      "publisher": "The Patriot KEIB AM 1150",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQT09vMTlGck9DTjFGTUtQTnhMalY2SUZHVjh6RmZvZUVfV3pvQ1g1WHJKTUdmOFRIQ2VtTEFTYVJqREIwbnpiY0JaUXFlRzZEV0JlVzdkREY1Z0p1RzdXU2ZxWTdLcWtTZHJ2ZzJ4NENwZHhSMk1TOE5LVk1zV0wybWlmTTMtVTlNVUgwSW5WdFdmeUR4LVJzSDM0R2lHSXpZWlNfd255RTh2RnI4dXc0VGhtc211ZHllWXBBWEsyU3gyUQ?oc=5"
+    },
+    {
+     "publisher": "100.7 WZLX - Boston's Classic Rock",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPRXhBMV9vQllqNk9wcmc2SUt0UlQ4c0d0QVJWZHU3QzhacDJmMUFJT19tNkdib0lvMnlGUmN5amZxalN4UllqQm1iaXhDRlFhWE1XbnoxR2Z3bWtZdExLUnhWWk54aWZOb2xfbHh2amtKQnZXSzhJaFItXzZaOXNieVdqZjRYc3lUSElhWm5XdXR5LXozZVNzeTB0N1p0UHBWRmtv?oc=5"
     }
    ],
-   "score": 3,
+   "score": 4,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -1083,8 +1202,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T15:00:53+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "TradingView",
+     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOGFmLXlyS3RMei1fZmtsd3p0WlE2c1hMVEp4R0JtZ0EzUXNzNjhBTGNqbTV4Yi1CRURSaF85dGl2QjF2SHdLUEo2aE9CZmhENGRhSHQ2MXYwSjVxakdTWGdOMWFNbUZwR2ltcm03X2lJV1FDYlh6QVlPa2VNOTV2Sjk5aUs5WkotZDlFWTl5eW9FeDhJcDZsTzM1Si1RMUxWbDJoUFFjejVmZm1HSk1janNFLWk?oc=5"
+    }
+   ],
+   "score": 3,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -2002,8 +2126,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T15:00:53+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "Stocktwits",
+     "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOdXpuMy1YZ3UzR1ZnVW5BM05OUmJFY3NPRTBhNVlOQkRnb1JxeDVYTm40blFKUEtKYWlleVRmYmMtOHZMd1lPb0duRzhxOTVHb0JKYVpxSmtmLXlDR2o2S1FfdHd6eWFRVklIbWVXc1FBZnlTS0UxOXlzbDFEaVNyOGRsSVZoVnBMdHRLeUpGX0ZhdVJjZTZCUGZuaFoxSktOTDdHdDN1S29QS2tMZUZ4RTVWSWQtb3lpU0s4X2NMZkVZU0pLOUVHdzM4ekNrX0lhUmNXaFVndFpiZjVzY3ZGeF9qRUJ4ZFJmS3JYejlxWjE?oc=5"
+    }
+   ],
+   "score": 3,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -2283,6 +2412,14 @@
     {
      "publisher": "Toronto Star",
      "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQMVJUMjNaWEJCTE04dHM4VDU1SFNub3B0TVdReGhod2U4REFyaVh1NzNnSEUwdTNEbGZOX2xfLTlEMUpoc1lFYk1QX3phY3FrbzZZcnkxNk14eHk2Nmh4RGstSFd4OU82NnBRODB4VWFPaEk0VHZ5MjJ5X1pLUUcwWEFjcGNEUEc4bjdHdUZxVGdRRm12WGJtY0tyUUtCdkxyaU1OdFdOSjdoNHVjZHZvMkJXa0Zyd0FURDNxNmQ5U0FwSnFnVTUxS2VydnJ4aFNnS0ZiakVobXl3RGdvcVE?oc=5"
+    },
+    {
+     "publisher": "Jacksonville Daily Progress",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPSktjXzJxZ1B4cTk5NklhdEU1MlF3aEwxZHRiZ2xlRzNCSEVCZFVXdVlBSWZyZlB0VTdoTzdyQ2lwRHQ1azZRT1hRZ1NmajFfbXFsaUQzTEFpS01EM1JyZVRrWVNVWkh5elMzdHFlSTd5Q2NBOW55RW1QN21aT2ZHb3YyVlJaZHNvdlZMNXhXeF9IVERRX21yVl9zTGJFYmh1YXAzWm4wR2ZaUjVmSFIzYkc5XzFvd044czBLaXVPT05pdUc3YlI5b0h2TENoMkR4cEdhcjdheTZKWkJpR1pac21HWmI5WkhpVFdDZQ?oc=5"
+    },
+    {
+     "publisher": "San Gabriel Valley Tribune",
+     "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5pUi1aajBjWDJJUEhTdXRraHQ2Wk5ibGZzckxRa3BYVFFLUFNXeEdadU1aeUNPaXlXMkN0dWI2TUpIR0s4NzRLckJDUEJ0NExkbGxoaDIwWWdycG9CM0pwTFFDMVJ2dGFI?oc=5"
     }
    ],
    "score": 5,
@@ -5926,7 +6063,8 @@
    "prompting": false,
    "released": null,
    "update": false,
-   "stale": false
+   "stale": false,
+   "issue": 7
   },
   "7ec9502424814a1d": {
    "id": "7ec9502424814a1d",
@@ -8031,7 +8169,8 @@
    "prompting": false,
    "released": null,
    "update": false,
-   "stale": false
+   "stale": false,
+   "notified": "2026-12-30T15:36:38+00:00"
   },
   "42998fc41373c11f": {
    "id": "42998fc41373c11f",
@@ -9986,7 +10125,8 @@
    "prompting": false,
    "released": null,
    "update": false,
-   "stale": false
+   "stale": false,
+   "issue": 8
   },
   "729fa5eebece5d79": {
    "id": "729fa5eebece5d79",
@@ -10474,7 +10614,9 @@
    "prompting": false,
    "released": null,
    "update": false,
-   "stale": false
+   "stale": false,
+   "notified": "2026-12-30T15:36:38+00:00",
+   "issue": 9
   },
   "f9e4fb92842057f5": {
    "id": "f9e4fb92842057f5",
@@ -23908,6 +24050,7 @@
   "0875a022cea52c79": "2026-12-30T07:17:56+00:00",
   "087dace6d5f39c30": "2026-12-30T07:17:56+00:00",
   "08bbc08af4bcf3a6": "2026-12-30T15:00:53+00:00",
+  "08bd9572e4c6344b": "2026-12-30T15:36:38+00:00",
   "08c2aff64310bd19": "2026-12-30T07:33:27+00:00",
   "08ddfe91ee938ae7": "2026-12-30T07:34:53+00:00",
   "09603a891ce1dc0c": "2026-12-30T07:17:56+00:00",
@@ -24017,6 +24160,7 @@
   "1fba2306fae02e68": "2026-12-30T08:14:05+00:00",
   "1fee6f221105f7ff": "2026-12-30T07:17:56+00:00",
   "201a799ee4259015": "2026-12-30T07:17:56+00:00",
+  "2023cb3860c66031": "2026-12-30T15:36:38+00:00",
   "20d38fd732695a9d": "2026-12-30T07:17:56+00:00",
   "21645422a80f09ca": "2026-12-30T15:22:55+00:00",
   "21775a12475c4e23": "2026-12-30T08:14:05+00:00",
@@ -24069,6 +24213,7 @@
   "29c989f284e1ce26": "2026-12-30T07:17:56+00:00",
   "29df8253b641cf6d": "2026-12-30T07:17:56+00:00",
   "29f276b729dc1faa": "2026-12-30T07:17:56+00:00",
+  "2aec35d9c17e06ae": "2026-12-30T15:36:38+00:00",
   "2bce7c1a02278a90": "2026-12-30T07:17:56+00:00",
   "2bd3f7ce374c8b3f": "2026-12-30T08:14:05+00:00",
   "2bd89b4361a94b0c": "2026-12-30T07:17:56+00:00",
@@ -24135,6 +24280,7 @@
   "3b419058dc8d3f4a": "2026-12-30T15:00:53+00:00",
   "3b5f492668324b48": "2026-12-30T07:17:56+00:00",
   "3bf7f4bcfffbb288": "2026-12-30T07:17:56+00:00",
+  "3bfd50d6bfb9d3f7": "2026-12-30T15:36:38+00:00",
   "3c03101c279bf823": "2026-12-30T07:17:56+00:00",
   "3c07509f7d156e1f": "2026-12-30T07:17:56+00:00",
   "3c13bf1e15ba790b": "2026-12-30T07:17:56+00:00",
@@ -24169,6 +24315,7 @@
   "43e230f7a4ea072f": "2026-12-30T15:22:55+00:00",
   "43fcca649d23326f": "2026-12-30T07:17:56+00:00",
   "4415a42c57e71354": "2026-12-30T07:17:56+00:00",
+  "443decb624e45fb8": "2026-12-30T15:36:38+00:00",
   "4452ed4a67b7df89": "2026-12-30T07:17:56+00:00",
   "44569ac7b0affa48": "2026-12-30T08:14:05+00:00",
   "447e944140a4bb84": "2026-12-30T07:17:56+00:00",
@@ -24223,6 +24370,7 @@
   "50a65d3427910549": "2026-12-30T15:00:53+00:00",
   "513e75eb2b4dc87d": "2026-12-30T15:00:53+00:00",
   "51792dbb71571bf7": "2026-12-30T07:17:56+00:00",
+  "52c4d47b199c5adc": "2026-12-30T15:36:38+00:00",
   "52d40f43dd793030": "2026-12-30T07:17:56+00:00",
   "52e8ecb1913f502f": "2026-12-30T07:17:56+00:00",
   "532d1747312c171d": "2026-12-30T08:14:05+00:00",
@@ -24252,6 +24400,7 @@
   "594a9eaab664eabf": "2026-12-30T08:14:05+00:00",
   "599a66aa0b8274bd": "2026-12-30T15:00:53+00:00",
   "59be788b89a7204d": "2026-12-30T07:17:56+00:00",
+  "5a7dfe821243d7e5": "2026-12-30T15:36:38+00:00",
   "5aa0f680681378a3": "2026-12-30T08:14:05+00:00",
   "5ac4b853eee3b163": "2026-12-30T07:17:56+00:00",
   "5ad1a82a077a319a": "2026-12-30T07:17:56+00:00",
@@ -24278,6 +24427,7 @@
   "5f2ffc611e103863": "2026-12-30T07:17:56+00:00",
   "5fda65a80360f9d6": "2026-12-30T07:17:56+00:00",
   "606d5bec90c123bd": "2026-12-30T08:14:05+00:00",
+  "607393f827da2b9a": "2026-12-30T15:36:38+00:00",
   "60cf8ba6c1a9a344": "2026-12-30T07:17:56+00:00",
   "60d09b9de31f15c3": "2026-12-30T07:17:56+00:00",
   "60eecbf2d5b02663": "2026-12-30T07:17:56+00:00",
@@ -24822,6 +24972,8 @@
   "d9db6a1d88b39b66": "2026-12-30T07:17:56+00:00",
   "d9df964af7d6142b": "2026-12-30T07:17:56+00:00",
   "d9ecf4333fc130c7": "2026-12-30T15:00:53+00:00",
+  "da3acff37ab0d532": "2026-12-30T15:36:38+00:00",
+  "da50b748ff5e7eb9": "2026-12-30T15:36:38+00:00",
   "da61123972d62b63": "2026-12-30T07:17:56+00:00",
   "da82ebaabc89b839": "2026-12-30T15:00:53+00:00",
   "da96f590823ced75": "2026-12-30T08:45:58+00:00",

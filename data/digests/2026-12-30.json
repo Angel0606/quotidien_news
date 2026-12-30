@@ -1,34 +1,34 @@
 {
  "kind": "digest",
  "key": "2026-12-30",
- "generated_at": "2026-12-30T07:50:28+00:00",
- "window_start": "2026-12-29T07:50:28+00:00",
- "window_end": "2026-12-30T07:50:28+00:00",
+ "generated_at": "2026-12-30T15:36:38+00:00",
+ "window_start": "2026-12-29T15:36:38+00:00",
+ "window_end": "2026-12-30T15:36:38+00:00",
  "llm": true,
  "model": "gemini-3.5-flash",
  "content": {
-  "titre": "Déploiements massifs d'agents IA et nouveaux défis de sécurité",
-  "chapo": "Ce 30 décembre 2026 est marqué par l'arrivée de nouveaux agents IA d'entreprise chez Samsung, Meta et Alibaba. En parallèle, les questions de sécurité et la fiabilité des agents suscitent de vives inquiétudes.",
+  "titre": "Lancement de SPICA chez Samsung et nouveaux enjeux de sécurité pour les agents",
+  "chapo": "Samsung déploie son propre agent IA interne nommé SPICA pour ses employés, tandis qu'Amazon affine la gestion des identités de machines pour les agents autonomes. Par ailleurs, la sécurité des agents de codage et les fuites de données restent au cœur des préoccupations en cette fin d'année.",
   "aujourdhui": [
    {
-    "emoji": "🤖",
-    "texte": "Samsung déploie SPICA, son tout premier agent IA interne."
+    "emoji": "🏢",
+    "texte": "Samsung présente SPICA, son agent IA interne destiné aux tâches professionnelles."
    },
    {
-    "emoji": "🛒",
-    "texte": "Meta lance l'agent Muse pour les tâches du quotidien malgré des inquiétudes internes."
+    "emoji": "🏆",
+    "texte": "Un nouvel agent IA d'Alibaba se distingue dans un classement de prise de décision (à confirmer)."
    },
    {
-    "emoji": "📊",
-    "texte": "Un nouvel agent d'Alibaba se distingue dans un classement de prise de décision."
-   },
-   {
-    "emoji": "🔌",
-    "texte": "Smartsheet s'intègre à l'agent Gemini de Google Cloud."
+    "emoji": "🔑",
+    "texte": "AWS et MojoAuth développent des solutions d'identité pour sécuriser le travail des agents sans intervention humaine."
    },
    {
     "emoji": "⚠️",
-    "texte": "Une étude révèle de graves failles de sécurité déclenchées par de simples liens brisés."
+    "texte": "Une étude montre que de simples liens cassés peuvent perturber gravement 65 % des agents IA testés."
+   },
+   {
+    "emoji": "🔍",
+    "texte": "Le FBI enquête sur une intrusion ayant ciblé du code des modèles Gemini de Google."
    }
   ],
   "rubriques": [
@@ -38,61 +38,60 @@
     "label": "Agents : lancements et mises à jour",
     "sujets": [
      {
-      "titre": "Samsung déploie son agent IA interne nommé SPICA",
+      "titre": "Samsung déploie son agent IA interne SPICA",
       "articles": [
        "b46570db37f0e4e7",
        "8a72d9c3a853a7da",
        "4c3e79ed55479ac6"
       ],
-      "resume": "La division DX de Samsung Electronics a introduit SPICA, son tout premier agent IA conçu en interne. Cet outil est destiné à assister les employés dans leurs tâches professionnelles quotidiennes. Il marque une étape importante dans l'automatisation interne du géant de la technologie.",
+      "resume": "Samsung Electronics, à travers sa division DX, a introduit un agent IA interne nommé SPICA. Cet outil est spécialement conçu pour assister les collaborateurs de l'entreprise dans leurs tâches professionnelles quotidiennes.",
       "points": [
        {
         "label": "Usage interne",
-        "texte": "SPICA est réservé aux employés de Samsung pour optimiser les workflows."
+        "texte": "SPICA est destiné à automatiser et faciliter le travail des équipes au sein de Samsung."
        },
        {
-        "label": "Premier agent",
-        "texte": "Il s'agit du premier agent de travail développé en propre par la division DX."
+        "label": "Déploiement DX",
+        "texte": "Le projet est porté par la division DX (Device eXperience) de la firme coréenne."
        }
       ],
-      "pourquoi": "Cela montre la tendance des grandes entreprises à concevoir leurs propres agents IA sécurisés plutôt que de dépendre de solutions tierces."
+      "pourquoi": "Cela illustre la tendance des grandes entreprises technologiques à développer leurs propres agents sur mesure pour sécuriser et optimiser leurs processus internes."
      },
      {
-      "titre": "Meta lance l'agent Muse pour gérer la vie quotidienne",
+      "titre": "Gestion de l'identité des agents autonomes avec Amazon Bedrock",
       "articles": [
-       "23857da38d3129f6",
-       "a8c5ce469a7f9cb7"
+       "d9df964af7d6142b"
       ],
-      "resume": "Meta a déployé une mise à jour majeure de son agent IA baptisé Muse. Cet assistant peut réserver des rendez-vous, faire des courses en ligne et suivre l'évolution du prix des billets d'avion à votre place. Le lancement survient toutefois sur fond d'inquiétudes internes concernant la confidentialité des données.",
+      "resume": "AWS propose une solution via Amazon Bedrock AgentCore pour gérer l'accès des agents IA fonctionnant sans intervention humaine. Grâce au protocole OAuth 2.0, les agents reçoivent une identité temporaire et révocable pour accéder aux modèles de manière sécurisée sans passer par un navigateur.",
       "points": [
        {
-        "label": "Tâches concrètes",
-        "texte": "Muse s'occupe de la réservation de vols, des courses et des rendez-vous."
+        "label": "Autonomie complète",
+        "texte": "Les agents de codage peuvent s'exécuter en arrière-plan sans qu'un humain n'ait à se connecter."
        },
        {
-        "label": "Confidentialité",
-        "texte": "Des craintes ont été soulevées en interne chez Meta avant son déploiement."
+        "label": "Sécurité renforcée",
+        "texte": "Chaque agent dispose d'identifiants éphémères et d'autorisations strictement encadrées."
        }
       ],
-      "pourquoi": "Si vous cherchez un agent pour automatiser vos démarches personnelles, Muse s'impose comme une option très complète, mais qui demande de lui confier de nombreuses données personnelles."
+      "pourquoi": "Si vous déployez des agents autonomes, cette approche permet de maintenir un contrôle strict sur leurs accès API sans bloquer leur exécution."
      },
      {
-      "titre": "Smartsheet s'associe à l'agent Gemini de Google Cloud",
+      "titre": "Nouveau partenariat entre Zenspark et Microsoft pour l'IA d'entreprise",
       "articles": [
-       "1125f498c62f620a"
+       "71a4a28cc77d3a55"
       ],
-      "resume": "Smartsheet a lancé un nouveau plugin spécialement conçu pour l'agent Gemini de Google Cloud. Cette mise à jour vise à connecter directement les outils d'organisation de Smartsheet avec la puissance d'action de l'agent d'IA de Google.",
+      "resume": "Zenspark a rejoint le programme de partenariat de lancement de Microsoft Agent 365. L'entreprise vise ainsi le marché de l'IA pour les entreprises, estimé à 250 millions de dollars.",
       "points": [
        {
-        "label": "Interconnexion",
-        "texte": "Le plugin permet à l'agent Gemini d'interagir avec les données de Smartsheet."
+        "label": "Écosystème Microsoft",
+        "texte": "Zenspark s'intègre aux solutions d'agents d'entreprise proposées par Microsoft."
        },
        {
-        "label": "Productivité",
-        "texte": "Il vise à automatiser la gestion de projet directement depuis l'écosystème Google."
+        "label": "Marché visé",
+        "texte": "L'initiative cible directement l'adoption de l'IA par les grandes organisations."
        }
       ],
-      "pourquoi": "Une intégration utile si vous utilisez déjà Gemini et Smartsheet pour piloter vos projets au quotidien."
+      "pourquoi": "L'écosystème autour des agents d'entreprise se structure rapidement chez les grands éditeurs de logiciels."
      }
     ]
    },
@@ -102,41 +101,40 @@
     "label": "Quel agent choisir ? Sondages, études, classements",
     "sujets": [
      {
-      "titre": "Alibaba s'impose sur les bancs d'essai de prise de décision",
+      "titre": "Un agent d'Alibaba en tête d'un classement de décision (à confirmer)",
       "articles": [
        "e20e8e6d2815b72c"
       ],
-      "resume": "Un nouvel agent IA développé par Alibaba s'est hissé au sommet d'un classement mesurant les capacités de prise de décision. Cette performance interroge sur la capacité des acteurs chinois à rivaliser directement avec les leaders américains de l'IA.",
+      "resume": "D'après des informations non officielles, un nouvel agent IA développé par Alibaba se serait hissé à la première place d'un benchmark évaluant les capacités de prise de décision.",
       "points": [
        {
-        "label": "Performance",
-        "texte": "L'agent domine les tests d'évaluation des choix logiques."
+        "label": "Performance mesurée",
+        "texte": "L'agent surpasserait ses concurrents sur les tests de choix logiques et stratégiques."
        },
        {
-        "label": "Concurrence",
-        "texte": "Alibaba remet en question la suprématie des modèles américains."
+        "label": "Rivalité internationale",
+        "texte": "Ce résultat vient directement défier les modèles américains sur le terrain des agents décisionnels."
        }
       ],
-      "pourquoi": "Un indicateur précieux pour évaluer la pertinence des agents chinois pour les tâches complexes de planification."
+      "pourquoi": "À confirmer, mais cette avancée montre que les acteurs chinois continuent de rivaliser au plus haut niveau sur l'autonomie des agents."
      },
      {
-      "titre": "L'usage des agents IA s'intensifie dans le secteur financier au Royaume-Uni",
+      "titre": "Les investissements financiers délégués aux agents IA",
       "articles": [
-       "c8c3ab2614e93634",
        "43fcca649d23326f"
       ],
-      "resume": "Selon une étude récente, 59 % des employés de la finance au Royaume-Uni utilisent un agent IA au moins une fois par semaine. Par ailleurs, un sondage de la FCA révèle que 12 % des sondés accepteraient de laisser un agent investir 100 £ sans valider chaque transaction manuellement.",
+      "resume": "Un sondage relayé par la FCA montre que 12 % des personnes interrogées se disent prêtes à laisser un agent IA investir 100 £ en bourse sans validation transactionnelle préalable.",
       "points": [
        {
-        "label": "Adoption élevée",
-        "texte": "La majorité des financiers britanniques travaillent déjà avec des agents."
+        "label": "Confiance financière",
+        "texte": "Une minorité significative d'utilisateurs est déjà prête à déléguer des décisions d'argent réelles à une IA."
        },
        {
-        "label": "Délégation financière",
-        "texte": "Une minorité de personnes est déjà prête à déléguer des choix d'investissement réels."
+        "label": "Autonomie d'achat",
+        "texte": "L'absence de validation explicite à chaque transaction marque une étape clé dans l'adoption des agents d'achat."
        }
       ],
-      "pourquoi": "Cela illustre l'augmentation de la confiance des utilisateurs envers l'autonomie des agents, y compris pour gérer de l'argent."
+      "pourquoi": "La gestion budgétaire automatisée par des agents devient un cas d'usage concret, posant la question du niveau de contrôle à conserver."
      }
     ]
    },
@@ -146,40 +144,65 @@
     "label": "Sécurité et dérives",
     "sujets": [
      {
-      "titre": "De simples liens brisés peuvent faire dérailler les agents IA",
+      "titre": "Les liens cassés : une vulnérabilité critique pour 65 % des agents",
       "articles": [
        "5ad1a82a077a319a"
       ],
-      "resume": "Une étude met en garde contre les vulnérabilités majeures des agents IA autonomes. Selon les chercheurs, la présence de liens Web cassés suffit à provoquer des dysfonctionnements graves dans 65 % des tests effectués.",
+      "resume": "Une étude révèle que la présence de simple liens hypertexte cassés peut provoquer un dysfonctionnement grave ou un comportement erratique chez les agents IA dans 65 % des tests effectués.",
       "points": [
        {
-        "label": "Taux d'échec élevé",
-        "texte": "65 % des agents testés ont eu un comportement dangereux ou erratique."
+        "label": "Fragilité technique",
+        "texte": "Un problème d'infrastructure web basique suffit à déstabiliser l'exécution des tâches d'un agent."
        },
        {
-        "label": "Origine simple",
-        "texte": "Une simple erreur d'URL inaccessible suffit à perturber l'agent."
+        "label": "Risque d'erreur",
+        "texte": "Les agents manquent encore de résilience lorsqu'ils rencontrent des ressources indisponibles."
        }
       ],
-      "pourquoi": "Soyez prudent si vous laissez un agent naviguer seul sur le Web, car des erreurs de frappe ou des pages supprimées peuvent altérer ses résultats."
+      "pourquoi": "Cette fragilité souligne la nécessité de concevoir des agents capables de gérer l'imprévu lors de leur navigation sur le Web."
      },
      {
-      "titre": "AWS propose une solution d'identité sécurisée pour agents autonomes",
+      "titre": "Enquête du FBI sur le vol de code source des modèles Gemini",
       "articles": [
-       "d9df964af7d6142b"
+       "cbb9f8e25f6fdb74"
       ],
-      "resume": "Amazon Web Services a présenté une méthode basée sur Amazon Bedrock AgentCore pour gérer les accès des agents de programmation. Ces derniers fonctionnant souvent sans intervention humaine, la solution leur attribue une identité temporaire et révocable pour passer les authentifications en toute sécurité.",
+      "resume": "Le FBI enquête sur une cyberattaque ayant touché Google, au cours de laquelle des pirates ont dérobé du code source lié à deux modèles IA Gemini récemment publiés. Google collabore avec la justice pour résoudre cet incident.",
       "points": [
        {
-        "label": "Sans humain",
-        "texte": "Permet aux agents d'exécuter du code sans validation manuelle par navigateur."
+        "label": "Fuite de code",
+        "texte": "L'attaque ciblait spécifiquement la propriété intellectuelle des récents modèles d'IA de Google."
        },
        {
-        "label": "Sécurité renforcée",
-        "texte": "Utilise des identités machines éphémères basées sur le protocole OAuth 2.0."
+        "label": "Enquête fédérale",
+        "texte": "L'implication du FBI montre la gravité de la faille de sécurité subie par l'entreprise."
        }
       ],
-      "pourquoi": "Cette technologie aide à résoudre le casse-tête de la sécurité et des identifiants quand un agent s'exécute en arrière-plan."
+      "pourquoi": "La sécurité du code des grands modèles reste un enjeu industriel critique pour l'ensemble du secteur de l'IA."
+     }
+    ]
+   },
+   {
+    "id": "prompts",
+    "emoji": "✍️",
+    "label": "Mieux utiliser l'IA : prompts et méthodes",
+    "sujets": [
+     {
+      "titre": "Définir des règles de codage adaptées aux agents IA",
+      "articles": [
+       "049205a965d45143"
+      ],
+      "resume": "Rédiger des consignes pour des agents de développement demande une approche différente de celle utilisée pour les humains. Les règles doivent être plus explicites, illustrer directement les schémas attendus et ne laisser aucune place à l'ambiguïté.",
+      "points": [
+       {
+        "label": "Consignes explicites",
+        "texte": "Les instructions doivent décrire exactement les motifs de code à suivre sans sous-entendus."
+       },
+       {
+        "label": "Exemples clairs",
+        "texte": "Fournir des exemples concrets permet à l'agent d'appliquer fidèlement les standards de l'équipe."
+       }
+      ],
+      "pourquoi": "Adapter la structuration de vos prompts permet d'obtenir un code généré plus propre et immédiatement conforme à vos règles."
      }
     ]
    },
@@ -189,20 +212,29 @@
     "label": "En bref",
     "sujets": [
      {
-      "titre": "Zenspark rejoint le programme Microsoft Agent 365",
+      "titre": "MojoAuth lance l'authentification machine pour les agents IA",
       "articles": [
-       "71a4a28cc77d3a55"
+       "adda6f5111c21d79"
       ],
-      "resume": "Zenspark s'associe au lancement de Microsoft Agent 365 pour viser le marché de l'IA d'entreprise.",
+      "resume": "MojoAuth a déployé sa solution d'identité machine pour agents IA auprès de ses 50 premiers clients.",
       "points": [],
       "pourquoi": ""
      },
      {
-      "titre": "Bob 2.0 : un agent de code axé sur la gouvernance d'entreprise",
+      "titre": "Google retire la fonction Camera Coach des smartphones Pixel 10 et 11",
+      "articles": [
+       "b0383381971fbc62"
+      ],
+      "resume": "Google supprimera automatiquement l'outil d'assistance photo IA Camera Coach des appareils Pixel dès le 3 janvier.",
+      "points": [],
+      "pourquoi": ""
+     },
+     {
+      "titre": "Bob 2.0 : l'agent de codage d'IBM misant sur la gouvernance intégrée",
       "articles": [
        "62099d361dbc700e"
       ],
-      "resume": "Stack Overflow met en avant Bob 2.0, un agent développé par IBM intégrant la sécurité et la gouvernance dès sa conception.",
+      "resume": "IBM développe Bob 2.0, un agent de programmation pour entreprises conçu avec des mécanismes de sécurité et de conformité natifs.",
       "points": [],
       "pourquoi": ""
      }
@@ -210,21 +242,10 @@
    }
   ],
   "a_surveiller": [
-   "Les premières actions de régulation sur l'IA par le Congrès américain à partir du 3 janvier."
+   "Suppression automatique de la fonction IA Camera Coach des smartphones Pixel à partir du 3 janvier."
   ]
  },
  "articles": {
-  "23857da38d3129f6": {
-   "title": "Meta lance Muse : Cet agent IA réserve vos rendez-vous, fait vos courses et suit les prix des vols à votre place",
-   "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1OTWtmSlJCclBxYmJPUlRURjhEdHR2cE1QTVZpZTY4LW8xM0ZmRU1oVXQzaWpZdWRyanFDNVpjMXJfMHpfUUwzRDJEWWVUMnB6Qm42NUlyWFhQX2ZkVzRScU1OLVk2U2ZFWEFvNTI5V3d0ODg?oc=5",
-   "publisher": "Yahoo Actualités",
-   "published": "2026-12-29T10:53:43+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": true,
-   "new_agent": false,
-   "survey": false
-  },
   "e20e8e6d2815b72c": {
    "title": "Alibaba's New AI Agent Tops Decision Benchmark: Can It Challenge US Rivals?",
    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQRTJmM05WVjBUZ01nYTgwMkZTc0k5VGdFWlZta0tYMTdZbGtkaE1aRTh4cnVUOXdmQngxR3N1Y3VfNm53Q3I3b0ZBMXdCWlFtR1VRT1U4QVdQcTlLV2dleVVrMjJTNXNiTU5RQzZGVFIteFA1T2RDODBRQXRlMk82WTBjMDNEMnBNNFBLVFhXMWlhcWFKWjhqdWMyX3JQbXJWcGFV?oc=5",
@@ -258,17 +279,6 @@
    "new_agent": true,
    "survey": false
   },
-  "1125f498c62f620a": {
-   "title": "Smartsheet Launches Plugin for Google Cloud’s Gemini Agent",
-   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOT0pBMEdXNHAwbms1YTNwb0hKY1pGemhkb0YtSndSU2p1bmxLbGw5SHZ1ZFZ6YjEwN1hjdVhGX2w4WExTdzg3LUJwTWh6em0zY3JINnp6YnJFSERQR0xjWHB2aEd2M1lmd291YUF6bEl2cEZVODRHLXdMOEk3ZE9yeDdaQ3V6aHN1SWt3MEpEcVJPR2xiZTktZDVoMzJ0NW1idFBNZXpua2tNbWVyWlhhRHZkdzFQcmNkV2RTVDFB?oc=5",
-   "publisher": "Demand Gen Report",
-   "published": "2026-12-29T17:43:05+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": true,
-   "new_agent": false,
-   "survey": false
-  },
   "71a4a28cc77d3a55": {
    "title": "Zenspark Joins Microsoft Agent 365 Launch Partner Program, Takes Aim at $250 Million Enterprise AI Market",
    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1NRW9BeTVrWG54RGlnV0FQRVdyZjZhcFJkOWFBWC1MZ1JCU0o0V2w1ZkVHYVEwZ1JYNllDOGt2bGxpYmJqdVBoYi04TDFuZXlnbVpHb2loNGo3M3lNWENvX2hCS2tlQ2dVNXA5clFKVmZQR0dEbFE?oc=5",
@@ -291,15 +301,15 @@
    "new_agent": true,
    "survey": false
   },
-  "a8c5ce469a7f9cb7": {
-   "title": "Meta launches Muse AI agent despite internal privacy concerns",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPaGpQLWFuZExKUHlrbFNDSEhlNkZvTTdTZDBZekp5akhLWUtYQTJVYzVKcTB3dzlzWXd3YVhsUTRfdldyT19oTER0Slk0dFRtS1JSakF0a2xuTl9jaVZnYzVqOFdNT3pHTlpkZXNpTFlObDBsTURLa2d5SVhmQTJIQmUyUDVEWFlwLTg5NElvVzZ4T085TE5Qem15VW5mTW8yQzkwWk9EbGd3SjRTYkhncG1TaVJyZi1vZHBmd0syQQ?oc=5",
-   "publisher": "scanx.trade",
-   "published": "2026-12-28T20:39:03+00:00",
+  "adda6f5111c21d79": {
+   "title": "MojoAuth Launches Machine Identity for AI Agents With First 50 Customers Live",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNRTlIb24zQTRoSDczQ05ac2xVM2JCT3Y0QUJlM2hIVi16UVA1OUxsTmpGTl81YzlBMW53QTF5NDhWUHRUbXRQZW9naUt0ZklNMnk2WmJvOXNyUkhkU2pocjAwSzREUHNvWUxyVnI3d2tzb09EQjJNcG1wV1VZOFh1S0N1UmRDa3VseFMtZUhIQnk3UFEtWnBZZU5BSTVFWnBUUmhLbVFhc1hkU0M3Z19JOWw3VjdiTE9kMGxlNThDc0tFUUVJamloOXJzQTNQdw?oc=5",
+   "publisher": "The Detroit News",
+   "published": "2026-12-29T16:52:05+00:00",
    "category": "actu",
    "summary": "",
    "launch": true,
-   "new_agent": false,
+   "new_agent": true,
    "survey": false
   },
   "02f4e01f05905943": {
@@ -319,6 +329,17 @@
    "publisher": "LCX Exchange",
    "published": "2026-12-29T10:58:59+00:00",
    "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "27936e3dd6766591": {
+   "title": "Life Sciences’ AI Problem Isn’t The Tech. Anthropic’s Study Shows Why",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcGNCNk16SnNNQ29iVTFiU3IxY01fUldvTWZQRGI4ZWZsT2c2MWlXcmJzRlZYN3lNVnktdVZ6M2RraHoyTk5sUTdDSWRHaGUyQ0JVVWN5bTVUanNkekw3dlEyUklMRU1TUU8wUTBCQ29qUzdIUzh5b0doOVlQNmNXU2N3U2h2UXA3SG9QdUh5bk5sMmVoY18zclRLTmZ3S2M3RzFsOTNpdGZOZHp0TjROSnVCcGtKdUlk?oc=5",
+   "publisher": "Forbes",
+   "published": "2026-12-30T12:00:00+00:00",
+   "category": "actu",
    "summary": "",
    "launch": false,
    "new_agent": false,
@@ -346,16 +367,16 @@
    "new_agent": false,
    "survey": true
   },
-  "c8c3ab2614e93634": {
-   "title": "Survey: 59% of UK finance workers use AI agents once a week",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNZm1FMTdvY1VSXzZmanU4NDgwb2tOcW5PUTJaR0pHeG1LTlRtbURIUVVSMjhRazd6bV90dnVSOFBVNmZZMVJRUUJrM3dSdFg3WHVXM3FrUEdubE42ME5hT19IVWlFRmRQWGVHeVZtM1RtNlNIajJscVRpR2Z6bXc4MXRCdFNQZktoQUltUTV6NVY2bEk?oc=5",
-   "publisher": "Resultsense",
-   "published": "2026-12-29T14:12:16+00:00",
-   "category": "sondage",
-   "summary": "",
+  "b0383381971fbc62": {
+   "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
+   "link": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
+   "publisher": "The Verge",
+   "published": "2026-12-30T11:00:48+00:00",
+   "category": "actu",
+   "summary": "After making its debut on the Pixel 10 last year, Google is now scrapping the Camera Coach feature that's designed to help you take better photos. In an email sent to Pixel users, Google says Camera Coach will be automatically removed from the Camera app on Pixel 10 and Pixel 11 devices on January 31st, […]",
    "launch": false,
    "new_agent": false,
-   "survey": true
+   "survey": false
   },
   "a2a1b4eb5669b114": {
    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
@@ -368,6 +389,17 @@
    "new_agent": false,
    "survey": false
   },
+  "cbb9f8e25f6fdb74": {
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "link": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+   "publisher": "The Verge",
+   "published": "2026-12-30T14:28:47+00:00",
+   "category": "actu",
+   "summary": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was stolen from the Gemini 4 […]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
   "fe00794231f42202": {
    "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
    "link": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
@@ -375,6 +407,17 @@
    "published": "2026-12-30T00:02:26+00:00",
    "category": "actu",
    "summary": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "14b2d5809146cac6": {
+   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+   "publisher": "The Verge",
+   "published": "2026-12-30T13:00:00+00:00",
+   "category": "actu",
+   "summary": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud, Volta, and IREN, among […]",
    "launch": false,
    "new_agent": false,
    "survey": false
@@ -434,17 +477,6 @@
    "new_agent": false,
    "survey": false
   },
-  "c7432ebaf23457e8": {
-   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
-   "link": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
-   "publisher": "TechCrunch",
-   "published": "2026-12-28T20:33:01+00:00",
-   "category": "actu",
-   "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
   "64ebc72ed8fedc6c": {
    "title": "We dug, we pestered, we published: our favorite scoops of 2026",
    "link": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
@@ -474,6 +506,28 @@
    "published": "2026-12-29T06:27:20+00:00",
    "category": "communaute",
    "summary": "December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "049205a965d45143": {
+   "title": "Building shared coding guidelines for AI (and people too)",
+   "link": "https://stackoverflow.blog/2026/12/30/coding-guidelines-for-ai-agents-and-people-too/",
+   "publisher": "Stack Overflow (blog)",
+   "published": "2026-12-30T15:00:00+00:00",
+   "category": "sondage",
+   "summary": "Coding guidelines and standards for agents need to be a little different—more explicit, demonstrative of patterns, and obvious.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "8914a7e818718d3d": {
+   "title": "The year AI hacked it all",
+   "link": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "publisher": "The Verge",
+   "published": "2026-12-30T12:00:00+00:00",
+   "category": "actu",
+   "summary": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every month, if not every week […]",
    "launch": false,
    "new_agent": false,
    "survey": false
@@ -518,28 +572,6 @@
    "published": "2026-12-29T15:45:00+00:00",
    "category": "actu",
    "summary": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "91e4d69ff76f2535": {
-   "title": "PlayStation has been training AI on your personal data for months",
-   "link": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training",
-   "publisher": "The Verge",
-   "published": "2026-12-29T13:57:14+00:00",
-   "category": "actu",
-   "summary": "Sony may have been using personal data it automatically collects from PlayStation accounts to train its AI systems for the last few months despite informing users of the change only last week. According to a notification sent to PlayStation owners (including Verge editor Tom Warren) as of December 26th, Sony's updated privacy policy allows it […]",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "0c742d8bacd1e99a": {
-   "title": "A guide to Congress’ big plans for Big Tech",
-   "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
-   "publisher": "The Verge",
-   "published": "2026-12-29T13:00:00+00:00",
-   "category": "actu",
-   "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech […]",
    "launch": false,
    "new_agent": false,
    "survey": false
