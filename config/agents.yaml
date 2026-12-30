@@ -11,18 +11,25 @@ updated: 2026-12-30
 usages:
   - id: code-terminal
     label: "Coder : grosses tâches dans le terminal"
+    examples: "Ex. : corriger un bug sur tout un projet, refondre un module, écrire les tests"
   - id: code-editeur
     label: "Coder : dans l'éditeur ou sur GitHub"
+    examples: "Ex. : compléter le code pendant qu'on tape, expliquer un fichier, relire une modification"
   - id: code-delegation
     label: "Coder : tâches en parallèle, ticket complet"
+    examples: "Ex. : confier un ticket entier, lancer plusieurs tâches en parallèle dans le cloud"
   - id: navigateur
     label: "Agir sur des sites web"
+    examples: "Ex. : remplir un formulaire, comparer des prix, réserver, extraire des infos d'un site"
   - id: perso
     label: "Assistant perso toujours actif"
+    examples: "Ex. : prendre des rendez-vous, faire les courses, suivre un prix, rappels"
   - id: general
     label: "Tâches générales confiées de A à Z"
+    examples: "Ex. : préparer un voyage, monter un dossier, tâche longue en plusieurs étapes"
   - id: recherche
     label: "Recherche avec sources citées"
+    examples: "Ex. : faire le point sur un sujet avec les sources, comparatif de produits"
 
 agents:
   - name: Claude Code

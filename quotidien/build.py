@@ -165,7 +165,11 @@ def views(store: dict[str, Any], agents_cfg: dict[str, Any], now: datetime) -> d
     by_usage: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for agent in agents_cfg.get("agents", []):
         by_usage[agent["usage"]].append(agent)
-    table = [{"label": u["label"], "agents": by_usage[u["id"]]} for u in agents_cfg.get("usages", []) if by_usage.get(u["id"])]
+    table = [
+        {"label": u["label"], "examples": u.get("examples"), "agents": by_usage[u["id"]]}
+        for u in agents_cfg.get("usages", [])
+        if by_usage.get(u["id"])
+    ]
 
     weeks: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for a in articles:

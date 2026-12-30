@@ -210,8 +210,31 @@ def views(snapshot: dict[str, Any] | None, events: list[dict[str, Any]], cfg: di
 
     fast = sorted((m for m in models[:30] if m.get("speed")), key=lambda m: m["speed"], reverse=True)[:6]
 
+    # Rang de chaque modèle sur chaque type de tâche (1 + nombre de modèles strictement meilleurs),
+    # et ses points forts : les types où son rang est le meilleur.
+    labels = list((cfg.get("domains") or {}).values())
+    short = cfg.get("domain_short") or {}
+    for label in labels:
+        scores = [m["domains"][label] for m in models if label in m["domains"]]
+        for m in models:
+            if label in m["domains"]:
+                m.setdefault("domain_ranks", {})[label] = 1 + sum(1 for v in scores if v > m["domains"][label])
+    for m in models:
+        ranks = m.get("domain_ranks") or {}
+        best = min(ranks.values()) if ranks else None
+        m["strengths"] = [
+            {"label": label, "short": short.get(label, label), "rank": best}
+            for label in labels if ranks.get(label) == best
+        ] if best is not None else []
+    task_columns = [
+        {"label": label, "short": short.get(label, label), "what": (cfg.get("domain_notes") or {}).get(label),
+         "hint": (cfg.get("domain_hint") or {}).get(label),
+         "best": max((m["domains"][label] for m in top if label in m["domains"]), default=None)}
+        for label in labels
+    ]
+
     domain_leaders = []
-    for label in (cfg.get("domains") or {}).values():
+    for label in labels:
         scored = sorted((m for m in models if label in m["domains"]), key=lambda m: m["domains"][label], reverse=True)
         if scored:
             domain_leaders.append({"label": label, "models": scored[:3], "what": (cfg.get("domain_notes") or {}).get(label)})
@@ -228,6 +251,7 @@ def views(snapshot: dict[str, Any] | None, events: list[dict[str, Any]], cfg: di
         "domain_leaders": domain_leaders,
         "events": events[:10],
         "explained": cfg.get("index_explained") or {},
+        "task_columns": task_columns,
     }
 
 

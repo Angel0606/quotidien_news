@@ -6,6 +6,18 @@
 {% if m.access %}<a href="{{ m.access.url }}" target="_blank" rel="noopener" title="{{ m.access.free }}">{{ m.access.app }}</a> <span class="access-note">{{ m.access.free }}</span>{% else %}<span class="muted">via API</span>{% endif %}
 {% endmacro %}
 
+{% macro strengths(m) %}
+{%- if m.strengths | length == m.domain_ranks | length and m.strengths and m.strengths[0].rank == 1 -%}
+  <span class="strength strength-1">n°1 partout</span>
+{%- elif m.strengths | length > 3 -%}
+  <span class="muted">équilibré</span>
+{%- else -%}
+  {%- set st = m.strengths[0] -%}
+  <span class="strength{% if st.rank == 1 %} strength-1{% endif %}" title="{% for x in m.strengths %}{{ x.label }}{% if not loop.last %}, {% endif %}{% endfor %} : {{ st.rank }}{{ 'er' if st.rank == 1 else 'e' }} sur tous les modèles">{{ st.short }}{% if st.rank <= 3 %} · n°{{ st.rank }}{% endif %}</span>
+  {%- if m.strengths | length > 1 %} <span class="muted strength-more">+{{ m.strengths | length - 1 }}</span>{% endif -%}
+{%- endif -%}
+{% endmacro %}
+
 {% macro mini_list(items, value_label) %}
 <ol class="mini-rank mini-cols">
   {% for m in items %}
@@ -30,17 +42,9 @@
 
 {% if models.available %}
   {% set ex = models.explained %}
-  {% if ex.categories %}
-    <section class="index-strip" aria-label="Ce que mesure l'indice">
-      <p class="index-strip-title">Ce que mesure l'indice <span>note sur 100 · version {{ ex.version }}</span></p>
-      {% for c in ex.categories %}
-        <p class="index-strip-cat"><strong>{{ c.name }}</strong> <span class="muted">{{ c.weight }}</span><br>{{ c.short }}</p>
-      {% endfor %}
-    </section>
-  {% endif %}
   <details class="howto">
     {% if ex.categories %}
-      <summary>ⓘ Détail des tâches, notation et limites</summary>
+      <summary>ⓘ Ce que mesure l'indice : {% for c in ex.categories %}{{ c.name | lower }}{% if not loop.last %} · {% endif %}{% endfor %} ({{ ex.categories[0].weight }} chacun) — voir le détail</summary>
       <div class="howto-body">
         <p>L'<em>indice d'intelligence</em> (version {{ ex.version or (models.index_version | num) }}) est une note sur 100 : la moyenne pondérée des résultats à ces tâches, que le modèle réalise seul, avec des outils quand il en faut. Personne n'approche 100 : les tâches sont choisies très difficiles.</p>
         <div class="howto-grid">
@@ -71,7 +75,7 @@
       <a role="tab" href="#qualite-prix">Qualité-prix</a>
       <a role="tab" href="#rapides">Les plus rapides</a>
       <a role="tab" href="#ouverts">Modèles ouverts</a>
-      {% if models.domain_leaders %}<a role="tab" href="#domaines">Par domaine</a>{% endif %}
+      {% if models.task_columns %}<a role="tab" href="#taches">Par type de tâche</a>{% endif %}
     {% endif %}
     <a role="tab" href="#agents">Et les agents ?</a>
     <a role="tab" href="#sondages">Sondages</a>
@@ -90,6 +94,7 @@
                   <th>Indice</th>
                   <th class="num" title="Entrée / sortie, en dollars par million de jetons">Prix API</th>
                   <th class="num">Vitesse</th>
+                  <th title="Types de tâches où le modèle se classe le mieux (voir l'onglet « Par type de tâche »)">Points forts</th>
                   <th>Où l'essayer</th>
                 </tr>
               </thead>
@@ -100,7 +105,7 @@
                     <td class="num rank-cell">{{ m.rank }}</td>
                     <td class="name-cell" title="{% if m.release_date %}Sorti le {{ m.release_date | date_short }}{% endif %}{% if m.variant %} · réglage {{ m.variant | lower }}{% endif %}">
                       <strong>{{ m.name }}</strong>{% if m.open_weights %} <span class="badge badge-open" title="Poids téléchargeables : utilisable chez soi ou chez n'importe quel hébergeur (d'après la famille du modèle)">ouvert</span>{% endif %}
-                      <span class="model-sub">{{ m.creator }}{% if m.release_date %} · {{ m.release_date | date_short }}{% endif %}</span>
+                      <span class="model-sub">{{ m.creator }}</span>
                     </td>
                     <td class="index-cell">
                       <span class="bar" style="--w: {{ (m.index / best * 100) | round(1) }}%{% if m.color %}; --c: {{ m.color }}{% endif %}"></span>
@@ -108,6 +113,7 @@
                     </td>
                     <td class="num price-cell">{% if m.price_in is not none %}{{ m.price_in | usd }} / {{ m.price_out | usd }}{% else %}—{% endif %}</td>
                     <td class="num speed-cell">{% if m.speed %}{{ m.speed | num(0) }} j/s{% else %}—{% endif %}</td>
+                    <td class="strength-cell">{{ strengths(m) }}</td>
                     <td class="access">{{ access_link(m) }}</td>
                   </tr>
                 {% endfor %}
@@ -141,7 +147,7 @@
             <a class="card glance-card" href="#ouverts"><span class="kicker muted-kicker">🔓 Meilleur modèle ouvert</span><span class="card-title">{{ models.open_models[0].name }}</span><span class="meta">{{ models.open_models[0].creator }} · indice {{ models.open_models[0].index | num }}</span></a>
           {% endif %}
           {% if models.domain_leaders %}
-            <a class="card glance-card" href="#domaines"><span class="kicker muted-kicker">🧑‍⚖️ Par domaine</span>
+            <a class="card glance-card" href="#taches"><span class="kicker muted-kicker">🧑‍⚖️ Par type de tâche</span>
               <span class="meta glance-domains">
                 {%- for name, group in models.domain_leaders | groupby(attribute="models.0.name") %}
                   <strong>{{ name }}</strong> : {% for d in group %}{{ d.label }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}<br>{% endif %}
@@ -171,22 +177,35 @@
       {{ mini_list(models.open_models, 'open') }}
     </section>
 
-    {% if models.domain_leaders %}
-      <section class="tabpanel" id="domaines" aria-label="Par domaine">
-        <h2 class="section-label">Le meilleur selon le domaine</h2>
-        <div class="grid grid-3 domains">
-          {% for d in models.domain_leaders %}
-            <article class="card">
-              <h3>{{ d.label }}</h3>
-              {% if d.what %}<p class="meta domain-what">{{ d.what }}</p>{% endif %}
-              <ol class="mini-rank">
-                {% for m in d.models %}
-                  <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · {{ m.domains[d.label] | num }}</span></li>
+    {% if models.task_columns %}
+      <section class="tabpanel" id="taches" aria-label="Par type de tâche">
+        <h2 class="section-label">Quel modèle pour quel type de tâche ?</h2>
+        <p class="side-text">Note sur 100 de chaque modèle sur 6 types de tâches professionnelles (survolez un titre de colonne pour le détail). <strong>En gras</strong> : le meilleur de la colonne ; sur fond coloré : les 3 premiers. Un écart de 1 ou 2 points revient à une égalité.</p>
+        <div class="table-wrap">
+          <table class="models tasks">
+            <thead>
+              <tr>
+                <th>Modèle</th>
+                {% for col in models.task_columns %}
+                  <th class="task-head" title="{{ col.what }}">{{ col.short }}{% if col.hint %}<span>{{ col.hint }}</span>{% endif %}</th>
                 {% endfor %}
-              </ol>
-            </article>
-          {% endfor %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in models.top %}
+                <tr>
+                  <td class="name-cell"><strong>{{ m.name }}</strong> <span class="model-sub">{{ m.creator }}</span></td>
+                  {% for col in models.task_columns %}
+                    {% set v = m.domains[col.label] if col.label in m.domains else none %}
+                    {% set r = m.domain_ranks[col.label] if m.domain_ranks and col.label in m.domain_ranks else none %}
+                    <td class="num task-cell{% if r and r <= 3 %} top3{% endif %}{% if v is not none and v == col.best %} best{% endif %}"{% if r %} title="{{ r }}{{ 'er' if r == 1 else 'e' }} sur tous les modèles"{% endif %}>{% if v is not none %}{{ v | num(0) }}{% else %}—{% endif %}</td>
+                  {% endfor %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
         </div>
+        <p class="meta">Ces notes recombinent les tâches de l'indice selon chaque métier (méthodologie Artificial Analysis). Les tests sont en anglais. Pas de note séparée « code » ou « agents » dans les données gratuites : pour les agents de code ou de navigation, voir l'onglet « Et les agents ? ».</p>
       </section>
     {% endif %}
   {% endif %}
@@ -197,13 +216,13 @@
     <div class="table-wrap">
       <table class="agents">
         <thead>
-          <tr><th>Usage</th><th>Agent</th><th>Prix</th><th>Ce qu'en disent les sondages et revues</th></tr>
+          <tr><th>Type de tâche</th><th>Agent</th><th>Prix</th><th>Ce qu'en disent les sondages et revues</th></tr>
         </thead>
         <tbody>
           {% for group in table %}
             {% for agent in group.agents %}
               <tr{% if loop.first %} class="group-start"{% endif %}>
-                {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.agents | length }}">{{ group.label }}</th>{% endif %}
+                {% if loop.first %}<th scope="rowgroup" rowspan="{{ group.agents | length }}">{{ group.label }}{% if group.examples %}<span class="usage-examples">{{ group.examples }}</span>{% endif %}</th>{% endif %}
                 <td><strong>{{ agent.name }}</strong> <span class="muted">{{ agent.vendor }}</span></td>
                 <td><span class="price price-{{ agent.price | replace(' ', '-') | replace("'", '') }}">{{ agent.price }}</span></td>
                 <td>{{ agent.evidence }}{% if agent.source %} <a class="src" href="{{ agent.source }}" target="_blank" rel="noopener">source</a>{% endif %}</td>
