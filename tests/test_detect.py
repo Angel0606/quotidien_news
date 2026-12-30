@@ -125,3 +125,20 @@ def test_analyse_all_uses_current_source_weight(rules):
     detect.analyse_all(store, rules, [{"name": "S", "weight": 0, "category": "officiel"}])
     assert store["articles"]["a"]["weight"] == 0
     assert store["articles"]["a"]["category"] == "officiel"
+
+
+@pytest.mark.parametrize(
+    ("title", "category", "weight", "theme"),
+    [
+        ("EU lawmakers delay AI Act rules", "actu", 2, "loi"),
+        ("Google says hackers stole Gemini AI code", "actu", 2, "cyber"),
+        ("MetaMask Agent Wallet Lets AI Act on Crypto", "loi", 0, None),
+        ("Muse manages to make Meta's AI bill fade from view", "loi", 0, None),
+        ("AI finds new protein structures", "actu", 2, "bio"),
+        ("Physics-inspired AI for graph colouring", "bio", 2, "bio"),  # source spécialisée
+        ("Wall Street mise sur l'IA", "cyber", 0, None),  # recherche Google News hors sujet
+        ("Hospital hit by ransomware", "cyber", 2, None),  # pas d'IA
+    ],
+)
+def test_theme(rules, title, category, weight, theme):
+    assert detect.analyse(article(title, weight=weight) | {"category": category}, rules)["theme"] == theme

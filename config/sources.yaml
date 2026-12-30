@@ -3,7 +3,8 @@
 # Champs :
 #   name      nom affiché
 #   url       adresse du flux RSS / Atom
-#   category  officiel | actu | communaute | sondage | prompting   (défaut : actu)
+#   category  officiel | actu | communaute | sondage | prompting |
+#             loi | cyber | bio   (défaut : actu)
 #   weight    importance dans le score (défaut : 1). Éditeurs officiels : 3,
 #             grands médias tech : 2, recherches Google News (médias très variés) : 0
 #   filter    "ai" = ne garder que les articles qui parlent d'IA (blogs généralistes)
@@ -149,5 +150,110 @@ sources:
   - name: Prompts en français (Google News)
     url: https://news.google.com/rss/search?q=prompt+(IA+OR+ChatGPT+OR+Claude+OR+Gemini)+(astuces+OR+conseils+OR+m%C3%A9thode)+when:14d&hl=fr&gl=FR&ceid=FR:fr
     category: prompting
+    weight: 0
+    summary: false
+
+  # --- Lois et régulation ----------------------------------------------------
+  - name: EU AI Act Newsletter
+    url: https://artificialintelligenceact.substack.com/feed
+    category: loi
+    weight: 2
+
+  - name: CNIL
+    url: https://www.cnil.fr/fr/rss.xml
+    category: loi
+    weight: 3
+    filter: ai
+
+  - name: Lois sur l'IA (Google News)
+    url: https://news.google.com/rss/search?q=%22AI+Act%22+OR+%22AI+regulation%22+OR+%22AI+law%22+OR+%22AI+bill%22+when:3d&hl=en-US&gl=US&ceid=US:en
+    category: loi
+    weight: 0
+    summary: false
+
+  - name: Lois sur l'IA en français (Google News)
+    url: https://news.google.com/rss/search?q=%22AI+Act%22+OR+%22loi+IA%22+OR+%22r%C3%A9gulation+de+l%27IA%22+OR+%22r%C3%A8glement+IA%22+when:3d&hl=fr&gl=FR&ceid=FR:fr
+    category: loi
+    weight: 0
+    summary: false
+
+
+  # --- Cybersécurité ---------------------------------------------------------
+  - name: CERT-FR
+    url: https://www.cert.ssi.gouv.fr/actualite/feed/
+    category: cyber
+    weight: 3
+    filter: ai
+
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+    category: cyber
+    weight: 2
+    filter: ai
+
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+    category: cyber
+    weight: 1
+    filter: ai
+
+  - name: The Register (sécurité)
+    url: https://www.theregister.com/security/headlines.atom
+    category: cyber
+    weight: 1
+    filter: ai
+
+  - name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+    category: cyber
+    weight: 1
+    filter: ai
+
+  - name: IA et cyber en français (Google News)
+    url: https://news.google.com/rss/search?q=(%22IA%22+OR+%22intelligence+artificielle%22)+(cyberattaque+OR+cybers%C3%A9curit%C3%A9+OR+piratage)+when:3d&hl=fr&gl=FR&ceid=FR:fr
+    category: cyber
+    weight: 0
+    summary: false
+
+
+  # --- Santé, biologie et recherche ------------------------------------------
+  - name: Nature Machine Intelligence
+    url: https://www.nature.com/natmachintell.rss
+    category: bio
+    weight: 2
+
+  - name: STAT News (santé et tech)
+    url: https://www.statnews.com/category/health-tech/feed/
+    category: bio
+    weight: 2
+    filter: ai
+
+  - name: ScienceDaily (IA)
+    url: https://www.sciencedaily.com/rss/computers_math/artificial_intelligence.xml
+    category: bio
+    weight: 1
+    filter: ai
+
+  - name: MIT News (IA)
+    url: https://news.mit.edu/rss/topic/artificial-intelligence2
+    category: bio
+    weight: 1
+    filter: ai
+
+  - name: Inserm
+    url: https://presse.inserm.fr/feed/
+    category: bio
+    weight: 2
+    filter: ai
+
+  - name: IA et biologie (Google News)
+    url: https://news.google.com/rss/search?q=(%22artificial+intelligence%22+OR+AI)+(%22drug+discovery%22+OR+protein+OR+genomics+OR+%22clinical+trial%22)+when:3d&hl=en-US&gl=US&ceid=US:en
+    category: bio
+    weight: 0
+    summary: false
+
+  - name: IA et santé en français (Google News)
+    url: https://news.google.com/rss/search?q=%22intelligence+artificielle%22+(sant%C3%A9+OR+m%C3%A9dicament+OR+biologie+OR+prot%C3%A9ine)+when:3d&hl=fr&gl=FR&ceid=FR:fr
+    category: bio
     weight: 0
     summary: false

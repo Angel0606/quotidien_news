@@ -9,6 +9,7 @@ Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque mati
 - 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
 - 🏆 **Quel modèle ?** : le classement des modèles d'IA, mis à jour chaque jour d'après [Artificial Analysis](https://artificialanalysis.ai/) (indice d'intelligence, prix, vitesse, meilleurs modèles ouverts, meilleur par domaine), avec une alerte quand un nouveau modèle entre dans le top 10 ; puis le tableau des agents par usage et les sondages
 - ✍️ **Prompting** : les bases qui marchent (exemples avant/après), le prompt qui améliore vos prompts, les guides officiels, une fiche rédigée chaque semaine et l'actu des méthodes
+- ⚖️ **Lois · Cyber · Bio** : l'IA côté régulation, cybersécurité, santé et recherche, avec une rubrique pour chaque thème dans le digest et le podcast
 - 🆕 **Veille en direct** : tous les articles collectés, avec les lancements d'agents détectés, et une alerte sur le téléphone pour chaque nouvel agent
 - Archives et flux RSS (`feed.xml` pour les éditions, `lancements.xml` pour les lancements)
 
@@ -52,6 +53,7 @@ Ouvrez ensuite `site/index.html` dans le navigateur.
 | Je veux… | Fichier |
 |---|---|
 | ajouter ou retirer une source | `config/sources.yaml` |
+| mots qui classent un article en lois, cyber ou bio | `config/keywords.yaml` : `themes` |
 | moins de fausses alertes | `config/keywords.yaml` : `exclude_terms`, `launch_threshold` |
 | ajouter un agent au tableau | `config/agents.yaml` : rubrique `agents` |
 | date de sortie d'un agent (évite de le présenter comme nouveau) | `config/agents.yaml` : `released` |

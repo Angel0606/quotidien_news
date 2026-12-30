@@ -1,0 +1,24 @@
+{% extends "base.html.j2" %}
+{% from "_macros.html.j2" import article_row %}
+{% block title %}Lois, cyber et bio · {{ site.title }}{% endblock %}
+{% block content %}
+<header class="page-head page-head-inline">
+  <h1>Lois · Cyber · Bio</h1>
+  <p class="lede">Ce que l'IA change dans ces trois domaines · 7 derniers jours · tri automatique, les sujets importants sont expliqués dans le digest</p>
+</header>
+
+<div class="cols-3 themes">
+  {% for t in themes %}
+    <section id="{{ t.id }}">
+      <h2 class="section-label">{{ t.label }} · {{ t.articles | length }}{% if t.total > t.articles | length %} sur {{ t.total }}{% endif %}</h2>
+      {% if t.articles %}
+        <ul class="rows">
+          {% for a in t.articles %}{{ article_row(a, ago, tags=False) }}{% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty">Rien de neuf cette semaine.</p>
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+{% endblock %}

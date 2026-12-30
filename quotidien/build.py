@@ -29,6 +29,9 @@ LAUNCH_LIMIT = 30
 SURVEY_LIMIT = 15
 FEED_LIMIT = 30
 PROMPTING_DAYS = 30
+THEME_DAYS = 7
+THEME_LIMIT = 12
+THEME_LABELS = {"loi": "⚖️ Lois et régulation", "cyber": "🔐 Cybersécurité", "bio": "🧬 Santé, biologie et recherche"}
 PROMPTING_LIMIT = 30
 WORDS_PER_MINUTE = 220
 
@@ -172,6 +175,13 @@ def views(store: dict[str, Any], agents_cfg: dict[str, Any], now: datetime) -> d
         [a for a in _recent(articles, now, timedelta(days=PROMPTING_DAYS)) if a.get("prompting")], 6
     )
 
+    themes = []
+    for theme, label in THEME_LABELS.items():
+        found = [a for a in _recent(articles, now, timedelta(days=THEME_DAYS)) if a.get("theme") == theme]
+        themes.append(
+            {"id": theme, "label": label, "total": len(found), "articles": store_mod.ranked(found, 5)[:THEME_LIMIT]}
+        )
+
     by_usage: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for agent in agents_cfg.get("agents", []):
         by_usage[agent["usage"]].append(agent)
@@ -192,6 +202,7 @@ def views(store: dict[str, Any], agents_cfg: dict[str, Any], now: datetime) -> d
         "survey_news": survey_news[:SURVEY_LIMIT],
         "prompting_news": prompting_news[:PROMPTING_LIMIT],
         "table": table,
+        "themes": themes,
         "weeks": dict(sorted(weeks.items(), reverse=True)),
     }
 
@@ -396,6 +407,8 @@ def build_site(
         filters=filter_counts(v["launches"], v["news"]),
         filter_total=len({a["id"] for a in v["launches"] + v["news"]}),
     )
+
+    write("thematiques.html", "themes.html.j2", page="thematiques", themes=v["themes"])
 
     by_month: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for e in digests:

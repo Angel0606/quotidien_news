@@ -37,6 +37,8 @@ class Rules:
     prompting_exclude: re.Pattern[str]
     prompting_weak: re.Pattern[str]
     tags: dict[str, re.Pattern[str]]
+    themes: dict[str, re.Pattern[str]]
+    theme_exclude: re.Pattern[str]
     known: re.Pattern[str]
     known_names: dict[str, str]  # nom en minuscules -> nom affiché
     scoring: dict[str, int]
@@ -67,6 +69,8 @@ def load_rules(keywords: dict[str, Any], agents: dict[str, Any]) -> Rules:
         prompting_exclude=terms_pattern(keywords.get("prompting_exclude", [])),
         prompting_weak=terms_pattern(keywords.get("prompting_weak_terms", [])),
         tags={tag: terms_pattern(words) for tag, words in (keywords.get("tags") or {}).items()},
+        themes={theme: terms_pattern(words) for theme, words in (keywords.get("themes") or {}).items()},
+        theme_exclude=terms_pattern(keywords.get("theme_exclude", [])),
         known=terms_pattern(list(known_names)),
         known_names=known_names,
         scoring={k: int(v) for k, v in (keywords.get("scoring") or {}).items()},
@@ -109,6 +113,19 @@ def _is_prompting(article: dict[str, Any], rules: Rules, text: str) -> bool:
     return article.get("weight", 1) > 0 or bool(rules.prompting_weak.search(title))
 
 
+def _theme(article: dict[str, Any], rules: Rules, text: str) -> str | None:
+    """Thème de la page « Lois · Cyber · Bio », ou None."""
+    if not rules.is_ai(text):
+        return None
+    title = rules.theme_exclude.sub(" ", article["title"])
+    for theme, pattern in rules.themes.items():
+        if pattern.search(title):
+            return theme
+    # Source spécialisée sans mot du thème dans le titre : on la croit, sauf les recherches Google News.
+    category = article.get("category")
+    return category if category in rules.themes and article.get("weight", 1) > 0 else None
+
+
 def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
     title = article["title"]
     summary = article.get("summary", "")
@@ -148,8 +165,11 @@ def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
         stale = not update and not recent and bool(rules.announces_known.search(title))
         launch = launch and (update or recent)
 
+    theme = _theme(article, rules, text)
+
     return {
         "score": score,
+        "theme": theme,
         "launch": launch,
         "new_agent": launch and known is None,
         "known": known,
@@ -158,7 +178,7 @@ def analyse(article: dict[str, Any], rules: Rules) -> dict[str, Any]:
         "stale": stale,
         "survey": bool(rules.survey.search(title)) and rules.is_ai(text),
         "prompting": _is_prompting(article, rules, text),
-        "tags": [tag for tag, pattern in rules.tags.items() if pattern.search(text)],
+        "tags": [tag for tag, pattern in rules.tags.items() if pattern.search(text)] + ([theme] if theme else []),
     }
 
 

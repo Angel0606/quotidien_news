@@ -24,14 +24,17 @@ RUBRIQUES = {
     "agents": ("🆕", "Agents : lancements et mises à jour"),
     "choisir": ("🧭", "Quel agent choisir ? Sondages, études, classements"),
     "acteurs": ("🏢", "Les grands acteurs"),
-    "securite": ("🔐", "Sécurité et dérives"),
-    "recherche": ("🔬", "Recherche"),
+    "lois": ("⚖️", "Lois et régulation"),
+    "securite": ("🔐", "Cybersécurité et dérives"),
+    "recherche": ("🧬", "Santé, biologie et recherche"),
     "prompts": ("✍️", "Mieux utiliser l'IA : prompts et méthodes"),
     "bref": ("🗞", "En bref"),
 }
 
 MAX_TEXT = 900
 PER_SOURCE = 6
+THEMES = {"loi": "lois", "cyber": "securite", "bio": "recherche"}  # thème d'un article -> rubrique
+PER_THEME = 4  # places réservées à chaque thème dans les articles transmis à l'IA
 
 
 # --- Outils ---------------------------------------------------------------------
@@ -131,6 +134,8 @@ def _payload(a: dict[str, Any]) -> dict[str, Any]:
         item["sondage_ou_classement"] = True
     if a.get("prompting"):
         item["prompting"] = True
+    if a.get("theme"):
+        item["rubrique_conseillee"] = THEMES[a["theme"]]
     if a.get("also"):
         item["repris_par"] = len(a["also"])
     return item
@@ -141,8 +146,11 @@ def select(articles: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
     articles = [a for a in articles if not a.get("stale")]  # « lancement » d'un agent sorti depuis longtemps
     launches = sorted((a for a in articles if a.get("launch")), key=lambda a: a.get("score", 0), reverse=True)
     surveys = [a for a in store_mod.ranked([a for a in articles if a.get("survey")], PER_SOURCE)]
+    themed = [
+        a for theme in THEMES for a in store_mod.ranked([a for a in articles if a.get("theme") == theme], 2)[:PER_THEME]
+    ]
     chosen: dict[str, dict[str, Any]] = {}
-    for a in launches[:12] + surveys[:6] + store_mod.ranked(articles, PER_SOURCE):
+    for a in launches[:12] + surveys[:6] + themed + store_mod.ranked(articles, PER_SOURCE):
         if len(chosen) >= limit:
             break
         chosen.setdefault(a["id"], a)
@@ -172,7 +180,7 @@ DIGEST_FORMAT = """Format de réponse (JSON) :
   "aujourdhui": [{"emoji": "un emoji", "texte": "une phrase courte"}],
   "rubriques": [
     {
-      "id": "agents | choisir | acteurs | securite | recherche | prompts | bref",
+      "id": "agents | choisir | acteurs | lois | securite | recherche | prompts | bref",
       "sujets": [
         {
           "titre": "titre en français",
@@ -189,9 +197,9 @@ DIGEST_FORMAT = """Format de réponse (JSON) :
 
 Consignes :
 - 4 à 6 éléments dans "aujourdhui".
-- 6 à 10 sujets au total. Regroupe dans un même sujet les articles qui parlent de la même chose.
-- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "securite" = failles, dérives, régulation ; "recherche" = travaux scientifiques ; "prompts" = conseils et méthodes pour mieux écrire ses prompts et mieux utiliser l'IA ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
-- "points" : 2 à 4 points, sauf dans "bref". Omets les rubriques vides.
+- 8 à 12 sujets au total. Regroupe dans un même sujet les articles qui parlent de la même chose.
+- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "lois" = lois, règlements, procès et décisions des autorités sur l'IA (précise le pays et si le texte est proposé, voté ou en vigueur) ; "securite" = cyberattaques, failles et dérives liées à l'IA ; "recherche" = santé et biologie d'abord (médicaments, protéines, diagnostic, génétique), puis les autres travaux scientifiques ; une étude sur les failles des agents va dans "securite" (précise si c'est une étude préliminaire ou testée sur des patients, si l'article le dit) ; "prompts" = conseils et méthodes pour mieux écrire ses prompts et mieux utiliser l'IA ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
+- "points" : 2 à 4 points, sauf dans "bref". Mets au moins un sujet dans "lois", "securite" et "recherche" quand un article sérieux le permet. Omets les rubriques vides.
 - "a_surveiller" : 0 à 3 choses annoncées pour les jours ou semaines à venir, seulement si les articles en parlent."""
 
 REVIEW_FORMAT = """Format de réponse (JSON) :
@@ -371,6 +379,8 @@ def fallback_digest(articles: list[dict[str, Any]]) -> dict[str, Any]:
         "agents": [a for a in articles if a.get("launch")][:8],
         "choisir": [a for a in articles if a.get("survey") and not a.get("launch")][:5],
     }
+    for theme, rid in THEMES.items():
+        groups[rid] = [a for a in articles if a.get("theme") == theme and not a.get("launch") and not a.get("survey")][:4]
     used = {a["id"] for g in groups.values() for a in g}
     groups["bref"] = [a for a in articles if a["id"] not in used][:12]
     top = (groups["agents"] or groups["bref"] or articles)[:1]

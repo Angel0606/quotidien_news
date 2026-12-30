@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:podcast="https://podcastindex.org/namespace/1.0">
   <channel>
     <title>{{ podcast.title }}</title>
     <link>{{ site.url }}podcast.html</link>
@@ -12,6 +12,8 @@
     <itunes:category text="Technology"/>
     <itunes:category text="News"><itunes:category text="Tech News"/></itunes:category>
     <itunes:explicit>false</itunes:explicit>
+    {# Demande aux hébergeurs de refuser l'importation du podcast par un tiers #}
+    <podcast:locked>yes</podcast:locked>
     <itunes:type>episodic</itunes:type>
     {% if podcast.email %}
     <itunes:owner><itunes:name>{{ podcast.author }}</itunes:name><itunes:email>{{ podcast.email }}</itunes:email></itunes:owner>

@@ -38,7 +38,7 @@
 {% endmacro %}
 
 {# Ligne compacte d'article (veille, actu du prompting, sondages) ; data-f sert aux filtres #}
-{% macro article_row(a, ago, show_badge=True) %}
+{% macro article_row(a, ago, show_badge=True, tags=True) %}
 <li class="row-item" data-f="{% if a.launch %}launch {{ 'new' if a.new_agent else 'update' }} {% endif %}{% if a.category == 'officiel' %}official {% endif %}{% for tag in a.tags %}t-{{ tag | replace(' ', '-') }} {% endfor %}">
   <a class="row-title" href="{{ a.link }}" target="_blank" rel="noopener"{% if a.summary %} title="{{ a.summary | truncate(320) }}"{% endif %}>
     {%- if show_badge and a.launch -%}
@@ -48,7 +48,7 @@
     <span class="publisher{% if a.category == 'officiel' %} official{% endif %}">{{ a.publisher }}</span>
     · <span title="{{ a.published | date_fr }}">{{ ago(a.published) }}</span>
     {%- if a.also %} · <span class="also" title="{% for o in a.also %}{{ o.publisher }}{% if not loop.last %}, {% endif %}{% endfor %}">+{{ a.also | length }} source{{ 's' if a.also | length > 1 }}</span>{% endif %}
-    {%- for tag in a.tags %} <span class="tag">{{ tag }}</span>{% endfor %}
+    {%- if tags %}{% for tag in a.tags %} <span class="tag">{{ tag }}</span>{% endfor %}{% endif %}
   </span>
 </li>
 {% endmacro %}

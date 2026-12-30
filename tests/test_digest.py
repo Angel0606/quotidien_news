@@ -219,3 +219,11 @@ def test_forced_digest_keeps_existing_when_ai_fails(tmp_path):
     first = digest.make_digest(make_data(), NOW, tmp_path, FakeLLM(good_digest))
     assert digest.make_digest(make_data(), NOW, tmp_path, FakeLLM(fail=True), force=True) is None
     assert digest.load_editions(tmp_path) == [first]
+
+
+def test_each_theme_has_reserved_places():
+    def art(i, theme, score):
+        return {"id": str(i), "source": f"s{i}", "weight": 1, "score": score, "published": NOW.isoformat(), "theme": theme}
+
+    items = [art(i, None, 9) for i in range(50)] + [art(50, "loi", 1), art(51, "cyber", 1), art(52, "bio", 1)]
+    assert {"50", "51", "52"} <= {a["id"] for a in digest.select(items, 20)}

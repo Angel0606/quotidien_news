@@ -82,6 +82,7 @@ def test_build_site(tmp_path):
     veille = (out / "veille.html").read_text(encoding="utf-8")
     assert "Acme unveils Nova" in veille
     assert "Nouvel agent" in veille
+    assert "Lois et régulation" in (out / "thematiques.html").read_text(encoding="utf-8")
     page = (out / "modeles.html").read_text(encoding="utf-8")
     assert "Claude Code" in page  # tableau des agents, en bas de la page des modèles
     assert "Stack Overflow Developer Survey 2026" in page

@@ -35,8 +35,8 @@ Flash info chaleureux à deux voix : {main} présente et mène l'épisode, {seco
 Règles impératives :
 1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
 2. Texte destiné à l'oreille : phrases courtes, transitions naturelles, aucun emoji, aucune liste, aucun lien, aucun titre. Écris les nombres en toutes lettres.
-3. 5 à 6 sujets, les agents IA d'abord : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
-4. 420 à 550 mots au total : c'est important, un texte plus court est refusé.
+3. 5 à 6 sujets, les agents IA d'abord, puis un sujet de loi, un de cybersécurité et un de santé ou recherche si le digest en contient : ce qui sort, ce que ça fait, ce que ça change pour l'auditeur.
+4. 450 à 600 mots au total : c'est important, un texte plus court est refusé.
 5. {main} raconte : pour chaque sujet, 3 à 5 phrases complètes (50 à 70 mots) qui disent ce qui se passe, comment ça marche et pour qui. {second} complète en 1 ou 2 phrases courtes (15 à 25 mots) : elle apporte une précision, un chiffre, une réserve ou ce que ça change pour l'auditeur, tirés du digest eux aussi. Pas de bavardage, pas de « absolument » ni de « tout à fait », et ils ne s'appellent jamais par leur nom.
 6. Une réplique de {main} puis une de {second} par sujet. {main} dit au moins les deux tiers du texte.
 7. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
@@ -96,7 +96,7 @@ def make_script(edition: dict[str, Any], llm: LLM, voices: list[str]) -> list[di
         print(f"  Script à reprendre : {words} mots, {main} {share:.0%}.")
         request += (
             f"\n\nTon premier essai faisait {words} mots, dont {share:.0%} pour {main}. "
-            f"Il faut 420 à 550 mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
+            f"Il faut 450 à 600 mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
         )
         try:
             retry = _body(llm.chat_json(system, request), main, second)

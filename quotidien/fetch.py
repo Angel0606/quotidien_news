@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import html
+import random
 import re
+import time
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
@@ -105,6 +107,9 @@ def fetch_source(
     timeout: int = 20,
 ) -> list[dict[str, Any]]:
     response = session.get(source["url"], timeout=timeout)
+    if response.status_code == 429:  # Google News : trop de demandes d'un coup
+        time.sleep(random.uniform(4, 10))
+        response = session.get(source["url"], timeout=timeout)
     response.raise_for_status()
     return parse_feed(response.content, source, now, max_age_days, ai_filter)
 

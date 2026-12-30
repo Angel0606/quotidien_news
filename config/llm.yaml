@@ -22,5 +22,5 @@ extra:
   reasoning_effort: low
 
 # Nombre d'articles transmis à l'IA.
-max_articles_digest: 30
+max_articles_digest: 40
 max_articles_review: 40
