@@ -214,7 +214,7 @@ def views(snapshot: dict[str, Any] | None, events: list[dict[str, Any]], cfg: di
     for label in (cfg.get("domains") or {}).values():
         scored = sorted((m for m in models if label in m["domains"]), key=lambda m: m["domains"][label], reverse=True)
         if scored:
-            domain_leaders.append({"label": label, "models": scored[:3]})
+            domain_leaders.append({"label": label, "models": scored[:3], "what": (cfg.get("domain_notes") or {}).get(label)})
 
     return {
         "available": True,
@@ -227,6 +227,7 @@ def views(snapshot: dict[str, Any] | None, events: list[dict[str, Any]], cfg: di
         "fast": fast,
         "domain_leaders": domain_leaders,
         "events": events[:10],
+        "explained": cfg.get("index_explained") or {},
     }
 
 

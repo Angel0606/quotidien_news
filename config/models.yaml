@@ -120,3 +120,45 @@ domains:
   artificial_analysis_finance_and_accounting_index: "Finance et comptabilité"
   artificial_analysis_economics_index: "Économie"
   artificial_analysis_strategy_and_ops_index: "Stratégie et opérations"
+
+# Ce que mesure chaque indice par métier (méthodologie Artificial Analysis,
+# https://artificialanalysis.ai/methodology/capability-indexes). Clés = libellés ci-dessus.
+domain_notes:
+  "Ingénierie": "Calculs, dimensionnement, compromis de conception ; connaissances scientifiques et techniques, un peu de code."
+  "Droit": "Lire et synthétiser contrats, pièces de dossier et jurisprudence ; connaissances juridiques ; ne pas inventer."
+  "Santé et médecine": "Synthétiser de longs dossiers patients et de remboursement ; connaissances médicales ; ne pas inventer."
+  "Finance et comptabilité": "Construire des tableurs, analyses et valorisations ; connaissances en gestion ; ne pas inventer de chiffres."
+  "Économie": "Modéliser, estimer, raisonner sur des données ; connaissances en économie ; longs documents."
+  "Stratégie et opérations": "Enchaîner des actions dans des applis métier (RH, marketing, ventes, support) et mener des projets."
+
+# Ce que contient l'indice d'intelligence (méthodologie Artificial Analysis, version 5.1.1,
+# https://artificialanalysis.ai/methodology/intelligence-benchmarking). À relire quand la version change.
+index_explained:
+  version: "5.1.1"
+  categories:
+    - name: "Travail de bureau"
+      weight: "25 %"
+      tasks:
+        - "Mener un projet d'entreprise de plusieurs semaines à partir de milliers de fichiers, et rendre les livrables (AA-Briefcase, 15 %)"
+        - "Enchaîner des actions dans des applis métier simulées : Gmail, Salesforce, Xero… (AutomationBench, 5 %)"
+        - "Répondre à une question à partir d'un long PDF réel (GDP.pdf, 5 %)"
+    - name: "Code"
+      weight: "25 %"
+      tasks:
+        - "Modifier de vrais projets open source ; réussi si un mainteneur accepterait la modification (FrontierCode, 15 %)"
+        - "Réaliser 66 tâches techniques dans un terminal, vérifiées par des tests (Terminal-Bench, 10 %)"
+    - name: "Sciences"
+      weight: "25 %"
+      tasks:
+        - "Mener 70 travaux de recherche (biologie, physique, maths, ingénierie, sciences de la Terre) dans un terminal (Terminal-Bench-Science, 15 %)"
+        - "Recherche en physique : bibliographie, simulations, analyses, rédaction de l'article (FrontierPhysics, 10 %)"
+    - name: "Connaissances et raisonnement"
+      weight: "25 %"
+      tasks:
+        - "Répondre à 3 000 questions factuelles sur 42 sujets ; dire « je ne sais pas » vaut mieux qu'inventer (AA-Omniscience, 15 %)"
+        - "Répondre sans outils à 1 000 questions très difficiles de raisonnement et de connaissances (HLE-Diamond, 10 %)"
+  notes:
+    - "Tous les tests sont en anglais, sur du texte. Les modèles travaillent seuls, sans échange avec un utilisateur."
+    - "La plupart des tâches sont notées par des tests automatiques ou par des modèles d'IA juges, avec des grilles de critères."
+    - "Artificial Analysis ne publie pas de marge d'erreur. À titre indicatif (repère de ce site) : 2 à 3 points d'écart, c'est presque pareil ; au-delà d'une dizaine, l'écart est net."
+

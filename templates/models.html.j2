@@ -29,9 +29,30 @@
 </header>
 
 {% if models.available %}
+  {% set ex = models.explained %}
   <details class="howto">
-    <summary>ⓘ Comment lire ce classement</summary>
-    <p>L'<em>indice d'intelligence</em> (version {{ models.index_version | num }}) est une note sur 100 qui combine de nombreux tests indépendants : raisonnement, connaissances, code, tâches professionnelles. Un écart de 2 à 3 points est faible ; au-delà de 10 points, la différence se sent à l'usage. Les versions gratuites des applis donnent souvent accès à un modèle plus léger que celui du classement. Prix pour les développeurs (API), en dollars par million de jetons ; vitesse en jetons par seconde (un jeton ≈ ¾ de mot).</p>
+    {% if ex.categories %}
+      <summary>ⓘ Ce que mesure l'indice : {% for c in ex.categories %}{{ c.name | lower }}{% if not loop.last %} · {% endif %}{% endfor %} ({{ ex.categories[0].weight }} chacun) — voir le détail des tâches</summary>
+      <div class="howto-body">
+        <p>L'<em>indice d'intelligence</em> (version {{ ex.version or (models.index_version | num) }}) est une note sur 100 : la moyenne pondérée des résultats à ces tâches, que le modèle réalise seul, avec des outils quand il en faut. Personne n'approche 100 : les tâches sont choisies très difficiles.</p>
+        <div class="howto-grid">
+          {% for c in ex.categories %}
+            <div>
+              <p class="howto-cat">{{ c.name }} <span>{{ c.weight }}</span></p>
+              <ul>{% for t in c.tasks %}<li>{{ t }}</li>{% endfor %}</ul>
+            </div>
+          {% endfor %}
+        </div>
+        <ul class="howto-notes">
+          {% for n in ex.notes or [] %}<li>{{ n }}</li>{% endfor %}
+          <li>Les notes par métier (onglet « Par domaine ») recombinent ces mêmes tâches avec d'autres poids. La version gratuite des applis donne souvent accès à un modèle plus léger que celui testé.</li>
+        </ul>
+        <p class="meta">Source : <a href="https://artificialanalysis.ai/methodology/intelligence-benchmarking" target="_blank" rel="noopener">méthodologie d'Artificial Analysis</a>.</p>
+      </div>
+    {% else %}
+      <summary>ⓘ Comment lire ce classement</summary>
+      <div class="howto-body"><p>L'<em>indice d'intelligence</em> (version {{ models.index_version | num }}) est une note sur 100 qui combine de nombreux tests indépendants : raisonnement, connaissances, code, tâches professionnelles.</p></div>
+    {% endif %}
   </details>
 {% endif %}
 
@@ -149,6 +170,7 @@
           {% for d in models.domain_leaders %}
             <article class="card">
               <h3>{{ d.label }}</h3>
+              {% if d.what %}<p class="meta domain-what">{{ d.what }}</p>{% endif %}
               <ol class="mini-rank">
                 {% for m in d.models %}
                   <li><span class="mini-name">{{ m.name }}</span> <span class="meta">{{ m.creator }} · {{ m.domains[d.label] | num }}</span></li>
