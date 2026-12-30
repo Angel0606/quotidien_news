@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T08:45:58+00:00",
+ "fetched_at": "2026-12-30T08:56:29+00:00",
  "index_version": 5.1,
  "source": "https://artificialanalysis.ai/",
  "models": [
@@ -70,7 +70,7 @@
    },
    "price_in": 8,
    "price_out": 40,
-   "cost_per_task": 8.71,
+   "cost_per_task": 9.33,
    "speed": 54,
    "open_weights": false,
    "rank": 3

@@ -3075,8 +3075,13 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 2,
+   "also": [
+    {
+     "publisher": "Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONGphVkl4ZGpnT2hOZGFJYzJZYTAxbkFBQ2pUcU5jaDVFZjFVLWtlUGxPZXFDOExoNFhhTzhHUUtRQjlwUjB0WldhU1hmLWIyUnJKR0xWQWV2eVRYUF9vZFdSaG5TSXRoNFBqR1J3aTdaOU1iTTkyWllMRGtmbHZKeng0bWxWVmF3MW9IUFZtOHluOHVUNW5Fb3dMVkhSME5VLUxV?oc=5"
+    }
+   ],
+   "score": 3,
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -12335,6 +12340,28 @@
    ],
    "prompting": false
   },
+  "ed8a2d4320c45386": {
+   "id": "ed8a2d4320c45386",
+   "title": "OpenAI Says Employee Removed AI Safety Monitoring, Resumes EIM-1",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOWXZ1dEU2MGlwajZxaXV5N3VqM0JRS1FGemFnT2ZYa2FwaXJCQXdUZm5uUGdaNXQwcDFtc3VoQ0xLM3p1VXdUTkhlM1A0b3VnaDBmcXRkazltMHJRM1doLU1JNktuVGkxTUhreFFKNGFZaU5CQldCTVFUX1NnVU9GRjlldnNOWHZnX2NHQ2JCWEFTVmpENGZYN2wxbGFXaGJGSzJJcFFkN3A2Ri1ObzRFb3NxaG1TTnRLNEJpUFlIek5ZY00?oc=5",
+   "summary": "",
+   "published": "2026-12-24T20:05:00+00:00",
+   "source": "Sondages et études (Google News)",
+   "publisher": "ClashReport",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2026-12-30T08:56:29+00:00",
+   "also": [],
+   "score": 2,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "sécurité"
+   ]
+  },
   "b8d546a3384ddc92": {
    "id": "b8d546a3384ddc92",
    "title": "Claude 3D Builds vs PAN 2 : pièce imprimable vs vidéo",
@@ -17877,6 +17904,7 @@
   "11af01232ac10b2f": "2026-12-30T07:17:56+00:00",
   "11b03d2b5a4d6d80": "2026-12-30T08:14:05+00:00",
   "1220df4bb04c0be0": "2026-12-30T07:17:56+00:00",
+  "12c7b427ed93fc2c": "2026-12-30T08:56:29+00:00",
   "12cd7d16ce719661": "2026-12-30T07:17:56+00:00",
   "12ce2ce351f0cc4f": "2026-12-30T07:17:56+00:00",
   "12d46f7b9a267314": "2026-12-30T07:17:56+00:00",
@@ -18677,6 +18705,7 @@
   "ec20de4376eeaa1d": "2026-12-30T07:17:56+00:00",
   "ec22e09760992c95": "2026-12-30T07:17:56+00:00",
   "ecf88f98c14db600": "2026-12-30T07:17:56+00:00",
+  "ed8a2d4320c45386": "2026-12-30T08:56:29+00:00",
   "eda6de869103d425": "2026-12-30T07:17:56+00:00",
   "edd105dd437b4abe": "2026-12-30T07:17:56+00:00",
   "eddf21a4f3bbfd6c": "2026-12-30T07:17:56+00:00",
