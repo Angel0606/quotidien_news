@@ -4516,10 +4516,15 @@
    "category": "actu",
    "weight": 0,
    "first_seen": "2026-12-30T07:17:56+00:00",
-   "also": [],
-   "score": 6,
-   "launch": false,
-   "new_agent": false,
+   "also": [
+    {
+     "publisher": "The Tennessean",
+     "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNbEdGY3RldnF2UXg3WldYSjM2XzhlU0pEaWFvYjBfSGNYbTFtUENEZ25PT0ZNR1I1em5rb2FUMGdQTER6R0JVT0g4WVEyVmRMU1duS21YeVZjdGMyVzVFWk8yaEMxeEdTcjA3dy1sV2hLQ1oyc0tDQkpHWU14XzdVX3k4ZmJFS2d1c2FGMmMyVmVaNnZ3cWpzQ2FkaGl5OUVDODRKelhURFpST0k3b2I1My1CUWl4UnlTOFpUOTdaSHFYTG1vVDFYOElCUjU?oc=5"
+    }
+   ],
+   "score": 7,
+   "launch": true,
+   "new_agent": true,
    "known": null,
    "survey": false,
    "tags": [],
@@ -18398,6 +18403,7 @@
   "7bb400675315a8e5": "2026-12-30T07:17:56+00:00",
   "7be9ae46fc239553": "2026-12-30T08:14:05+00:00",
   "7bf8937b38a7eda9": "2026-12-30T07:17:56+00:00",
+  "7c87a36fcfa1e962": "2026-12-30T09:04:39+00:00",
   "7cefcedcb6bc7bb5": "2026-12-30T07:17:56+00:00",
   "7d7676afcbd7d43b": "2026-12-30T08:45:58+00:00",
   "7e2cbbb00a1e5beb": "2026-12-30T07:17:56+00:00",
