@@ -1,4 +1,5 @@
 {% extends "base.html.j2" %}
+{% from "_macros.html.j2" import player %}
 {% block content %}
 <h1 class="sr-only">{{ site.title }} · {{ site.subtitle }}</h1>
 
@@ -9,6 +10,7 @@
       <h2 class="lead-title"><a href="{{ digest.url }}">{{ digest.content.titre }}</a></h2>
       {% if digest.content.chapo %}<p class="lead-chapo">{{ digest.content.chapo }}</p>{% endif %}
       <p class="meta">{{ digest.minutes }} min de lecture · {{ digest.sources | length }} sources{% if not digest.llm %} · édition automatique{% endif %} · <a href="{{ digest.url }}">Lire l'édition →</a></p>
+      {% if episode %}<div class="listen"><span class="meta">🎧 Le podcast du jour · {{ episode.length }} · <a href="podcast.html">tous les épisodes →</a></span>{{ player(episode, root) }}</div>{% endif %}
       {% if digest.content.aujourdhui %}
         <h2 class="section-label">Aujourd'hui en {{ digest.content.aujourdhui | length }} points</h2>
         <ul class="today">

@@ -15,11 +15,13 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import build, detect, digest, fetch, llm, models, notify, store
+from . import build, detect, digest, fetch, llm, models, notify, podcast, store
 from .config import (
+    AUDIO_DIR,
     DATA_FILE,
     DIGEST_DIR,
     MODELS_DIR,
+    PODCAST_DIR,
     PROMPTING_DIR,
     REVIEW_DIR,
     SITE_DIR,
@@ -47,6 +49,7 @@ def cmd_run(args: argparse.Namespace) -> int:
     site = load_yaml("site.yaml")
     sources = load_sources()
     rules = detect.load_rules(keywords, agents)
+    podcast_cfg = load_yaml("podcast.yaml")
     data = store.load(DATA_FILE)
     exit_code = 0
 
@@ -102,6 +105,24 @@ def cmd_run(args: argparse.Namespace) -> int:
         if sheet:
             print(f"Fiche prompting {sheet['key']} : {'rédigée par ' + str(sheet['model']) if sheet['llm'] else 'automatique'}.")
 
+        # Podcast : après toutes les éditions, qui passent en premier.
+        digests = digest.load_editions(DIGEST_DIR)
+        episode = podcast.make_episode(
+            digests[0] if digests else None,
+            now,
+            PODCAST_DIR,
+            AUDIO_DIR,
+            podcast_cfg,
+            client,
+            os.environ.get("LLM_API_KEY", "").strip(),
+        )
+        if episode:
+            print(f"Épisode du {episode['key']} : {episode['duration']} s, voix {episode['voice_model']}.")
+            podcast.prune(PODCAST_DIR, AUDIO_DIR, int(podcast_cfg.get("keep_episodes", 60)))
+            if output := os.environ.get("GITHUB_OUTPUT"):
+                with open(output, "a", encoding="utf-8") as f:
+                    f.write(f"episode={episode['key']}\n")
+
     # Classement des modèles (Artificial Analysis)
     models_cfg = load_yaml("models.yaml")
     aa_key = None if args.no_fetch else (os.environ.get("AA_API_KEY", "").strip() or None)
@@ -131,6 +152,9 @@ def cmd_run(args: argparse.Namespace) -> int:
         sheets=digest.load_editions(PROMPTING_DIR),
         models_view=models.views(snapshot, events, models_cfg),
         prompting_cfg=load_yaml("prompting.yaml"),
+        episodes=podcast.load_episodes(PODCAST_DIR, AUDIO_DIR),
+        podcast_cfg=podcast_cfg,
+        audio_dir=AUDIO_DIR,
     )
     print(f"Site généré : {index}")
     return exit_code

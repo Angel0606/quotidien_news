@@ -82,3 +82,8 @@
   </ol>
 </details>
 {% endmacro %}
+
+{# Lecteur audio d'un épisode du podcast #}
+{% macro player(e, root, preload="none") -%}
+<audio class="player" controls preload="{{ preload }}" src="{{ root }}{{ e.audio_url }}" aria-label="Épisode : {{ e.title }}"></audio>
+{%- endmacro %}

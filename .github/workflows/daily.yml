@@ -2,20 +2,30 @@ name: Quotidien IA
 
 on:
   schedule:
-    # Tous les jours à 6 h UTC = 7 h à Paris en hiver, 8 h en été.
-    # GitHub peut lancer la tâche avec quelques minutes de retard.
-    - cron: "0 6 * * *"
-    # Rattrapages : si l'IA gratuite était saturée le matin, l'édition
-    # automatique est remplacée par la version rédigée (et la veille avance).
-    - cron: "0 10 * * *"
-    - cron: "0 14 * * *"
+    # Heure de Paris, été comme hiver. Le podcast doit être prêt à 7 h, or GitHub
+    # démarre souvent en retard : quatre essais, à des minutes creuses. Dès que
+    # l'édition et l'épisode existent, les essais suivants ne les refont pas.
+    - cron: "13 5 * * *"
+      timezone: "Europe/Paris"
+    - cron: "43 5 * * *"
+      timezone: "Europe/Paris"
+    - cron: "13 6 * * *"
+      timezone: "Europe/Paris"
+    - cron: "43 6 * * *"
+      timezone: "Europe/Paris"
+    # Rattrapages : si l'IA gratuite était saturée le matin, l'édition rédigée et
+    # l'épisode arrivent plus tard (et la veille avance).
+    - cron: "7 11 * * *"
+      timezone: "Europe/Paris"
+    - cron: "7 15 * * *"
+      timezone: "Europe/Paris"
   workflow_dispatch: {} # bouton « Run workflow » pour lancer à la main
   push:
     branches: [main]
     paths: ["config/**", "templates/**", "static/**", "quotidien/**"]
 
 permissions:
-  contents: write # enregistrer data/articles.json
+  contents: write # enregistrer data/ et les épisodes (release « podcast »)
   issues: write # tickets « À valider »
   pages: write
   id-token: write
@@ -28,6 +38,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    outputs:
+      episode: ${{ steps.run.outputs.episode }}
     steps:
       - uses: actions/checkout@v7
 
@@ -42,7 +54,22 @@ jobs:
       - name: Tests
         run: python -m pytest -q
 
+      # Les MP3 sont gardés dans une release GitHub plutôt que dans le dépôt.
+      - name: Récupérer les épisodes du podcast
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p audio
+          if ! gh release view podcast > /dev/null; then
+            gh release create podcast --latest=false --title "Épisodes du podcast" \
+              --notes "Fichiers audio du podcast, gérés automatiquement. Ne pas supprimer."
+          fi
+          if [ "$(gh release view podcast --json assets --jq '.assets | length')" -gt 0 ]; then
+            gh release download podcast --dir audio --pattern '*.mp3'
+          fi
+
       - name: Collecter, détecter, alerter, rédiger, générer le site
+        id: run
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
@@ -51,6 +78,18 @@ jobs:
           # Un push de config régénère le site sans renvoyer d'alertes.
           NO_NOTIFY: ${{ github.event_name == 'push' && '--no-notify' || '' }}
         run: python -m quotidien run $NO_NOTIFY
+
+      - name: Conserver le nouvel épisode
+        if: steps.run.outputs.episode
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EPISODE: ${{ steps.run.outputs.episode }}
+        run: |
+          gh release upload podcast "audio/$EPISODE.mp3" --clobber
+          # Retirer de la release les épisodes trop anciens, déjà supprimés de audio/
+          gh release view podcast --json assets --jq '.assets[].name' | while read -r name; do
+            [ -f "audio/$name" ] || gh release delete-asset podcast "$name" --yes
+          done
 
       - name: Enregistrer l'historique
         run: |
@@ -78,3 +117,20 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+      # Une fois le site en ligne ; avant 7 h (Paris), ntfy garde le message jusqu'à 7 h.
+      - name: Annoncer l'épisode sur le téléphone
+        if: needs.build.outputs.episode && github.event_name != 'push'
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          PAGE: ${{ steps.deployment.outputs.page_url }}podcast.html
+        run: |
+          [ -n "$NTFY_TOPIC" ] || exit 0
+          at=$(TZ=Europe/Paris date -d "today 07:00" +%s)
+          delay=""
+          if [ $((at - $(date +%s))) -gt 30 ]; then delay=$at; fi
+          jq -n --arg topic "$NTFY_TOPIC" --arg click "$PAGE" --arg delay "$delay" \
+            '{topic: $topic, title: "Le podcast du jour est prêt", message: "Touchez pour écouter Quotidien IA.", click: $click, tags: ["headphones"]}
+             + (if $delay == "" then {} else {delay: $delay} end)' \
+            | curl -fsS --max-time 20 -H "Content-Type: application/json" -d @- https://ntfy.sh/ > /dev/null

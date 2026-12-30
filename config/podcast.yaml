@@ -1,0 +1,23 @@
+# Podcast : un épisode par jour, lu par une voix de synthèse à partir du digest rédigé.
+enabled: true
+title: Quotidien IA
+description: >-
+  Le flash quotidien des agents IA : lancements, études et conseils pour choisir,
+  en trois minutes. Texte et voix générés par une IA à partir des sources citées sur le site.
+author: Quotidien IA
+
+# Adresse PUBLIQUE écrite dans le flux, que Spotify utilise pour vérifier que le
+# podcast est à vous. Mettez une adresse dédiée, jamais votre adresse personnelle.
+# Vide = aucune adresse dans le flux.
+email: ""
+
+# Voix Gemini, avec la clé LLM_API_KEY. Modèles essayés dans l'ordre.
+voice: Kore
+tts_models:
+  - gemini-3.8-flash-tts
+  - gemini-3.8-flash-lite-tts
+  - gemini-3.1-flash-tts-preview
+timeout: 300
+
+bitrate: 96 # kbit/s (minimum conseillé pour Spotify)
+keep_episodes: 60 # les plus anciens sont supprimés (environ 2 Mo par épisode)

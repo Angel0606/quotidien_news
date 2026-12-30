@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ podcast.title }}</title>
+    <link>{{ site.url }}podcast.html</link>
+    <atom:link href="{{ site.url }}podcast.xml" rel="self" type="application/rss+xml"/>
+    <description>{{ podcast.description }}</description>
+    <language>fr</language>
+    <lastBuildDate>{{ now.isoformat() | rfc822 }}</lastBuildDate>
+    <itunes:author>{{ podcast.author }}</itunes:author>
+    <itunes:image href="{{ site.url }}podcast.png"/>
+    <itunes:category text="Technology"/>
+    <itunes:category text="News"><itunes:category text="Tech News"/></itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:type>episodic</itunes:type>
+    {% if podcast.email %}
+    <itunes:owner><itunes:name>{{ podcast.author }}</itunes:name><itunes:email>{{ podcast.email }}</itunes:email></itunes:owner>
+    {% endif %}
+    {% for e in episodes %}
+    <item>
+      <title>{{ e.title }}</title>
+      <link>{{ site.url }}{{ e.digest_url }}</link>
+      <guid isPermaLink="false">podcast-{{ e.key }}</guid>
+      <pubDate>{{ e.generated_at | rfc822 }}</pubDate>
+      <description>{{ e.description }} Sources : {{ site.url }}{{ e.digest_url }}</description>
+      <enclosure url="{{ site.url }}{{ e.audio_url }}" length="{{ e.size }}" type="audio/mpeg"/>
+      <itunes:duration>{{ e.duration }}</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+    {% endfor %}
+  </channel>
+</rss>

@@ -135,6 +135,16 @@ def edition_view(edition: dict[str, Any]) -> dict[str, Any]:
     return view
 
 
+def episode_view(episode: dict[str, Any]) -> dict[str, Any]:
+    minutes, seconds = divmod(int(episode["duration"]), 60)
+    return episode | {
+        "label": day_fr(date.fromisoformat(episode["key"])),
+        "length": f"{minutes} min {seconds:02d}",
+        "audio_url": f"podcast/{episode['key']}.mp3",
+        "digest_url": f"digest-{episode['key']}.html",
+    }
+
+
 def _month_label(key: str) -> str:
     d = date.fromisoformat(key[:10]) if "-S" not in key else datetime.fromisocalendar(int(key[:4]), int(key[6:]), 7).date()
     return f"{MONTHS_FULL[d.month - 1].capitalize()} {d.year}"
@@ -277,6 +287,9 @@ def build_site(
     sheets: list[dict[str, Any]] | None = None,
     models_view: dict[str, Any] | None = None,
     prompting_cfg: dict[str, Any] | None = None,
+    episodes: list[dict[str, Any]] | None = None,
+    podcast_cfg: dict[str, Any] | None = None,
+    audio_dir: Path | None = None,
 ) -> Path:
     """Écrit le site complet dans `out_dir` (vidé au préalable). Renvoie le chemin de index.html."""
     v = views(store, agents_cfg, now)
@@ -284,6 +297,8 @@ def build_site(
     reviews = [edition_view(e) for e in reviews or []]
     sheets = [edition_view(e) for e in sheets or []]
     models_view = models_view or {"available": False}
+    episodes = [episode_view(e) for e in episodes or []]
+    episode_of = {e["key"]: e for e in episodes}
     env = _environment()
     common = {
         "site": site_cfg,
@@ -309,6 +324,7 @@ def build_site(
         "home.html.j2",
         page="accueil",
         digest=digests[0] if digests else None,
+        episode=episode_of.get(digests[0]["key"]) if digests else None,
         review=reviews[0] if reviews else None,
         previous=digests[1:6],
         launches=v["launches"][:5],
@@ -322,6 +338,7 @@ def build_site(
         ctx = {
             "page": "digest",
             "edition": e,
+            "episode": episode_of.get(e["key"]),
             "newer": digests[i - 1] if i > 0 else None,
             "older": digests[i + 1] if i + 1 < len(digests) else None,
         }
@@ -421,7 +438,14 @@ def build_site(
     ]
     write("lancements.xml", "feed.xml.j2", feed_title=f"{site_cfg['title']} : lancements d'agents", items=launch_items)
 
-    for asset in ("style.css", "site.js"):
+    write("podcast.html", "podcast.html.j2", page="podcast", episodes=episodes)
+    write("podcast.xml", "podcast.xml.j2", podcast=podcast_cfg or {}, episodes=episodes)
+    if episodes and audio_dir:
+        (out_dir / "podcast").mkdir()
+        for e in episodes:
+            shutil.copy(audio_dir / f"{e['key']}.mp3", out_dir / e["audio_url"])
+
+    for asset in ("style.css", "site.js", "podcast.png"):
         shutil.copy(STATIC_DIR / asset, out_dir / asset)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
     return out_dir / "index.html"

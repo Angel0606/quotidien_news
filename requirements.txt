@@ -3,4 +3,5 @@ Jinja2==3.1.6
 PyYAML==6.0.5
 requests==2.34.2
 tzdata==2026.6
+lameenc==1.9.0
 pytest==9.2.0

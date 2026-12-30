@@ -4,11 +4,24 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 
+PARIS = ZoneInfo("Europe/Paris")
 NTFY_URL = "https://ntfy.sh/"
 GITHUB_API = "https://api.github.com"
+QUIET_UNTIL = 7  # heure de Paris
+
+
+def _hold(payload: dict[str, Any], now: datetime) -> dict[str, Any]:
+    """Avant 7 h (heure de Paris), ntfy garde l'alerte et la délivre à 7 h."""
+    local = now.astimezone(PARIS)
+    morning = local.replace(hour=QUIET_UNTIL, minute=0, second=0, microsecond=0)
+    # ntfy refuse les délais trop courts ; le passage dure aussi quelques minutes.
+    if morning - local > timedelta(minutes=5):
+        payload["delay"] = str(int(morning.timestamp()))
+    return payload
 
 
 def candidates(
@@ -50,7 +63,7 @@ def send_ntfy(
             "priority": 4,
         }
         try:
-            response = session.post(NTFY_URL, json=payload, timeout=15)
+            response = session.post(NTFY_URL, json=_hold(payload, now), timeout=15)
             response.raise_for_status()
         except requests.RequestException as exc:
             print(f"  ! ntfy : échec pour « {article['title'][:60]} » ({exc})")
@@ -127,7 +140,7 @@ def send_model_alerts(
             "priority": 4,
         }
         try:
-            session.post(NTFY_URL, json=payload, timeout=15).raise_for_status()
+            session.post(NTFY_URL, json=_hold(payload, now), timeout=15).raise_for_status()
         except requests.RequestException as exc:
             print(f"  ! ntfy : échec pour {event['name']} ({exc})")
             continue

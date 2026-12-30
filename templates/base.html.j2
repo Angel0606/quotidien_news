@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="{{ root }}style.css?v={{ asset_version["style.css"] }}">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : digests et revues" href="{{ root }}feed.xml">
   <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : lancements d'agents" href="{{ root }}lancements.xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.title }} : podcast" href="{{ root }}podcast.xml">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239a3b2e'/%3E%3Ctext x='16' y='22.5' font-family='Georgia,serif' font-size='17' font-weight='700' fill='%23f7f4ee' text-anchor='middle'%3EQ%3C/text%3E%3C/svg%3E">
 </head>
 <body>
@@ -27,6 +28,7 @@
         <a href="{{ root }}revue.html"{% if page == 'revue' %} aria-current="page"{% endif %} title="Revue de la semaine">Revue de la semaine</a>
         <a href="{{ root }}modeles.html"{% if page == 'modeles' %} aria-current="page"{% endif %} title="Classement des modèles d'IA, mis à jour chaque jour">Quel modèle ?</a>
         <a href="{{ root }}prompting.html"{% if page == 'prompting' %} aria-current="page"{% endif %} title="Bien écrire ses prompts : bases, fiche de la semaine, actu">Prompting</a>
+        <a href="{{ root }}podcast.html"{% if page == 'podcast' %} aria-current="page"{% endif %} title="Le flash audio du matin">Podcast</a>
         <a href="{{ root }}veille.html"{% if page == 'veille' %} aria-current="page"{% endif %} title="Tous les articles collectés, en direct">Veille</a>
         <a href="{{ root }}archives.html"{% if page == 'archives' %} aria-current="page"{% endif %} title="Toutes les éditions">Archives</a>
       </nav>
@@ -39,7 +41,7 @@
   </main>
 
   <footer class="footer">
-    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a></p>
+    <p>Mis à jour le {{ updated }} (heure de Paris){% if source_count %} · {{ source_count }} sources surveillées{% endif %} · Flux RSS : <a href="{{ root }}feed.xml">digests et revues</a> · <a href="{{ root }}lancements.xml">lancements d'agents</a> · <a href="{{ root }}podcast.xml">podcast</a></p>
     <p class="muted">Éditions rédigées automatiquement par une IA à partir des articles cités, sans vérification humaine. Les liens mènent aux sources d'origine : vérifiez avant de vous y fier.</p>
   </footer>
   <script src="{{ root }}site.js?v={{ asset_version["site.js"] }}" defer></script>

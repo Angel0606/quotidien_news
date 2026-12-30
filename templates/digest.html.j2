@@ -1,5 +1,5 @@
 {% extends "base.html.j2" %}
-{% from "_macros.html.j2" import sources_line, reader_side, sources_box %}
+{% from "_macros.html.j2" import sources_line, reader_side, sources_box, player %}
 {% block title %}{{ edition.content.titre }} · Digest IA du {{ edition.short_label }}{% endblock %}
 {% block content %}
 {% set c = edition.content %}
@@ -19,6 +19,7 @@
       <h1>{{ c.titre }}</h1>
       {% if c.chapo %}<p class="chapo">{{ c.chapo }}</p>{% endif %}
       <p class="meta">{{ edition.minutes }} min de lecture · {{ edition.sources | length }} sources{% if edition.llm and edition.model %} · rédigé par {{ edition.model }}{% endif %}</p>
+      {% if episode %}<div class="listen"><span class="meta">🎧 Écouter l'épisode · {{ episode.length }}</span>{{ player(episode, root) }}</div>{% endif %}
     </header>
 
     {% if not edition.llm %}
