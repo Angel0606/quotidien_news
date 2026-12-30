@@ -529,6 +529,14 @@ pre.prompt {
 .prompt-clamp { max-height: 6.2em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .sheet-band { border-left: 3px solid var(--accent); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 4px 20px; align-items: start; }
 .sheet-band .mini-list { margin: 0; }
+.phrase { margin-bottom: 10px; }
+.phrase pre.prompt { margin-top: 0; }
+#avance .section-label:first-child { margin-top: 8px; }
+.phrase { padding: 9px 12px; }
+.phrase p { font-size: 14px; line-height: 1.4; margin-top: 4px; }
+.phrase p.meta { display: inline-block; font-size: 11.5px; margin: 6px 10px 0 0; }
+.phrase .btn { float: right; margin: 4px 0 0; padding: 5px 10px; }
+.phrase::after { content: ""; display: block; clear: both; }
 .basis h3 { font-size: 15.5px; }
 .basis p { font-size: 14.5px; line-height: 1.45; }
 .example-box { margin-top: 6px; }

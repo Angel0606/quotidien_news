@@ -11,6 +11,8 @@
 <div class="tabs" data-tabs>
   <nav class="tabbar" role="tablist" aria-label="Rubriques de la page">
     <a role="tab" href="#essentiel">L'essentiel</a>
+    {% if guide.advanced %}<a role="tab" href="#avance">Niveau avancé</a>{% endif %}
+    {% if guide.skills %}<a role="tab" href="#skills">Skills</a>{% endif %}
     <a role="tab" href="#actu">Actu du prompting · {{ news | length }}</a>
     <a role="tab" href="#guides">Guides officiels · {{ (guide.guides or []) | length }}</a>
     {% if sheets | length > 1 %}<a role="tab" href="#fiches">Fiches précédentes · {{ sheets | length - 1 }}</a>{% endif %}
@@ -78,6 +80,62 @@
       </aside>
     </div>
   </section>
+
+  {% if guide.advanced %}
+    {% set adv = guide.advanced %}
+    <section class="tabpanel" id="avance" aria-label="Niveau avancé">
+      <p class="side-text">{{ adv.intro }}</p>
+      <div class="grid grid-3">
+        {% for g in adv.groups %}
+          {% set gi = loop.index %}
+          <div>
+            <h2 class="section-label">{{ g.title }}</h2>
+            {% for ph in g.phrases %}
+              <article class="card phrase">
+                <pre class="prompt" id="phrase-{{ gi }}-{{ loop.index }}">{{ ph.text }}</pre>
+                <p>{{ ph.effect }}</p>
+                <p class="meta">{% if ph.source == 'Ce site' %}Formulation proposée par ce site{% else %}D'après le guide {{ ph.source }}{% endif %}</p>
+                <button class="btn" type="button" data-copy="#phrase-{{ gi }}-{{ loop.index }}" hidden>Copier</button>
+              </article>
+            {% endfor %}
+          </div>
+        {% endfor %}
+      </div>
+      <div class="split split-even">
+        <div>
+          <h2 class="section-label">Idées reçues</h2>
+          <ul class="points">{% for m in adv.myths %}<li>{{ m }}</li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h2 class="section-label">Pour aller plus loin</h2>
+          <ul class="link-list">{% for l in adv.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a></li>{% endfor %}</ul>
+          <p class="meta">Guides relus le {{ adv.updated }}.</p>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+  {% if guide.skills %}
+    {% set sk = guide.skills %}
+    <section class="tabpanel" id="skills" aria-label="Skills">
+      <p class="side-text">{{ sk.intro }}</p>
+      <p class="notice">⚠️ {{ sk.warning }}</p>
+      <div class="split split-even">
+        <div>
+          <h2 class="section-label">Skills officiels à essayer</h2>
+          <ul class="link-list">{% for i in sk['items'] %}<li><strong>{{ i.name }}</strong> <span class="muted">{{ i.what }}</span></li>{% endfor %}</ul>
+          <h2 class="section-label">Les installer</h2>
+          <ul class="link-list">{% for i in sk.install %}<li><strong>{{ i.where }}</strong> <span class="muted">{{ i.how }}</span></li>{% endfor %}</ul>
+        </div>
+        <div>
+          <h2 class="section-label">{{ sk.example_title }}</h2>
+          <pre class="prompt" id="skill-example">{{ sk.example }}</pre>
+          <button class="btn" type="button" data-copy="#skill-example" hidden>Copier l'exemple</button>
+          <ul class="link-list">{% for l in sk.links %}<li><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.name }}</a></li>{% endfor %}</ul>
+        </div>
+      </div>
+    </section>
+  {% endif %}
 
   <section class="tabpanel" id="actu" aria-label="Actu du prompting">
     <h2 class="section-label">L'actu du prompting · 30 derniers jours</h2>

@@ -96,3 +96,86 @@ guides:
     url: https://docs.mistral.ai/guides/prompting_capabilities/
   - name: Prompt Engineering Guide (communauté, en français)
     url: https://www.promptingguide.ai/fr
+
+# --- Niveau avancé -------------------------------------------------------------
+# Phrases adaptées en français des guides officiels (relus le 30 décembre 2026).
+# « source » : guide dont l'idée est tirée ; « Ce site » : formulation proposée ici.
+advanced:
+  updated: "30 décembre 2026"
+  intro: "Une phrase marche quand elle décrit un comportement précis, pas quand elle sonne bien. Copiez celles qui servent à votre tâche, pas toutes à la fois."
+  groups:
+    - title: "Pour des propositions plus ambitieuses"
+      phrases:
+        - text: "Propose 3 options : une prudente, une ambitieuse, une qui remet en cause ma demande. Pour chacune : gain, risque, effort. Puis recommande-en une."
+          effect: "La version précise de « sois audacieux » : l'audace devient mesurable."
+          source: "Ce site"
+        - text: "Va au-delà du minimum : ajoute tout ce qu'un expert jugerait utile, et signale ce que tu as ajouté."
+          effect: "Évite la réponse tout juste suffisante."
+          source: "Anthropic"
+        - text: "Sois audacieux dans tes propositions et minutieux dans tes recommandations : pour chaque recommandation, donne la preuve, le risque principal et comment la vérifier."
+          effect: "Votre formule, complétée pour qu'elle dise quoi faire."
+          source: "Ce site"
+    - title: "Pour éviter les inventions"
+      phrases:
+        - text: "Ne spécule jamais sur un fichier ou un document que tu n'as pas ouvert : lis-le avant de répondre."
+          effect: "Indispensable avec un agent qui travaille sur vos fichiers."
+          source: "Anthropic"
+        - text: "Si la réponse n'est pas dans les documents fournis, dis que l'information n'est pas disponible."
+          effect: "Autorise à ne pas savoir."
+          source: "Google"
+        - text: "Envisage plusieurs hypothèses concurrentes, indique ton niveau de confiance pour chacune et cherche ce qui les contredirait."
+          effect: "Pour un diagnostic ou une recherche, évite de s'accrocher à la première idée."
+          source: "Anthropic"
+    - title: "Pour piloter un agent"
+      phrases:
+        - text: "Continue jusqu'à ce que la demande soit entièrement traitée ; ne t'arrête que si le problème est résolu ou si tu es bloqué, et dis alors pourquoi."
+          effect: "Évite l'abandon à mi-chemin."
+          source: "OpenAI"
+        - text: "Avant toute action difficile à annuler (supprimer, payer, envoyer, publier), demande-moi confirmation."
+          effect: "La phrase de sécurité à mettre dans toute consigne d'agent."
+          source: "Anthropic"
+        - text: "Ne fais que les changements demandés ou clairement nécessaires : pas de sur-ingénierie."
+          effect: "Freine l'agent qui refait tout."
+          source: "Anthropic"
+        - text: "Si la tâche est irréalisable ou si les tests sont faux, dis-le au lieu de contourner le problème."
+          effect: "Évite les résultats « truqués » pour paraître réussis."
+          source: "Anthropic"
+  myths:
+    - "MAJUSCULES et « CRITIQUE ! » : les modèles récents réagissent plus fort, et en font souvent trop. Écrivez normalement."
+    - "Expliquez le pourquoi : « pas de points de suspension, le texte sera lu par une voix de synthèse » marche mieux que l'interdiction seule."
+    - "Dites quoi faire plutôt que quoi éviter."
+    - "« Réfléchis étape par étape » : souvent inutile avec les modèles à raisonnement, qui le font seuls. Donnez l'objectif, les contraintes et le format. Google note qu'un « réfléchis très sérieusement » peut encore aider, au prix d'une réponse plus lente."
+    - "Un rôle aide (« tu es un juriste en droit du travail »), une seule phrase suffit."
+  links:
+    - { name: "Guide avancé Anthropic (Claude)", url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" }
+    - { name: "Guide OpenAI", url: "https://developers.openai.com/api/docs/guides/prompt-engineering" }
+    - { name: "Guide Google (Gemini)", url: "https://ai.google.dev/gemini-api/docs/prompting-strategies" }
+
+# --- Skills (compétences d'agents) ----------------------------------------------
+skills:
+  intro: "Un skill est un dossier contenant un fichier SKILL.md : un mode d'emploi que l'agent charge seulement quand la tâche s'y prête. C'est un format ouvert, pour ne plus recopier les mêmes consignes à chaque fois."
+  warning: "Un skill peut contenir des scripts exécutés sur votre ordinateur : installez-le comme un logiciel. N'utilisez que les vôtres ou ceux d'une source de confiance, et relisez les autres avant."
+  items:
+    - { name: "docx, xlsx, pptx, pdf", what: "Créer et modifier des documents Word, tableurs, présentations et PDF. Déjà actifs dans l'application Claude." }
+    - { name: "frontend-design", what: "Concevoir des interfaces web plus soignées que le rendu par défaut." }
+    - { name: "webapp-testing", what: "Tester une application web dans un navigateur." }
+    - { name: "mcp-builder", what: "Créer un connecteur (MCP) entre un agent et un service." }
+    - { name: "skill-creator", what: "Créer et améliorer vos propres skills. Le bon point de départ." }
+  install:
+    - { where: "Application Claude", how: "Importer le skill en fichier zip (offres payantes, exécution de code activée)." }
+    - { where: "Claude Code", how: "Copier le dossier dans ~/.claude/skills/, ou taper /plugin marketplace add anthropics/skills." }
+    - { where: "Codex (OpenAI)", how: "Copier le dossier dans ~/.agents/skills/." }
+  example_title: "Exemple de skill à adapter (fichier SKILL.md)"
+  example: |
+    ---
+    name: relecture-exigeante
+    description: Relit un texte ou un plan avec exigence. À utiliser quand on me demande de relire, critiquer ou améliorer.
+    ---
+    1. Demande à qui le texte s'adresse et ce qu'il doit obtenir, si ce n'est pas dit.
+    2. Donne d'abord les 3 problèmes les plus graves, avec la phrase concernée.
+    3. Propose une version corrigée, puis une version plus audacieuse.
+    4. Termine par ce que tu n'as pas pu vérifier.
+  links:
+    - { name: "Le format Agent Skills", url: "https://agentskills.io/" }
+    - { name: "Skills officiels d'Anthropic", url: "https://github.com/anthropics/skills" }
+    - { name: "Skills dans Codex", url: "https://learn.chatgpt.com/docs/build-skills" }
