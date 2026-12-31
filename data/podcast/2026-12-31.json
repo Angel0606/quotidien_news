@@ -1,0 +1,71 @@
+{
+ "kind": "podcast",
+ "key": "2026-12-31",
+ "generated_at": "2026-12-31T10:17:18+00:00",
+ "digest_at": "2026-12-31T10:17:18+00:00",
+ "title": "Tentatives de cyberattaques sur les géants de l'IA et failles de chiffrement",
+ "description": "La sécurité informatique est sous tension après le ciblage d'Anthropic et de Google par des cyberattaques. En parallèle, les découvertes de l'IA remettent en cause certains standards de chiffrement mondiaux.",
+ "voices": [
+  "Achird",
+  "Aoede"
+ ],
+ "turns": [
+  {
+   "voice": "Achird",
+   "text": "Bonjour, et bienvenue dans Quotidien IA. Nous sommes le jeudi 31 décembre 2026. Le texte et les voix de cet épisode sont générés par une intelligence artificielle. On commence avec le monde professionnel et l'encadrement des outils autonomes. Selon des informations qui restent à confirmer, Abilytics aurait dévoilé Throughline. C'est un tout nouveau cadre de gouvernance pensé spécialement pour les agents d'intelligence artificielle en entreprise. L'objectif est d'aider les organisations à mieux structurer et superviser le déploiement de leurs systèmes autonomes internes."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Prudence toutefois, cette annonce provient d'une source unique et mérite d'être confirmée avant d'en tirer des certitudes."
+  },
+  {
+   "voice": "Achird",
+   "text": "Pour le grand public, les outils nomades continuent également d'évoluer. L'application Mink AppGallery est désormais disponible pour les utilisateurs mobiles. Cette nouveauté apporte un agent d'intelligence artificielle directement au creux de la main, sur les smartphones. Cela permet d'exécuter des requêtes et d'interagir facilement avec un assistant dédié sans devoir passer par un ordinateur de bureau."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Une étape de plus vers un usage quotidien et mobile des agents, désormais accessibles directement depuis son téléphone portable."
+  },
+  {
+   "voice": "Achird",
+   "text": "Mais jusqu'où sommes-nous prêts à déléguer des tâches critiques à ces programmes ? Les institutions financières s'intéressent de très près au sujet en préparant des agents pour les transferts d'argent et les assurances. Pourtant, un sondage mené par la FCA montre que seulement douze pour cent des personnes interrogées feraient confiance à un agent pour investir cent livres sterling."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Le grand public reste encore très frileux à l'idée de confier la gestion de son argent à des décisions entièrement automatisées."
+  },
+  {
+   "voice": "Achird",
+   "text": "Place maintenant à notre séquence lois, cyber et santé. Côté justice, Anthropic fait face à un recours collectif aux États-Unis. La plainte accuse l'application Claude Desktop d'avoir scanné les ordinateurs des utilisateurs sans leur consentement préalable. L'entreprise a confirmé avoir retiré ce mécanisme d'empreinte numérique et s'est engagée à supprimer l'ensemble des données récoltées jusqu'ici."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Une affaire judiciaire majeure s'ouvre sur la confidentialité des données captées par les applications d'intelligence artificielle installées sur nos ordinateurs."
+  },
+  {
+   "voice": "Achird",
+   "text": "En matière de cybersécurité, les créateurs de modèles sont directement pris pour cible. Anthropic a détecté et bloqué avec succès une tentative d'intrusion dans ses systèmes informatiques. L'opération ciblait l'entreprise d'une manière très similaire à l'incident récent qui a touché Google, où le FBI enquête d'ailleurs sur un vol de code concernant deux modèles."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Les infrastructures des grands éditeurs de modèles font l'objet d'attaques ciblées simultanées, illustrant la vulnérabilité croissante du secteur face à l'espionnage."
+  },
+  {
+   "voice": "Achird",
+   "text": "Pour clore ce tour d'horizon avec le secteur médical, les agents prennent une place grandissante dans les hôpitaux. Ils sont de plus en plus utilisés pour automatiser les tâches administratives des soignants et la facturation médicale. En réponse directe, les compagnies d'assurance déploient désormais leurs propres agents logiciels pour vérifier et contester ces demandes."
+  },
+  {
+   "voice": "Aoede",
+   "text": "L'automatisation administrative par les agents devient un véritable terrain d'affrontement économique entre les établissements de santé et les assureurs. Toutes les sources sont sur le site."
+  },
+  {
+   "voice": "Achird",
+   "text": "C'était Quotidien IA. Bonne journée, et à demain !"
+  }
+ ],
+ "themes_at": "2026-12-31T10:17:18+00:00",
+ "duration": 172,
+ "size": 2064672,
+ "model": "gemini-3.8-flash",
+ "voice_model": "gemini-3.8-flash-tts"
+}

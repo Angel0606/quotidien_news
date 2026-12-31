@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-30T16:37:19+00:00",
+ "fetched_at": "2026-12-31T10:17:18+00:00",
  "index_version": 5.1,
  "source": "https://artificialanalysis.ai/",
  "models": [
@@ -23,7 +23,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 11.54,
-   "speed": 122,
+   "speed": 123,
    "open_weights": false,
    "rank": 1
   },
@@ -71,7 +71,7 @@
    "price_in": 8,
    "price_out": 40,
    "cost_per_task": 9.33,
-   "speed": 52,
+   "speed": 49,
    "open_weights": false,
    "rank": 3
   },
@@ -118,7 +118,7 @@
    },
    "price_in": 3,
    "price_out": 15,
-   "cost_per_task": 10.81,
+   "cost_per_task": 10.79,
    "speed": 105,
    "open_weights": false,
    "rank": 5
@@ -143,7 +143,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 12.22,
-   "speed": 119,
+   "speed": 120,
    "open_weights": false,
    "rank": 6
   },
@@ -166,8 +166,8 @@
    },
    "price_in": 4,
    "price_out": 20,
-   "cost_per_task": 8.75,
-   "speed": 69,
+   "cost_per_task": 8.74,
+   "speed": 71,
    "open_weights": false,
    "rank": 7
   },
@@ -190,8 +190,8 @@
    },
    "price_in": 1.5,
    "price_out": 7.5,
-   "cost_per_task": 3.8,
-   "speed": 212,
+   "cost_per_task": 3.78,
+   "speed": 218,
    "open_weights": false,
    "rank": 8
   },
@@ -239,7 +239,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 12.24,
-   "speed": 160,
+   "speed": 162,
    "open_weights": false,
    "rank": 10
   },
@@ -262,8 +262,8 @@
    },
    "price_in": 1.5,
    "price_out": 7.5,
-   "cost_per_task": 3.74,
-   "speed": 182,
+   "cost_per_task": 3.72,
+   "speed": 188,
    "open_weights": false,
    "rank": 11
   },
@@ -334,8 +334,8 @@
    },
    "price_in": 0.3,
    "price_out": 1.2,
-   "cost_per_task": 1.64,
-   "speed": 148,
+   "cost_per_task": 1.13,
+   "speed": 151,
    "open_weights": true,
    "rank": 14
   },
@@ -359,7 +359,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 4.55,
-   "speed": 35,
+   "speed": 37,
    "open_weights": true,
    "rank": 15
   },
@@ -383,7 +383,7 @@
    "price_in": 0.8,
    "price_out": 3.1,
    "cost_per_task": 1.8,
-   "speed": 77,
+   "speed": 79,
    "open_weights": true,
    "rank": 16
   },
@@ -399,6 +399,7 @@
    "domains": {
     "Ingénierie": 46.0,
     "Droit": 45.0,
+    "Santé et médecine": 46.0,
     "Finance et comptabilité": 54.0,
     "Économie": 50.0,
     "Stratégie et opérations": 57.0
@@ -406,7 +407,7 @@
    "price_in": 0.35,
    "price_out": 1.4,
    "cost_per_task": 4.58,
-   "speed": 199,
+   "speed": 200,
    "open_weights": false,
    "rank": 17
   },
@@ -430,7 +431,7 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 1.17,
-   "speed": 221,
+   "speed": 224,
    "open_weights": true,
    "rank": 18
   },
@@ -454,7 +455,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 8.32,
-   "speed": 247,
+   "speed": 253,
    "open_weights": false,
    "rank": 19
   },
@@ -478,7 +479,7 @@
    "price_in": 1.5,
    "price_out": 4.5,
    "cost_per_task": 2.38,
-   "speed": 87,
+   "speed": 90,
    "open_weights": false,
    "rank": 20
   },
@@ -502,7 +503,7 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "cost_per_task": 0.92,
-   "speed": 142,
+   "speed": 144,
    "open_weights": false,
    "rank": 21
   },
@@ -526,7 +527,7 @@
    "price_in": 1.4,
    "price_out": 4.4,
    "cost_per_task": 9.25,
-   "speed": 109,
+   "speed": 110,
    "open_weights": true,
    "rank": 22
   },
@@ -550,7 +551,7 @@
    "price_in": 0.21,
    "price_out": 0.6,
    "cost_per_task": 0.97,
-   "speed": 164,
+   "speed": 188,
    "open_weights": false,
    "rank": 23
   },
@@ -574,7 +575,7 @@
    "price_in": 0.07,
    "price_out": 0.35,
    "cost_per_task": 0.0932,
-   "speed": 283,
+   "speed": 286,
    "open_weights": false,
    "rank": 24
   },
@@ -598,7 +599,7 @@
    "price_in": 1,
    "price_out": 2.7,
    "cost_per_task": 1.9,
-   "speed": 164,
+   "speed": 165,
    "open_weights": false,
    "rank": 25
   },
@@ -622,7 +623,7 @@
    "price_in": 1,
    "price_out": 3,
    "cost_per_task": 2.15,
-   "speed": 324,
+   "speed": 329,
    "open_weights": false,
    "rank": 26
   },
@@ -646,7 +647,7 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "cost_per_task": 2.28,
-   "speed": 252,
+   "speed": 253,
    "open_weights": false,
    "rank": 27
   },
@@ -669,8 +670,8 @@
    },
    "price_in": 2,
    "price_out": 6,
-   "cost_per_task": 13.13,
-   "speed": 69,
+   "cost_per_task": 11.6,
+   "speed": 70,
    "open_weights": false,
    "rank": 28
   },
@@ -693,9 +694,32 @@
    "price_in": 0.1,
    "price_out": 0.3,
    "cost_per_task": 0.57,
-   "speed": 280,
+   "speed": 297,
    "open_weights": false,
    "rank": 29
+  },
+  {
+   "id": "f9c14b37-4c59-403e-8eb8-c5574b191cbc",
+   "slug": "xing4-1-flash",
+   "name": "Xing4.1-flash",
+   "variant": "",
+   "creator": "China Telecom AI",
+   "color": "#00479D",
+   "release_date": "2026-12-30",
+   "index": 33.0,
+   "domains": {
+    "Ingénierie": 36.0,
+    "Droit": 38.0,
+    "Finance et comptabilité": 42.0,
+    "Économie": 37.0,
+    "Stratégie et opérations": 50.0
+   },
+   "price_in": null,
+   "price_out": null,
+   "cost_per_task": null,
+   "speed": null,
+   "open_weights": false,
+   "rank": 30
   },
   {
    "id": "d274918e-ea82-4951-8b37-8ed9ab898dbc",
@@ -719,7 +743,7 @@
    "cost_per_task": 1.19,
    "speed": 92,
    "open_weights": true,
-   "rank": 30
+   "rank": 31
   },
   {
    "id": "f151fd0b-2139-40cf-a3ec-995e8cedc592",
@@ -741,9 +765,9 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 0.69,
-   "speed": 269,
+   "speed": 270,
    "open_weights": true,
-   "rank": 31
+   "rank": 32
   },
   {
    "id": "79f4d93a-79c0-45cb-a5b0-7435a23ed35a",
@@ -765,9 +789,9 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 2.77,
-   "speed": 198,
+   "speed": 202,
    "open_weights": false,
-   "rank": 32
+   "rank": 33
   },
   {
    "id": "7658b3fe-bf11-42c1-a82b-05166eae1755",
@@ -789,9 +813,9 @@
    "price_in": 0.3,
    "price_out": 0.9,
    "cost_per_task": 6.25,
-   "speed": 111,
+   "speed": 112,
    "open_weights": false,
-   "rank": 33
+   "rank": 34
   },
   {
    "id": "0cb139e2-02de-4c49-b7b4-b174937a83fc",
@@ -813,9 +837,9 @@
    "price_in": 0.28,
    "price_out": 1.13,
    "cost_per_task": 0.79,
-   "speed": 201,
+   "speed": 217,
    "open_weights": false,
-   "rank": 34
+   "rank": 35
   },
   {
    "id": "e2ed7885-d46b-4da7-a873-f12f88af0081",
@@ -837,9 +861,9 @@
    "price_in": 0.3,
    "price_out": 1,
    "cost_per_task": 1.39,
-   "speed": 125,
+   "speed": 126,
    "open_weights": false,
-   "rank": 35
+   "rank": 36
   },
   {
    "id": "24d8fdfe-6241-424e-b7b7-1b6efb06e4fb",
@@ -861,9 +885,9 @@
    "price_in": 0.43,
    "price_out": 0.87,
    "cost_per_task": 0.32,
-   "speed": 220,
+   "speed": 203,
    "open_weights": false,
-   "rank": 36
+   "rank": 37
   },
   {
    "id": "19496b81-9f41-4214-a77a-1df803b3c5ae",
@@ -887,7 +911,7 @@
    "cost_per_task": 1.26,
    "speed": 61,
    "open_weights": true,
-   "rank": 37
+   "rank": 38
   },
   {
    "id": "6fb13851-40ce-4bda-ad3f-6b38e0c5daa7",
@@ -909,9 +933,9 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "cost_per_task": 0.27,
-   "speed": 141,
+   "speed": 142,
    "open_weights": false,
-   "rank": 38
+   "rank": 39
   },
   {
    "id": "ea5019ae-b0b7-49a5-80b3-0e584807af0f",
@@ -935,7 +959,7 @@
    "cost_per_task": 1.79,
    "speed": 107,
    "open_weights": false,
-   "rank": 39
+   "rank": 40
   },
   {
    "id": "ddfa876f-ec7d-4b90-8d60-24b6dde38328",
@@ -957,9 +981,9 @@
    "price_in": 0.06,
    "price_out": 0.36,
    "cost_per_task": 0.24,
-   "speed": 95,
+   "speed": 96,
    "open_weights": true,
-   "rank": 40
+   "rank": 41
   },
   {
    "id": "c59f8f9b-343a-4baf-9ac9-1845f16232b7",
@@ -981,9 +1005,9 @@
    "price_in": 0.1,
    "price_out": 0.4,
    "cost_per_task": 1.09,
-   "speed": 254,
+   "speed": 215,
    "open_weights": false,
-   "rank": 41
+   "rank": 42
   },
   {
    "id": "a6f93165-e4d1-4fee-a20b-eb0e966e4478",
@@ -1006,7 +1030,7 @@
    "cost_per_task": 0.0675,
    "speed": 123,
    "open_weights": true,
-   "rank": 42
+   "rank": 43
   },
   {
    "id": "da3ba2f4-f4f1-43b6-95dc-8e9fa2a48402",
@@ -1027,9 +1051,9 @@
    "price_in": 0.15,
    "price_out": 0.5,
    "cost_per_task": 0.72,
-   "speed": 114,
+   "speed": 116,
    "open_weights": false,
-   "rank": 43
+   "rank": 44
   },
   {
    "id": "69468cce-7b5c-414a-b498-41df4c34df85",
@@ -1051,9 +1075,9 @@
    "price_in": 0.33,
    "price_out": 1.1,
    "cost_per_task": 0.38,
-   "speed": 378,
+   "speed": 383,
    "open_weights": false,
-   "rank": 44
+   "rank": 45
   },
   {
    "id": "e2c0623e-c855-4a61-bb66-be1f1ed43234",
@@ -1075,9 +1099,9 @@
    "price_in": 0.15,
    "price_out": 0.5,
    "cost_per_task": 0.7,
-   "speed": 366,
+   "speed": 371,
    "open_weights": true,
-   "rank": 45
+   "rank": 46
   },
   {
    "id": "2e9ff877-fd2c-4ce7-b631-7ca1bdb6d13e",
@@ -1099,9 +1123,9 @@
    "price_in": 0,
    "price_out": 0,
    "cost_per_task": 0,
-   "speed": 168,
+   "speed": 173,
    "open_weights": false,
-   "rank": 46
+   "rank": 47
   },
   {
    "id": "583f98fb-c4b8-4df3-8d40-60ac0ed69882",
@@ -1122,9 +1146,9 @@
    "price_in": 0.32,
    "price_out": 1.35,
    "cost_per_task": 0.17,
-   "speed": 105,
+   "speed": 109,
    "open_weights": false,
-   "rank": 47
+   "rank": 48
   },
   {
    "id": "1e9907e0-ffac-4595-b006-962e4f1da7cf",
@@ -1146,9 +1170,9 @@
    "price_in": 0,
    "price_out": 0,
    "cost_per_task": 0,
-   "speed": 247,
+   "speed": 250,
    "open_weights": false,
-   "rank": 48
+   "rank": 49
   }
  ]
 }
