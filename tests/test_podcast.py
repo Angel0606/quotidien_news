@@ -163,8 +163,10 @@ def test_podcast_pages_and_feed(tmp_path):
         episodes=episodes, podcast_cfg=load_yaml("podcast.yaml"), audio_dir=audio,
     )
     assert (out / "podcast/2026-12-30.mp3").exists() and (out / "podcast.png").exists()
-    for page in ("index.html", "podcast.html", "digest-2026-12-30.html"):
+    for page in ("index.html", "podcast.html"):
         assert 'src="podcast/2026-12-30.mp3"' in (out / page).read_text(encoding="utf-8")
+    for page in ("digest.html", "digest-2026-12-30.html"):  # pas de lecteur en double dans le digest
+        assert "<audio" not in (out / page).read_text(encoding="utf-8")
     feed = feedparser.parse((out / "podcast.xml").read_bytes())
     assert not feed.bozo
     enclosure = feed.entries[0].enclosures[0]

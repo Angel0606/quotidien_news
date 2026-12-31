@@ -351,7 +351,6 @@ def build_site(
         ctx = {
             "page": "digest",
             "edition": e,
-            "episode": episode_of.get(e["key"]),
             "newer": digests[i - 1] if i > 0 else None,
             "older": digests[i + 1] if i + 1 < len(digests) else None,
         }
