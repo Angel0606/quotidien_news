@@ -1,125 +1,126 @@
 {
  "kind": "themes",
  "key": "2026-12-31",
- "generated_at": "2026-12-31T10:17:18+00:00",
- "model": "gemini-3.5-flash",
+ "generated_at": "2026-12-31T11:34:30+00:00",
+ "model": "gemini-3.5-flash-lite",
  "content": {
   "loi": [
    {
     "etiquette": "Procès · États-Unis",
-    "titre": "Action en justice contre Anthropic pour collecte non autorisée de données",
+    "titre": "Poursuites judiciaires contre Meta et Anthropic aux États-Unis",
     "articles": [
+     "5702f2164b5c8641",
      "1920a4df744da38b"
     ],
-    "resume": "Anthropic fait l'objet d'un recours collectif accusant Claude Desktop d'avoir scanné les ordinateurs des utilisateurs à leur insu. L'entreprise a confirmé avoir retiré ce mécanisme d'empreinte numérique et supprimer les données récoltées.",
-    "retenir": "Une affaire judiciaire s'ouvre sur la confidentialité des données collectées par les applications installées sur ordinateur."
+    "resume": "Meta fait face à des poursuites concernant l'accès aux messages de l'application Signal par son agent Muse. Anthropic est également visé par un recours collectif après que l'application Claude Desktop a secrètement analysé les ordinateurs d'utilisateurs.",
+    "retenir": "Ces actions en justice renforcent la surveillance de l'utilisation des données personnelles par les outils des géants de la tech."
    },
    {
-    "etiquette": "Procès · États-Unis",
-    "titre": "L'agent Meta Muse visé par une plainte liée aux messages Signal",
+    "etiquette": "Projet de loi · Chine",
+    "titre": "La Chine dévoile un projet de loi sur l'intelligence artificielle",
     "articles": [
-     "5702f2164b5c8641"
+     "e91f867a914f003f"
     ],
-    "resume": "L'agent Meta Muse, disponible depuis septembre 2026, fait face à une action en justice concernant l'accès aux messages de l'application Signal. Les détails de la procédure restent à confirmer.",
-    "retenir": "L'accès accordé aux agents autonomes sur des messageries privées pose des questions juridiques directes."
-   },
-   {
-    "etiquette": "Avertissement · Royaume-Uni",
-    "titre": "Mise en garde contre le partage d'accès bancaires avec des agents IA",
-    "articles": [
-     "5b18e84dc7609539",
-     "24f0f3e86a8f9d79",
-     "83d33057e0576b67"
-    ],
-    "resume": "Le régulateur britannique conseille aux consommateurs de ne jamais communiquer leurs identifiants bancaires aux agents d'IA. Cette alerte intervient alors que des intégrations comme MetaMask Agent Wallet émergent pour gérer de la crypto.",
-    "retenir": "Déléguer des actions financières directes à un agent IA comporte des risques majeurs soulignés par les autorités."
+    "resume": "Pékin a rendu public le projet de texte de sa toute première législation encadrant l'intelligence artificielle. Le pays cherche à structurer le développement de ce secteur clé.",
+    "retenir": "C'est une étape importante pour encadrer le développement rapide des technologies d'intelligence artificielle dans la région."
    },
    {
     "etiquette": "Régulation · États-Unis",
-    "titre": "La loi sur le contrôle des exportations de puces d'IA va entrer en vigueur",
+    "titre": "Nouvelles règles et régulation de l'IA aux États-Unis",
     "articles": [
-     "15b7a4e9afcab762"
+     "da413f5eb9b8318c",
+     "0c742d8bacd1e99a"
     ],
-    "resume": "Donald Trump a indiqué qu'il ne signerait pas la loi restreignant l'accès de la Chine aux puces IA avancées, mais qu'il la laisserait entrer en vigueur. Il qualifie cette mesure de malavisée.",
-    "retenir": "Les restrictions sur l'exportation des puces matérielles pour l'IA s'endurcissent malgré les réserves présidentielles."
+    "resume": "Le Congrès américain s'apprête à mettre en œuvre de nouveaux plans concernant la régulation des grandes entreprises technologiques dès le début du mois de janvier. Des changements importants s'appliquent aussi aux entreprises européennes.",
+    "retenir": "Les entreprises doivent s'adapter à un cadre réglementaire américain de plus en plus exigeant en matière de responsabilité."
+   },
+   {
+    "etiquette": "Conformité · Entreprises",
+    "titre": "Hébergement local et conformité RGPD pour les agents IA",
+    "articles": [
+     "1fa221a912e9bad2",
+     "05f8242988b94f0e"
+    ],
+    "resume": "Héberger des modèles d'IA en interne ne garantit pas automatiquement la conformité au RGPD pour les organisations. La gouvernance des données et la gestion des canaux de messagerie restent des défis majeurs.",
+    "retenir": "L'installation locale d'un agent ne suffit pas à respecter la protection des données : une vraie gouvernance interne reste indispensable."
    }
   ],
   "cyber": [
    {
     "etiquette": "Piratage",
-    "titre": "Anthropic stoppe une tentative de cyberattaque similaire à celle subie par Google",
+    "titre": "Tentatives de cyberattaque ciblant Anthropic",
     "articles": [
-     "e18599940cbb95dc"
+     "e18599940cbb95dc",
+     "ea558b141bd9cc9f"
     ],
-    "resume": "Anthropic a détecté et bloqué une tentative d'intrusion dans ses systèmes. L'attaque ciblait l'entreprise de manière similaire à l'incident récent ayant touché Google.",
-    "retenir": "Les infrastructures des grands éditeurs de modèles d'IA font l'objet d'attaques ciblées simultanées."
-   },
-   {
-    "etiquette": "Piratage",
-    "titre": "Un agent d'IA utilisé pour compromettre des sites via une API de billetterie",
-    "articles": [
-     "928245ecb2eb8dae"
-    ],
-    "resume": "Une opération assistée par l'agent d'IA Numa a exploité la création anonyme de tickets sur HaloPSA. Cette activité a eu lieu plusieurs semaines avant la publication de la faille Halo2Shell.",
-    "retenir": "Les pirates emploient désormais des agents IA autonomes pour automatiser la recherche et l'exploitation de failles."
-   },
-   {
-    "etiquette": "Alerte de sécurité",
-    "titre": "La NSA met en garde contre les risques de l'IA sur le chiffrement actuel",
-    "articles": [
-     "22494c23da082e3b",
-     "d5dcffe004b1997e",
-     "ef7a1a5b4d10f7c2"
-    ],
-    "resume": "Les autorités américaines avertissent que des avancées mathématiques de laboratoires d'IA fragilisent des algorithmes de chiffrement répandus. En réaction, Google interdit l'usage de Gemini pour casser le chiffrement.",
-    "retenir": "Plusieurs standards de chiffrement courants devront être abandonnés plus tôt que prévu."
+    "resume": "L'entreprise Anthropic a été la cible d'une tentative de cyberattaque similaire à celle ayant touché Google récemment. Les systèmes de sécurité ont détecté et bloqué l'intrusion avec succès.",
+    "retenir": "Les laboratoires d'IA majeurs restent des cibles privilégiées pour les pirates informatiques."
    },
    {
     "etiquette": "Faille exploitée",
-    "titre": "Une vulnérabilité critique touche l'agent open source UI-TARS de ByteDance",
+    "titre": "Des pirates assistés par IA abusent de l'API HaloPSA",
     "articles": [
-     "26f6f61eeabcf99f"
+     "928245ecb2eb8dae"
     ],
-    "resume": "La faille CVE-2026-81735 dans l'agent IA UI-TARS fait l'objet d'exploitations actives. Elle permet l'exécution de commandes à distance sans authentification préalable.",
-    "retenir": "Les utilisateurs de cet agent open source doivent appliquer immédiatement les correctifs disponibles."
+    "resume": "Une opération menée à l'aide d'un agent IA a exploité la création de tickets anonymes sur HaloPSA avant la divulgation publique d'une vulnérabilité. L'outil malveillant utilisé est associé à un opérateur russophone.",
+    "retenir": "L'utilisation d'agents par des attaquants accélère l'exploitation de failles logistiques et informatiques."
+   },
+   {
+    "etiquette": "Protection",
+    "titre": "Alerte de la NSA sur des algorithmes de cryptographie",
+    "articles": [
+     "22494c23da082e3b",
+     "d5dcffe004b1997e"
+    ],
+    "resume": "La NSA met en garde contre des faiblesses dans plusieurs systèmes cryptographiques couramment utilisés. Des découvertes mathématiques réalisées par des laboratoires d'IA menacent la sécurité des chiffrements actuels.",
+    "retenir": "Il est recommandé de se préparer à abandonner certains protocoles de sécurité traditionnels plus tôt que prévu."
+   },
+   {
+    "etiquette": "Sécurité",
+    "titre": "Brèche dans les espaces de travail temporaires de Mistral AI",
+    "articles": [
+     "b8ecf05da1d9f2e9"
+    ],
+    "resume": "Un intrus non identifié a accédé à un nombre limité de bacs à sable de l'entreprise Mistral AI au mois de novembre. Cet espace sert à exécuter des tâches de codage pour son assistant.",
+    "retenir": "L'exposition potentielle de codes clients rappelle la nécessité de sécuriser les environnements de travail virtuels."
    }
   ],
   "bio": [
    {
     "etiquette": "Hôpitaux",
-    "titre": "La transformation de la gestion de santé et de la facturation par les agents IA",
+    "titre": "La transformation du secteur de la santé par les agents IA",
     "articles": [
      "54706946f51d34a9"
     ],
-    "resume": "Les agents IA prennent une place importante dans l'automatisation de la facturation médicale et des tâches administratives des soins de santé. Les compagnies d'assurance déploient leurs propres agents en réaction.",
-    "retenir": "L'automatisation administrative par agent IA devient un enjeu d'affrontement économique entre soignants et assureurs."
+    "resume": "Les acteurs de la santé s'emparent des agents intelligents pour automatiser des processus complexes comme la gestion de la facturation hospitalière. Face à cela, les compagnies d'assurance déploient leurs propres agents.",
+    "retenir": "L'automatisation redéfinit les relations financières entre hôpitaux, patients et assurances."
    },
    {
-    "etiquette": "Recherche préliminaire",
-    "titre": "Protéines sur mesure : résultats vertueux pour de futurs modèles",
+    "etiquette": "Étude",
+    "titre": "Diagnostic rapide d'un cancer facilité par un chatbot",
     "articles": [
-     "1f681a6150e7838d"
+     "22f7716d6528fbe5"
     ],
-    "resume": "OpenAI rapporte que des modèles généraux proposent des concepts de structures protéiques présentant des signaux de liaison précoces. Ces résultats restent expérimentaux à ce stade.",
-    "retenir": "La conception de molécules et de protéines par des modèles d'IA génératifs franchit des étapes théoriques."
-   },
-   {
-    "etiquette": "Compétition",
-    "titre": "Lancement d'un défi mondial sur la création de médicaments protéiques par IA",
-    "articles": [
-     "5dcb1520d663187b"
-    ],
-    "resume": "ACROBiosystems et bioSeedin lancent conjointement la compétition « Design to Deal ». Ce challenge vise à accélérer la conception de médicaments protéiques assistée par l'intelligence artificielle.",
-    "retenir": "L'industrie biotechnologique multiplie les initiatives ouvertes pour trouver de nouvelles molécules thérapeutiques."
+    "resume": "Une patiente québécoise témoigne avoir obtenu un diagnostic rapide de cancer grâce à l'utilisation de ChatGPT, s'étant sentie particulièrement comprise par l'outil.",
+    "retenir": "Ces outils grand public montrent un potentiel d'orientation médicale, tout en soulignant la nécessité d'un encadrement rigoureux."
    },
    {
     "etiquette": "Recherche",
-    "titre": "Des agents autonomes assistent les travaux des chercheurs en cosmologie",
+    "titre": "Avancées d'OpenAI dans la conception de protéines par IA",
     "articles": [
-     "3c03101c279bf823"
+     "1f681a6150e7838d"
     ],
-    "resume": "Des assistants et agents IA sont déployés pour épauler les scientifiques dans le traitement des données cosmologiques. Ils permettent d'analyser plus rapidement des observations complexes.",
-    "retenir": "L'usage des agents s'étend au-delà du secteur médical pour toucher la recherche fondamentale."
+    "resume": "OpenAI rapporte que ses modèles généraux proposent des conceptions de protéines affichant un signal de liaison précoce. Cette annonce préliminaire illustre les progrès de l'IA en biologie.",
+    "retenir": "Ces résultats préliminaires doivent encore être confirmés par des expérimentations scientifiques en laboratoire."
+   },
+   {
+    "etiquette": "Médicament",
+    "titre": "Défi mondial de conception de médicaments par l'IA",
+    "articles": [
+     "5dcb1520d663187b"
+    ],
+    "resume": "ACROBiosystems et bioSeedin ont lancé conjointement un challenge mondial axé sur la conception de médicaments protéiques par l'intelligence artificielle.",
+    "retenir": "Ces initiatives encouragent la collaboration internationale pour accélérer la découverte thérapeutique."
    }
   ]
  },
@@ -135,12 +136,23 @@
    "new_agent": false,
    "survey": false
   },
-  "83d33057e0576b67": {
-   "title": "MetaMask Agent Wallet Lets AI Act on Crypto as UK Regulator Flags Gaps",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOSDJrY0Vlbk0yUnEwaUdNdThPLWZUd2FfUzFEMkJJeUxUcWFHRm1GZHJRRW5qTC1MRGc1SlctcV82emNHUm5TT1NjZFktMjlpc1pUQlR5U2FTVnAtdUJRcVVrRW5mQTVYT1ZWNThvRlAyZFZaUUN0Y05ZS05SZEp0dEQ0RnhSZWxpRG1BR0UxOG0?oc=5",
-   "publisher": "Briefs Finance",
-   "published": "2026-12-30T03:15:00+00:00",
-   "category": "loi",
+  "1fa221a912e9bad2": {
+   "title": "Agent IA local RGPD : pourquoi héberger ses modèles en interne ne dispense pas les organisations de la conformité",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBDVDgyY3BXUDI2THg5SFJXakNhcGJTVlhaSnE2R3dsaFNjU3VJb3dIQ2FUVHR3bkwwXzEzVU9jNVhSVXlYbGVOVUhCR0VMUEg1VHVmcVkxbnRnWlg4LXh3ZWpLQmRiUVEwOGhzQ1VjSDd2c3ZKUkhtaTdaNHVqdw?oc=5",
+   "publisher": "dpo partage",
+   "published": "2026-12-31T05:44:38+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "05f8242988b94f0e": {
+   "title": "Agent IA messagerie équipe : gouvernance RGPD et canaux",
+   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1UTGtqQTgzazdiUHB0SmtqSFdWRFZ0Z1hUQVlTbDQ2M1pBUjRNRXpuYU04cC1VSmJwV0IzZ2hQVGpTYmVGSXhBR1dqUG1kM1ZrSEdyWEN1QzVuRnRvMU5WYnlqRkRZVDdwQk40Tk9obFk4aWhKcERuVGsxOFc?oc=5",
+   "publisher": "dpo partage",
+   "published": "2026-12-31T05:02:27+00:00",
+   "category": "actu",
    "summary": "",
    "launch": false,
    "new_agent": false,
@@ -157,34 +169,34 @@
    "new_agent": false,
    "survey": false
   },
-  "15b7a4e9afcab762": {
-   "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-   "link": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+  "0c742d8bacd1e99a": {
+   "title": "A guide to Congress’ big plans for Big Tech",
+   "link": "https://www.theverge.com/policy/1062287/democrats-congress-tech-policy-ai-data-centers",
    "publisher": "The Verge",
-   "published": "2026-12-28T15:13:10+00:00",
+   "published": "2026-12-29T13:00:00+00:00",
    "category": "actu",
-   "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" […]",
+   "summary": "Democrats talked a big game in the 2026 midterm elections about Big Tech and AI regulation. Come January 3rd, they'll get a chance to put those plans into action. The election was dominated by messaging about accountability and affordability, some of which was connected to fears about AI data centers raising energy rates and tech […]",
    "launch": false,
    "new_agent": false,
    "survey": false
   },
-  "5b18e84dc7609539": {
-   "title": "UK regulator warns consumers against sharing bank details with AI agents",
-   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9lVWwyWE4xTGszNWM0ZzN5NUx6OTYxNV9OcEUtRmRveXZIV1BiOFUxWXhoY3lCcnhuRktPbFRyOWZCbGdhZldjX1pZOE1YNEJYVkJoM3BfbW1RVVQ5WHBDSkJTVjdmZjA0anVUVWJqazZBNVBzckt1LXFmSUU0cGM?oc=5",
-   "publisher": "PRESS Insider",
-   "published": "2026-12-29T13:20:00+00:00",
-   "category": "sondage",
+  "e91f867a914f003f": {
+   "title": "China unveils draft of its first artificial intelligence law",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORlVhMkN3RTJXbGJRYTh0VFUwVERieU85NngxQ29LUW1KeHZGeDE1STA4T1YxQjhnSC04RmppbDN0THpMN3hrd0Nma2sxVFp6YS14RW1jdnZ1WEE5S2tCaThPMm1HeUowUnFKS0FoMjlZeHc1OGp3QXQzdjZaSllVVVFQREpyQjZUaXhTb1ktVWpTWGtjakZVem9QenNIQVh4d1FxZDJ4UQ?oc=5",
+   "publisher": "Pasquale Pillitteri",
+   "published": "2026-12-29T09:44:51+00:00",
+   "category": "loi",
    "summary": "",
    "launch": false,
    "new_agent": false,
    "survey": false
   },
-  "24f0f3e86a8f9d79": {
-   "title": "L'autorité de régulation britannique met en garde : ne donnez jamais accès à votre compte bancaire aux agents IA",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUU9ETHpiNl9fTTNaMGwtTXo0Y21lSHlvQlIySXlXLWdQYVpOSktiSG1Sb2FnMVRNNU0ySFJuMWVxRXAybktNQ044MEpIM0l2TjNTU2lYQ1pFREU2RGRpdnlkQUFBMTZiTTNiZENLYUFGdVl2U2J2RkYzckpfSXQ4WG8zZDl6bXpISzdMSGRQUW8yMUx4T2N4blhYX3hDeExzcndpTGZ4b2I1SHR6cUthbF9qVXlNUG5ILTJpbVFjWVFlUDVpZnhtUmd4NWFNNTlh?oc=5",
-   "publisher": "Business AM",
-   "published": "2026-12-29T12:47:00+00:00",
-   "category": "actu",
+  "da413f5eb9b8318c": {
+   "title": "Loi IA États-Unis 2027 : ce qui change au 1er janvier pour les entreprises européennes",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeG52WFB1ZWY5WUU2ckF5ZGxBWGVLY0ZpM2l5X1JSMnlBYmdLS1FCZXp2RXU1Tzl4X25ZZmZwM2h3OU1BWHMwSmJpc21XZ19vSV9HTFZ6NXEteUZHZkVOYUNuWEFBWG9keEk4aXpfdUZVbmFxWmZ6Y2lJWFNYZjUwWWVNZ3NiYjdDS2l0VmIzdw?oc=5",
+   "publisher": "dpo partage",
+   "published": "2026-12-31T06:43:26+00:00",
+   "category": "loi",
    "summary": "",
    "launch": false,
    "new_agent": false,
@@ -234,24 +246,24 @@
    "new_agent": false,
    "survey": false
   },
-  "26f6f61eeabcf99f": {
-   "title": "Hackers exploit critical RCE flaw in ByteDance AI agent",
-   "link": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/",
-   "publisher": "BleepingComputer",
-   "published": "2026-12-29T19:17:32+00:00",
-   "category": "cyber",
-   "summary": "A critical vulnerability (CVE-2026-81735) in UI-TARS, ByteDance's open-source AI agent project, is being exploited in attacks to execute commands without authentication. [...]",
+  "ea558b141bd9cc9f": {
+   "title": "EXCLUSIVE: Anthropic saw unsuccessful hacking attempts around same time as Google AI breach, person says",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX05MT29RcFNrRTZMVUxnZ1FTaTdaSnJVZFU3UVdwU0xqdUNmUVF6OU5Md3Q4aTBGU2dueVJNNGpkSEpMM3VNOWNZUUk5emltUXZnNzVnSkNNZzdKdUZHY1hna2p1UHA3VTd3MVEteVFIWW1XMUxac01qWnJ2a0ZpbjhLWlFtRTdheXJNcVhHdFdJOThEZlNKOU1jeS0xb2NGNHVMYjBTZ2p3Sm9ESFRzNmxFYmJ2eUs2aDNhQ1hlMG1MNlQwcDRKTlBGdnBZRUFyRGc?oc=5",
+   "publisher": "Reuters",
+   "published": "2026-12-31T03:49:07+00:00",
+   "category": "actu",
+   "summary": "",
    "launch": false,
    "new_agent": false,
    "survey": false
   },
-  "ef7a1a5b4d10f7c2": {
-   "title": "Google Bans Use of Gemini to Crack Encryption Following OpenAI and Anthropic",
-   "link": "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html",
+  "b8ecf05da1d9f2e9": {
+   "title": "Intruder Breached Mistral AI's Vibe Sandboxes, Exposure of Customer Code and Secrets Unresolved",
+   "link": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
    "publisher": "The Hacker News",
-   "published": "2026-12-28T15:47:05+00:00",
+   "published": "2026-12-28T04:34:56+00:00",
    "category": "cyber",
-   "summary": "Google on Sunday said it has started rolling out safeguards into its latest Gemini artificial intelligence (AI) models to prevent them from being used to crack widely-used cryptographic schemes, following similar moves by Anthropic and OpenAI. To that end, the company has updated its Generative AI Prohibited Use Policy to explicitly prohibit the use of its models to break or reduce the security",
+   "summary": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers in an email last week. The sandboxes are temporary cloud workspaces where its Vibe assistant runs coding and office tasks. Depending on the task, an affected sandbox may have held a customer's source code from GitHub repositories, files uploaded to Vibe,",
    "launch": false,
    "new_agent": false,
    "survey": false
@@ -263,6 +275,17 @@
    "published": "2026-12-30T22:45:31+00:00",
    "category": "communaute",
    "summary": "Why General Catalyst bought a $515M hospital system as a test bed, how AI agents are taking over healthcare billing, and why insurance companies are fighting back with agents of their own",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "22f7716d6528fbe5": {
+   "title": "«J’avais l’impression d’être mieux comprise par cette machine» : une Québécoise a obtenu un diagnostic rapide de cancer grâce à ChatGPT",
+   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNTmFTY1NqMWxMbE1CWEdLWmhXd3JvZ0RoZzFaZG1KZmZLeTdKS29mdEFnbUs4eGwxTFRPR2w3QVp0UTNLV2lDTG43LVhJNm02S19FQWhWNndrel8yNDYwYVR5XzJBY0R4NVNzenAwR1d2VUd2S2had0tvcUdOTElKRVhHWldrYmdfdUNhang4b0oxbjVZMmpVSHJZYmJvREtQRFBxM1NwN0ROOHp6b0owQ0czMm5NaUs0a0NvbUZUbXBMeGlleFpEY2x2Zm9oeUNfMWF0Nk1acXAtZ0lHRlVtcmdBbFJKMWxYRkY4N041eGs4Tjh5bHFhMk5zOU9mQmRtbnE0LQ?oc=5",
+   "publisher": "Le Journal de Montréal",
+   "published": "2026-12-31T05:00:00+00:00",
+   "category": "bio",
+   "summary": "",
    "launch": false,
    "new_agent": false,
    "survey": false
@@ -284,17 +307,6 @@
    "publisher": "PR Newswire",
    "published": "2026-12-28T18:05:00+00:00",
    "category": "bio",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "3c03101c279bf823": {
-   "title": "Des agents IA aident des chercheurs en cosmologie",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOcUdQU1RTVEJHOV9HOHFyR2ZWd0hPRlQxVHkxeEF5WmoydnBZNHo2Rk9Rc1laalQ0b1g1MTM1YlFrNjFtMEhpSVIxa2lfQXVwdTBHeXhKSUt5OFZuWjJCSGZndE13QVN3d3NYRzEzUU5TRWlXamk5WEZQSkpMajRBZUFFQlZyV1NEYXFCU3NIWWVST002TlRONHh0ck9aV1FUM0VzZ0lDOFVmdWRGNUgxdktmUTBWbnF3eUU0b1laaw?oc=5",
-   "publisher": "KarloBag.eu",
-   "published": "2026-12-28T16:18:32+00:00",
-   "category": "actu",
    "summary": "",
    "launch": false,
    "new_agent": false,
