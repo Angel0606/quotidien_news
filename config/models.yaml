@@ -7,6 +7,7 @@
 top_count: 15            # modèles affichés dans le grand classement
 alert_top: 10            # alerte quand un nouveau modèle entre dans ce top
 max_alerts_per_run: 2
+podcast_top: 20          # le podcast ne parle que des modèles de ce top
 
 # Où essayer les modèles de chaque éditeur. La clé est cherchée dans le nom de
 # l'éditeur renvoyé par l'API (sans tenir compte des majuscules).

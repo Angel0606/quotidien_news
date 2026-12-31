@@ -13,6 +13,7 @@ import re
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import requests
 
@@ -20,6 +21,8 @@ API_URL = "https://artificialanalysis.ai/api/v2/language/models/free"
 SOURCE_URL = "https://artificialanalysis.ai/"
 MAX_PAGES = 20
 EVENTS_DAYS = 120
+PARIS = ZoneInfo("Europe/Paris")
+HISTORY_FIELDS = ("name", "creator", "rank", "index")
 
 
 class ModelsError(Exception):
@@ -139,6 +142,36 @@ def load_events(directory: Path) -> list[dict[str, Any]]:
         return json.load(f)
 
 
+def save_history(directory: Path, snapshot: dict[str, Any], now: datetime) -> Path:
+    """Copie datée du classement (une par jour, heure de Paris), pour mesurer les évolutions."""
+    path = directory / "historique" / f"{now.astimezone(PARIS):%Y-%m-%d}.json"
+    _write(path, {
+        "index_version": snapshot["index_version"],
+        "models": [{field: m[field] for field in HISTORY_FIELDS} for m in snapshot["models"]],
+    })
+    return path
+
+
+def compare(before: dict[str, Any], after: dict[str, Any]) -> list[dict[str, Any]]:
+    """Évolutions entre deux copies. Aucune si l'indice a changé de version : les notes ne se comparent pas."""
+    if before.get("index_version") != after.get("index_version"):
+        return []
+    old = {(m["creator"], m["name"]): m for m in before["models"]}
+    changes = []
+    for m in after["models"]:
+        o = old.get((m["creator"], m["name"]))
+        if o is None or (o["rank"], o["index"]) != (m["rank"], m["index"]):
+            changes.append({
+                "name": m["name"],
+                "creator": m["creator"],
+                "rank": m["rank"],
+                "index": m["index"],
+                "rank_before": o and o["rank"],
+                "index_before": o and o["index"],
+            })
+    return changes
+
+
 def new_entrants(previous: list[dict[str, Any]], current: list[dict[str, Any]], top: int) -> list[dict[str, Any]]:
     """Modèles présents dans le top `top` actuel mais absents de l'ancien classement complet."""
     known = {f"{m['creator']}|{m['name']}".lower() for m in previous}
@@ -158,11 +191,15 @@ def update(
         return previous, []
     try:
         raw = fetch(api_key, session)
-    except ModelsError as exc:
+        ranking = normalize(raw["data"], cfg)
+    except (ModelsError, ValueError, TypeError, KeyError, AttributeError) as exc:
+        # Réponse illisible comprise : le podcast, fait ensuite, ne doit pas en dépendre.
         print(f"  ! Artificial Analysis indisponible : {exc}")
         return previous, []
+    if not ranking:
+        print("  ! Artificial Analysis : aucun modèle noté.")
+        return previous, []
 
-    ranking = normalize(raw["data"], cfg)
     snapshot = {
         "fetched_at": now.isoformat(timespec="seconds"),
         "index_version": raw["version"],
@@ -189,6 +226,7 @@ def update(
     all_events = [e for e in all_events if datetime.fromisoformat(e["date"]) >= cutoff]
     _write(directory / "latest.json", snapshot)
     _write(directory / "events.json", all_events)
+    save_history(directory, snapshot, now)
     return snapshot, events
 
 

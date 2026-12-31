@@ -15,7 +15,7 @@ import os
 import sys
 from datetime import datetime, timezone
 
-from . import build, detect, digest, fetch, llm, models, notify, podcast, store, themes
+from . import build, detect, digest, fetch, llm, memoire, models, notify, podcast, store, themes
 from .config import (
     AUDIO_DIR,
     DATA_FILE,
@@ -89,17 +89,36 @@ def cmd_run(args: argparse.Namespace) -> int:
 
     store.save(data, DATA_FILE)
 
+    # Classement des modèles (Artificial Analysis) : avant le podcast, qui s'en sert.
+    models_cfg = load_yaml("models.yaml")
+    aa_key = None if args.no_fetch else (os.environ.get("AA_API_KEY", "").strip() or None)
+    snapshot, new_events = models.update(MODELS_DIR, now, models_cfg, aa_key)
+    if snapshot and aa_key:
+        print(f"Classement des modèles : {len(snapshot['models'])} modèles, n°1 {snapshot['models'][0]['name']}.")
+        for e in new_events:
+            print(f"  Nouveau dans le top : {e['name']} ({e['rank']}e)")
+    elif not aa_key and not args.no_fetch:
+        print("AA_API_KEY absente : classement des modèles non mis à jour.")
+
     if not args.no_editions:
         llm_cfg = load_yaml("llm.yaml")
         client = None if args.no_llm else llm.from_env(llm_cfg)
         if client is None and not args.no_llm:
             print("LLM_API_KEY absente : éditions automatiques, sans rédaction.")
+        today = digest.paris_now(now).date().isoformat()
+        already = memoire.titles(memoire.subjects(today, digest=DIGEST_DIR, themes=THEMES_DIR, podcast=PODCAST_DIR))
         edition = digest.make_digest(
-            data, now, DIGEST_DIR, client, int(llm_cfg.get("max_articles_digest", 30)), force=args.force_digest
+            data,
+            now,
+            DIGEST_DIR,
+            client,
+            int(llm_cfg.get("max_articles_digest", 30)),
+            force=args.force_digest,
+            already=already,
         )
         if edition:
             print(f"Digest du {edition['key']} : {'rédigé par ' + str(edition['model']) if edition['llm'] else 'automatique'}.")
-        selection = themes.make(data, now, THEMES_DIR, client, force=args.force_digest)
+        selection = themes.make(data, now, THEMES_DIR, client, force=args.force_digest, already=already)
         if selection:
             print(f"Lois · Cyber · Bio du {selection['key']} : {sum(map(len, selection['content'].values()))} sujets, rédigés par {selection['model']}.")
         selections = digest.load_editions(THEMES_DIR)
@@ -114,6 +133,9 @@ def cmd_run(args: argparse.Namespace) -> int:
             podcast_cfg,
             client,
             os.environ.get("LLM_API_KEY", "").strip(),
+            ranking=snapshot,
+            models_cfg=models_cfg,
+            articles=list(data["articles"].values()),
         )
         if episode:
             print(f"Épisode du {episode['key']} : {episode['duration']} s, voix {episode['voice_model']}.")
@@ -128,16 +150,6 @@ def cmd_run(args: argparse.Namespace) -> int:
         if sheet:
             print(f"Fiche prompting {sheet['key']} : {'rédigée par ' + str(sheet['model']) if sheet['llm'] else 'automatique'}.")
 
-    # Classement des modèles (Artificial Analysis)
-    models_cfg = load_yaml("models.yaml")
-    aa_key = None if args.no_fetch else (os.environ.get("AA_API_KEY", "").strip() or None)
-    snapshot, new_events = models.update(MODELS_DIR, now, models_cfg, aa_key)
-    if snapshot and aa_key:
-        print(f"Classement des modèles : {len(snapshot['models'])} modèles, n°1 {snapshot['models'][0]['name']}.")
-        for e in new_events:
-            print(f"  Nouveau dans le top : {e['name']} ({e['rank']}e)")
-    elif not aa_key and not args.no_fetch:
-        print("AA_API_KEY absente : classement des modèles non mis à jour.")
     events = models.load_events(MODELS_DIR)
     topic = os.environ.get("NTFY_TOPIC", "").strip()
     if topic and not args.no_notify and any(not e.get("notified") for e in events):

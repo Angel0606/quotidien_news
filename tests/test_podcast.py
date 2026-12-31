@@ -105,7 +105,7 @@ def test_script_rewritten_when_unbalanced(tmp_path):
     bad = {"repliques": [{"voix": "Achird", "texte": "a " * 80}, {"voix": "Aoede", "texte": "b " * 100}]}
     answers = [bad, good]
     llm = FakeLLM(lambda prompt: answers.pop(0))
-    script = podcast.make_script(ed, llm, CFG["voices"])
+    script, _, _ = podcast.make_script(ed, llm, CFG["voices"])
     assert len(llm.prompts) == 2 and "180 mots" in llm.prompts[1]
     assert sum(len(t["text"].split()) for t in script) > 400
 

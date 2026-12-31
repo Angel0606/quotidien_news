@@ -247,9 +247,11 @@ def prompting_prompt(articles: list[dict[str, Any]], key: str) -> str:
     return f"Fiche prompting de la semaine {key}. Articles de la semaine sur l'art de bien utiliser l'IA :\n{lines}\n\n{PROMPTING_FORMAT}"
 
 
-def digest_prompt(articles: list[dict[str, Any]], day: date) -> str:
+def digest_prompt(articles: list[dict[str, Any]], day: date, already: list[str] | None = None) -> str:
+    from . import memoire  # ici : memoire importe ce module
+
     lines = "\n".join(json.dumps(_payload(a), ensure_ascii=False) for a in articles)
-    return f"Édition du {day:%d/%m/%Y}. Articles collectés depuis l'édition précédente :\n{lines}\n\n{DIGEST_FORMAT}"
+    return f"Édition du {day:%d/%m/%Y}. Articles collectés depuis l'édition précédente :\n{lines}{memoire.block(already or [])}\n\n{DIGEST_FORMAT}"
 
 
 def review_prompt(articles: list[dict[str, Any]], key: str) -> str:
@@ -437,6 +439,7 @@ def make_digest(
     llm: LLM | None,
     limit: int = 30,
     force: bool = False,
+    already: list[str] | None = None,
 ) -> dict[str, Any] | None:
     """Crée (ou complète) l'édition du jour. Renvoie l'édition, ou None si elle existe déjà."""
     day = paris_now(now).date()
@@ -463,7 +466,7 @@ def make_digest(
     content, model, error = None, None, ""
     if llm:
         try:
-            content = normalize_digest(llm.chat_json(SYSTEM, digest_prompt(articles, day)), {a["id"] for a in articles})
+            content = normalize_digest(llm.chat_json(SYSTEM, digest_prompt(articles, day, already)), {a["id"] for a in articles})
             model = llm.model
         except LLMError as exc:
             error = str(exc)

@@ -10,14 +10,15 @@ from __future__ import annotations
 import base64
 import io
 import json
+import re
 import wave
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import requests
 
-from . import digest
+from . import digest, memoire, models
 from .llm import LLM, LLMError
 
 GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
@@ -33,15 +34,15 @@ SCRIPT_SYSTEM = """Tu écris l'épisode du jour du podcast « Quotidien IA », e
 Flash info chaleureux à deux voix : {main} présente et mène l'épisode, {second} intervient.
 
 Règles impératives :
-1. Utilise UNIQUEMENT les faits du digest fourni. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
+1. Utilise UNIQUEMENT les faits du digest et des blocs fournis avec lui. N'invente rien, n'exagère rien. Garde les réserves (« à confirmer », « selon une étude »). Ne présente comme nouveau, lancé ou mis à jour que ce que le digest présente ainsi.
 2. Texte destiné à l'oreille : phrases courtes, transitions naturelles, aucun emoji, aucune liste, aucun lien, aucun titre. Écris les nombres en toutes lettres.
 3. {plan}
 4. {length} mots au total : c'est important, un texte plus court est refusé.
 5. {main} raconte : pour chaque sujet, 3 à 5 phrases complètes (50 à 70 mots) qui disent ce qui se passe, comment ça marche et pour qui. {second} complète en 1 ou 2 phrases courtes (15 à 25 mots) : elle apporte une précision, un chiffre, une réserve ou ce que ça change pour l'auditeur, tirés du digest eux aussi. Pas de bavardage, pas de « absolument » ni de « tout à fait », et ils ne s'appellent jamais par leur nom.
 6. Une réplique de {main} puis une de {second} par sujet. {main} dit au moins les deux tiers du texte.
 7. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
-8. "partie" indique de quoi parle la réplique : "agents", "loi", "cyber" ou "bio".
-9. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "partie": "agents", "texte": "..."}, {"voix": "{second}", "partie": "agents", "texte": "..."}]}"""
+8. "partie" indique de quoi parle la réplique : "agents", "modele", "loi", "cyber" ou "bio". "articles" reprend les identifiants d'articles du sujet raconté, tels que fournis (liste vide s'il n'y en a pas).
+9. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "partie": "agents", "articles": ["id"], "texte": "..."}, {"voix": "{second}", "partie": "agents", "articles": ["id"], "texte": "..."}]}"""
 
 PLAN_SIMPLE = (
     "5 à 6 sujets, les agents IA d'abord, puis un sujet de loi, un de cybersécurité et un de santé ou recherche "
@@ -54,6 +55,25 @@ PLAN_THEMES = (
     "retenir. Si un thème est vide, {main} dit en une phrase qu'il n'y a rien de marquant. Ne traite pas deux fois le même sujet."
 )
 THEME_PARTS = {"loi", "cyber", "bio"}
+# Séquence « Nouveaux modèles »
+RECENT_MODEL_DAYS = 14  # un modèle sorti depuis moins longtemps est présenté comme nouveau
+USE_DAYS, USE_ARTICLES = 7, 5  # sinon : articles récents montrant un modèle du classement à l'œuvre
+MODEL_RULES = (
+    "Séquence « Nouveaux modèles » : une réplique de {main} puis une de {second}, avec \"partie\": \"modele\", "
+    "placées juste avant la séquence « Lois, cyber et santé » (à la fin s'il n'y en a pas). "
+    "Parle des tâches où le modèle est bon, pas seulement de son rang. N'appelle pas « succès » un simple bon score. "
+    "Toute affirmation d'un éditeur est attribuée à cet éditeur."
+)
+MODEL_NEW = (
+    " Le sujet est la fiche \"nouveau_modele\" : n'ajoute rien qui n'y figure pas. Dis sa date de sortie et "
+    "cite Artificial Analysis pour son rang. Les prix sont en dollars par million de jetons. "
+    "\"ou_l_essayer\" décrit l'appli de l'éditeur : ne dis pas que ce modèle précis y est gratuit."
+)
+MODEL_USE = (
+    " Choisis dans \"usages_modeles\" au plus un article montrant un usage ou un succès concret d'un modèle, "
+    "et mets son identifiant dans \"articles\" de ces deux répliques. Si aucun ne convient, ne fais pas "
+    "de séquence, sans le signaler."
+)
 # Avant cette heure (Paris), on attend le passage suivant plutôt que de faire un épisode sans la séquence.
 WAIT_THEMES_UNTIL = (6, 30)
 
@@ -73,6 +93,126 @@ def spoken_date(day: date) -> str:
     return f"{DAYS[day.weekday()]} {number} {MONTHS[day.month - 1]} {day.year}"
 
 
+def _cites(text: str, name: str) -> bool:
+    """Le nom exact du modèle : « Claude Opus 5 » ne doit pas attraper « Claude Opus 5.6 »."""
+    return bool(re.search(rf"(?<![\w.-]){re.escape(name)}(?![\w-]|\.\d)", text, re.IGNORECASE))
+
+
+def _fiche(model: dict[str, Any], ranking: list[dict[str, Any]], cfg: dict[str, Any]) -> dict[str, Any]:
+    """Ce que l'IA a le droit de dire d'un nouveau modèle."""
+    ranks = {
+        label: 1 + sum(1 for m in ranking if m["domains"].get(label, -1) > score)
+        for label, score in model["domains"].items()
+    }
+    ordered = sorted(ranks.items(), key=lambda kv: kv[1])
+    # Les trois meilleurs domaines, et tous les ex æquo s'il est premier (ou au même rang) partout.
+    strengths = [kv for i, kv in enumerate(ordered) if i < 3 or kv[1] == ordered[0][1]]
+    access = models.access_for(model["creator"], cfg)
+    fiche = {
+        "nom": model["name"],
+        "editeur": model["creator"],
+        "date_de_sortie": spoken_date(date.fromisoformat(model["release_date"])),
+        "rang_artificial_analysis": f"{model['rank']} sur {len(ranking)}",
+        "meilleurs_domaines": [{"tache": label, "rang": rank} for label, rank in strengths],
+        "prix_dollars_par_million_de_jetons": (
+            {"entree": model["price_in"], "sortie": model["price_out"]} if model.get("price_in") is not None else None
+        ),
+        "ou_l_essayer": {"appli": access["app"], "acces": access["free"]} if access else None,
+    }
+    return {k: v for k, v in fiche.items() if v}
+
+
+def pick_model(
+    ranking: dict[str, Any] | None,
+    cfg: dict[str, Any],
+    articles: list[dict[str, Any]],
+    episodes: list[dict[str, Any]],
+    now: datetime,
+) -> dict[str, Any] | None:
+    """Sujet de la séquence « Nouveaux modèles » : un nouveau modèle, sinon des usages, sinon rien.
+
+    `episodes` : ceux des jours précédents, pour ne pas présenter deux fois la même chose.
+    """
+    if not ranking:
+        return None
+    told = [e["modele_presente"] for e in episodes if e.get("modele_presente")]
+    presented = {(m.get("editeur"), m.get("nom")) for m in told if m["cas"] == "nouveau"}
+    today = digest.paris_now(now).date()
+    listed = ranking["models"]
+    # Seuls les premiers du classement intéressent le podcast (nouveauté comme usage).
+    top = sorted((m for m in listed if m["rank"] <= int(cfg.get("podcast_top", 20))), key=lambda m: m["rank"])
+    for model in top:
+        released = model.get("release_date")
+        if not released or not 0 <= (today - date.fromisoformat(released)).days <= RECENT_MODEL_DAYS:
+            continue
+        if (model["creator"], model["name"]) not in presented:
+            return {"cas": "nouveau", "model": model, "fiche": _fiche(model, listed, cfg)}
+
+    used = {i for m in told for i in m.get("articles", [])}
+    since = now - timedelta(days=USE_DAYS)
+    found = [
+        a for a in articles
+        if a["id"] not in used
+        and a.get("summary")
+        and not a.get("stale")
+        and a.get("theme") not in ("loi", "cyber")
+        and datetime.fromisoformat(a["published"]) >= since
+        and any(_cites(a["title"], m["name"]) for m in top)
+    ]
+    found.sort(key=lambda a: a["published"], reverse=True)
+    return {"cas": "usage", "articles": found[:USE_ARTICLES]} if found else None
+
+
+def _check_model_lines(raw: dict[str, Any], subject: dict[str, Any] | None) -> dict[str, Any]:
+    """Retire la séquence « modèle » si elle n'a pas lieu d'être ou cite un article inventé."""
+    lines = raw.get("repliques")
+    if not isinstance(lines, list):
+        return raw
+    offered = {a["id"] for a in (subject or {}).get("articles", [])}
+
+    def keep(line: Any) -> bool:
+        if not isinstance(line, dict) or line.get("partie") != "modele":
+            return True
+        if not subject:
+            return False
+        if subject["cas"] == "nouveau":
+            return True
+        cited = line.get("articles")
+        return isinstance(cited, list) and bool(cited) and all(str(i) in offered for i in cited)
+
+    kept = [line for line in lines if keep(line)]
+    # Une seule des deux voix refusée : on retire les deux, pour ne pas garder une réponse sans sa question.
+    if len(kept) < len(lines):
+        kept = [line for line in kept if not (isinstance(line, dict) and line.get("partie") == "modele")]
+    return raw | {"repliques": kept}
+
+
+def _told(
+    raw: dict[str, Any], edition: dict[str, Any], selection: dict[str, Any] | None, subject: dict[str, Any] | None
+) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+    """Ce que l'épisode raconte vraiment : sujets (pour les jours suivants) et modèle présenté."""
+    lines = [line for line in raw.get("repliques") or [] if isinstance(line, dict) and line.get("texte")]
+    cited = {str(i) for line in lines if isinstance(line.get("articles"), list) for i in line["articles"]}
+    known = [s for r in edition["content"]["rubriques"] for s in r["sujets"]]
+    if selection:
+        known += [t for topics in selection["content"].values() for t in topics]
+    told = [{"titre": s["titre"], "articles": s["articles"]} for s in known if cited & set(s.get("articles", []))]
+
+    model_lines = [line for line in lines if line.get("partie") == "modele"]
+    if not subject or not model_lines:
+        return told, None
+    if subject["cas"] == "nouveau":
+        model = subject["model"]
+        presented = {"cas": "nouveau", "nom": model["name"], "editeur": model["creator"], "articles": []}
+        told.append({"titre": f"Nouveau modèle : {model['name']}", "articles": []})
+    else:
+        chosen = {str(i) for line in model_lines for i in line.get("articles", [])}
+        picked = [a for a in subject["articles"] if a["id"] in chosen]
+        presented = {"cas": "usage", "articles": [a["id"] for a in picked]}
+        told += [{"titre": a["title"], "articles": [a["id"]]} for a in picked]
+    return told, presented
+
+
 def _body(raw: dict[str, Any], main: str, second: str) -> list[tuple[str, str]]:
     """Répliques (voix, texte) de la réponse de l'IA, vérifiées."""
     lines = raw.get("repliques")
@@ -89,10 +229,10 @@ def _body(raw: dict[str, Any], main: str, second: str) -> list[tuple[str, str]]:
     return body
 
 
-def _missing_parts(raw: dict[str, Any]) -> list[str]:
-    """Thèmes dont aucune réplique ne parle."""
+def _missing_parts(raw: dict[str, Any], expected: set[str]) -> list[str]:
+    """Parties attendues dont aucune réplique ne parle."""
     lines = raw.get("repliques") or []
-    return sorted(THEME_PARTS - {line.get("partie") for line in lines if isinstance(line, dict) and line.get("texte")})
+    return sorted(expected - {line.get("partie") for line in lines if isinstance(line, dict) and line.get("texte")})
 
 
 def _balance(body: list[tuple[str, str]], main: str) -> tuple[int, float]:
@@ -106,12 +246,31 @@ def _is_good(body: list[tuple[str, str]], main: str) -> bool:
     return words >= GOOD_WORDS and share >= GOOD_SHARE
 
 
-def make_script(edition: dict[str, Any], llm: LLM, voices: list[str], selection: dict[str, Any] | None = None) -> list[dict[str, str]]:
-    """Répliques de l'épisode. L'ouverture et la fin sont fixes : la date est donc toujours juste."""
+def make_script(
+    edition: dict[str, Any],
+    llm: LLM,
+    voices: list[str],
+    selection: dict[str, Any] | None = None,
+    subject: dict[str, Any] | None = None,
+    already: list[str] | None = None,
+) -> tuple[list[dict[str, str]], list[dict[str, Any]], dict[str, Any] | None]:
+    """Répliques de l'épisode, sujets racontés et modèle présenté.
+
+    L'ouverture et la fin sont fixes : la date est donc toujours juste.
+    """
     main, second = voices
+    new_model = bool(subject) and subject["cas"] == "nouveau"
     length = "550 à 700" if selection else "450 à 600"
+    longer = "620 à 780" if selection else "520 à 680"
+    if new_model:
+        length = longer
+    elif subject:
+        length = f"{length} (ou {longer} avec la séquence « Nouveaux modèles »)"
+    plan = PLAN_THEMES if selection else PLAN_SIMPLE
+    if subject:
+        plan += " " + MODEL_RULES + (MODEL_NEW if new_model else MODEL_USE)
     system = (
-        SCRIPT_SYSTEM.replace("{plan}", PLAN_THEMES if selection else PLAN_SIMPLE)
+        SCRIPT_SYSTEM.replace("{plan}", plan)
         .replace("{length}", length)
         .replace("{main}", main)
         .replace("{second}", second)
@@ -119,29 +278,38 @@ def make_script(edition: dict[str, Any], llm: LLM, voices: list[str], selection:
     request = "Digest du jour :\n" + json.dumps(edition["content"], ensure_ascii=False)
     if selection:
         leads = {
-            theme: {k: topics[0][k] for k in ("etiquette", "titre", "resume", "retenir")} if topics else None
+            theme: {k: topics[0][k] for k in ("etiquette", "titre", "resume", "retenir", "articles")} if topics else None
             for theme, topics in selection["content"].items()
         }
         request += "\n\nsequence_themes :\n" + json.dumps(leads, ensure_ascii=False)
-    raw = llm.chat_json(system, request)
+    if new_model:
+        request += "\n\nnouveau_modele :\n" + json.dumps(subject["fiche"], ensure_ascii=False)
+    elif subject:
+        request += "\n\nusages_modeles :\n" + "\n".join(
+            json.dumps(digest._payload(a), ensure_ascii=False) for a in subject["articles"]
+        )
+    request += memoire.block(already or [])
+    expected = (THEME_PARTS if selection else set()) | ({"modele"} if new_model else set())
+
+    raw = _check_model_lines(llm.chat_json(system, request), subject)
     body = _body(raw, main, second)
-    missing = _missing_parts(raw) if selection else []
+    missing = _missing_parts(raw, expected)
     if missing or not _is_good(body, main):
         words, share = _balance(body, main)
-        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}, thèmes manquants : {', '.join(missing) or 'aucun'}.")
+        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}, parties manquantes : {', '.join(missing) or 'aucune'}.")
         request += (
             f"\n\nTon premier essai faisait {words} mots, dont {share:.0%} pour {main}. "
-            f"Il faut {length} mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits du digest."
+            f"Il faut {length} mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits fournis."
         )
         if missing:
-            request += f" Il manquait la séquence sur : {', '.join(missing)}. Les trois thèmes sont obligatoires."
+            request += f" Il manquait la séquence sur : {', '.join(missing)}. Ces séquences sont obligatoires."
         try:
-            raw = llm.chat_json(system, request)
-            retry = _body(raw, main, second)
-            still = _missing_parts(raw) if selection else []
+            second_raw = _check_model_lines(llm.chat_json(system, request), subject)
+            retry = _body(second_raw, main, second)
+            still = _missing_parts(second_raw, expected)
             better = _is_good(retry, main) or _balance(retry, main) > _balance(body, main)
             if len(still) < len(missing) or (len(still) == len(missing) and better):
-                body = retry
+                raw, body = second_raw, retry
         except (PodcastError, LLMError) as exc:
             print(f"  ! Seconde version du script impossible ({exc}) : on garde la première.")
     day = date.fromisoformat(edition["key"])
@@ -160,7 +328,7 @@ def make_script(edition: dict[str, Any], llm: LLM, voices: list[str], selection:
             script[-1]["text"] += " " + text  # même voix deux fois de suite : une seule réplique
         else:
             script.append({"voice": voice, "text": text})
-    return script
+    return script, *_told(raw, edition, selection, subject)
 
 
 def _pcm(response: dict[str, Any]) -> tuple[bytes, int, int]:
@@ -255,6 +423,9 @@ def make_episode(
     llm: LLM | None,
     api_key: str,
     session: requests.Session | None = None,
+    ranking: dict[str, Any] | None = None,
+    models_cfg: dict[str, Any] | None = None,
+    articles: list[dict[str, Any]] | None = None,
 ) -> dict[str, Any] | None:
     """Crée l'épisode du jour s'il manque. Renvoie l'épisode créé, sinon None (le passage suivant réessaiera)."""
     if not cfg.get("enabled") or not llm or not api_key or not edition or not edition.get("llm"):
@@ -275,7 +446,10 @@ def make_episode(
         print("  Podcast : la sélection Lois · Cyber · Bio manque encore, on attend le passage suivant.")
         return None
     try:
-        script = make_script(edition, llm, cfg["voices"], selection)
+        previous = [e for e in digest.load_editions(directory) if e["key"] < key]
+        subject = pick_model(ranking, models_cfg or {}, articles or [], previous, now)
+        already = memoire.titles(memoire.subjects(key, podcast=directory))
+        script, told, presented = make_script(edition, llm, cfg["voices"], selection, subject, already)
         pcm, rate, channels, model = speak(script, cfg, api_key, session)
         mp3 = to_mp3(pcm, rate, channels, int(cfg.get("bitrate", 96)))
     except (PodcastError, LLMError) as exc:
@@ -292,6 +466,8 @@ def make_episode(
         "description": edition["content"].get("chapo", ""),
         "voices": cfg["voices"],
         "turns": script,
+        "sujets": told,
+        "modele_presente": presented,
         "themes_at": selection["generated_at"] if selection else None,
         "duration": round(len(pcm) / 2 / channels / rate),
         "size": len(mp3),
