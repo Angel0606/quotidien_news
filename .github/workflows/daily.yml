@@ -19,6 +19,13 @@ on:
       timezone: "Europe/Paris"
     - cron: "7 15 * * *"
       timezone: "Europe/Paris"
+    # ESSAI TEMPORAIRE du 31/12/2026 (déclenchement automatique), à retirer.
+    - cron: "38 11 * * *"
+      timezone: "Europe/Paris"
+    - cron: "53 10 * * *"
+    - cron: "8 12 * * *"
+      timezone: "Europe/Paris"
+    - cron: "23 11 * * *"
   workflow_dispatch: # bouton « Run workflow » pour lancer à la main
     inputs:
       refaire:
