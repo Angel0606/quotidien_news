@@ -19,6 +19,9 @@ on:
       timezone: "Europe/Paris"
     - cron: "7 15 * * *"
       timezone: "Europe/Paris"
+    # Essai du déclenchement automatique, demandé le 31/12/2026.
+    - cron: "0 13 * * *"
+      timezone: "Europe/Paris"
   workflow_dispatch: # bouton « Run workflow » pour lancer à la main
     inputs:
       refaire:
