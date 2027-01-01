@@ -1,0 +1,739 @@
+{
+ "kind": "digest",
+ "key": "2027-01-01",
+ "generated_at": "2027-01-01T07:30:30+00:00",
+ "window_start": "2026-12-31T11:34:30+00:00",
+ "window_end": "2027-01-01T07:30:30+00:00",
+ "llm": true,
+ "model": "gemini-3.5-flash",
+ "content": {
+  "titre": "Lancements d'agents IA, classements et enjeux de sécurité pour 2027",
+  "chapo": "L'année 2027 s'ouvre avec l'arrivée de nouveaux agents spécialisés et la publication de plusieurs classements et études d'impact. La sécurité des systèmes autonomes et les batailles juridiques restent des sujets centraux pour les entreprises.",
+  "aujourdhui": [
+   {
+    "emoji": "🚚",
+    "texte": "Lancement de l'agent Woki sur la plateforme WhatsGPS pour la gestion de flottes."
+   },
+   {
+    "emoji": "📊",
+    "texte": "Une étude révèle que 99 % des entreprises néo-zélandaises ont rencontré des erreurs d'agents IA."
+   },
+   {
+    "emoji": "⚡",
+    "texte": "Grok 5 prend la tête du classement FrontierRSI sur l'auto-amélioration des IA."
+   },
+   {
+    "emoji": "🔒",
+    "texte": "L'État de Virginie déclare l'état d'urgence face à l'augmentation des cyberattaques dopées à l'IA."
+   },
+   {
+    "emoji": "🤝",
+    "texte": "Samsung détaille l'utilisation de multi-agents sur Amazon Bedrock AgentCore pour 2,1 milliards d'utilisateurs."
+   }
+  ],
+  "rubriques": [
+   {
+    "id": "agents",
+    "emoji": "🆕",
+    "label": "Agents : lancements et mises à jour",
+    "sujets": [
+     {
+      "titre": "Woki, un nouvel agent de conversation pour la gestion de flottes",
+      "articles": [
+       "622eaf60ecea49cd"
+      ],
+      "resume": "L'agent IA Woki a été lancé sur la plateforme WhatsGPS (à confirmer). Il vise à offrir une nouvelle expérience conversationnelle pour le suivi et la gestion de flottes de véhicules.",
+      "points": [
+       {
+        "label": "Cas d'usage",
+        "texte": "Assister la gestion logistique et le suivi de véhicules via une interface conversationnelle."
+       },
+       {
+        "label": "Source",
+        "texte": "L'annonce provient d'une source peu connue et reste à confirmer."
+       }
+      ],
+      "pourquoi": "Cette intégration montre la spécialisation croissante des agents IA dans des outils métiers sectoriels comme la logistique."
+     },
+     {
+      "titre": "FrostWire présente fw, un client BitTorrent pour agents IA",
+      "articles": [
+       "9d70af910dd7192a"
+      ],
+      "resume": "FrostWire a annoncé le lancement de « fw », un client BitTorrent spécifiquement conçu pour être manipulé par des agents autonomes.",
+      "points": [
+       {
+        "label": "Usage machine",
+        "texte": "Permet aux agents d'interagir directement avec le protocole BitTorrent."
+       }
+      ],
+      "pourquoi": "Cela illustre l'apparition d'infrastructures et d'outils logiciels repensés exclusivement pour les agents autonomes."
+     }
+    ]
+   },
+   {
+    "id": "choisir",
+    "emoji": "🧭",
+    "label": "Quel agent choisir ? Sondages, études, classements",
+    "sujets": [
+     {
+      "titre": "Grok 5 s'impose en tête du classement FrontierRSI",
+      "articles": [
+       "06d2744b232d1cf7",
+       "46ef7cd5c1333a8f",
+       "3c8da843a2a499da"
+      ],
+      "resume": "Grok 5 est arrivé en première position du benchmark FrontierRSI axé sur l'auto-amélioration de l'IA et le travail de connaissance. Le modèle s'est hissé à la troisième place globale du classement.",
+      "points": [
+       {
+        "label": "Auto-amélioration",
+        "texte": "Grok 5 occupe la 1re place sur les tests d'auto-amélioration et de recherche IA."
+       },
+       {
+        "label": "Changement de nom",
+        "texte": "SpaceX Super Intelligence (ex-SpaceXSI) a publié ce modèle en fin d'année."
+       }
+      ],
+      "pourquoi": "Ces performances fournissent un repère pour évaluer les capacités de raisonnement autonome des derniers modèles."
+     },
+     {
+      "titre": "99 % des entreprises néo-zélandaises confrontées à des erreurs d'agents IA",
+      "articles": [
+       "099240c890b4f2cb"
+      ],
+      "resume": "Un sondage réalisé par l'Institute of Directors (IoD) indique que 99 % des entreprises interrogées en Nouvelle-Zélande ont fait face à des erreurs causées par des agents IA.",
+      "points": [
+       {
+        "label": "Taux d'erreur élevé",
+        "texte": "La quasi-totalité des entreprises sondées rapporte des défaillances liées à l'automatisation par agent."
+       }
+      ],
+      "pourquoi": "Ce chiffre rappelle l'importance de mettre en place un contrôle humain rigoureux lors du déploiement d'agents autonomes."
+     },
+     {
+      "titre": "Évaluation de Claude Code sur les tests FastAPI",
+      "articles": [
+       "d00cb33add82f3cb"
+      ],
+      "resume": "Un benchmark sur l'agent de codage Claude Code (sorti en 2025) a identifié la présence d'authentifications personnalisées dans chaque test FastAPI évalué.",
+      "points": [
+       {
+        "label": "Agent de codage",
+        "texte": "L'agent Claude Code continue de faire l'objet de tests de performance sur la génération de code."
+       }
+      ],
+      "pourquoi": "Ces analyses permettent aux développeurs de mieux cerner le comportement des agents lors de la génération de structures d'authentification."
+     }
+    ]
+   },
+   {
+    "id": "acteurs",
+    "emoji": "🏢",
+    "label": "Les grands acteurs",
+    "sujets": [
+     {
+      "titre": "Samsung automatise ses opérations pour 2,1 milliards d'utilisateurs avec AWS",
+      "articles": [
+       "0d69908df2ebc3a6",
+       "7a8c30dd81d880ab"
+      ],
+      "resume": "L'équipe SRE de Samsung Account utilise un système multi-agents AIOps basé sur Amazon Bedrock AgentCore. Le dispositif gère au quotidien une plateforme comptant environ 2,1 milliards d'utilisateurs avec une supervision humaine.",
+      "points": [
+       {
+        "label": "Architecture",
+        "texte": "Système multi-agents gérant les opérations, la surveillance et l'évaluation."
+       },
+       {
+        "label": "Échelle",
+        "texte": "Utilisé pour maintenir les services d'un compte mondial à très haute charge."
+       }
+      ],
+      "pourquoi": "Un exemple concret montrant comment les très grandes entreprises organisent la transition de leurs équipes vers l'ingénierie dirigée par les agents."
+     },
+     {
+      "titre": "Usage massif des agents en interne chez Anthropic et conseils d'OpenAI",
+      "articles": [
+       "5ccae64757952c80",
+       "47fb6da544a5e76b"
+      ],
+      "resume": "Anthropic indique déployer dix fois plus d’agents IA que de collaborateurs humains au sein de ses équipes. De son côté, OpenAI a partagé les trois erreurs majeures à éviter lors de la mise en production d'agents.",
+      "points": [
+       {
+        "label": "Rapport agents/humains",
+        "texte": "Anthropic utilise les agents à grande échelle pour ses propres besoins d'ingénierie."
+       },
+       {
+        "label": "Recommandations",
+        "texte": "OpenAI met en garde contre les pièges classiques du passage en production."
+       }
+      ],
+      "pourquoi": "Ces retours d'expérience apportent des repères utiles aux organisations qui conçoivent leurs propres architectures d'agents."
+     }
+    ]
+   },
+   {
+    "id": "lois",
+    "emoji": "⚖️",
+    "label": "Lois et régulation",
+    "sujets": [
+     {
+      "titre": "Propositions de lois et litiges judiciaires autour des acteurs de l'IA aux États-Unis",
+      "articles": [
+       "38edab6a01a5fd87",
+       "d6f77bb89b79fbf9",
+       "e8fcf500a137be4e",
+       "2acfe0844436e316",
+       "1f2c05957c9b973b"
+      ],
+      "resume": "Aux États-Unis, le sénateur John R. Curtis a introduit le projet de loi « Doctors Not AI Act ». En parallèle, la justice a refusé de réintégrer 25 salariés de Meta, tandis qu'Anthropic fait face à des plaintes en recours collectif concernant la confidentialité de Claude Desktop, ce qui a mené la direction de l'entreprise à s'excuser et ordonner des audits.",
+      "points": [
+       {
+        "label": "Projet de loi US",
+        "texte": "Proposition du texte S. 6062 (« Doctors Not AI Act ») déposée au Sénat américain."
+       },
+       {
+        "label": "Confidentialité et justice",
+        "texte": "Recours collectif ciblant les vérifications système de l'application Claude Desktop."
+       }
+      ],
+      "pourquoi": "Le cadre légal et judiciaire entourant l'usage et la confidentialité des agents IA se renforce progressivement."
+     }
+    ]
+   },
+   {
+    "id": "securite",
+    "emoji": "🔐",
+    "label": "Cybersécurité et dérives",
+    "sujets": [
+     {
+      "titre": "État d'urgence en Virginie et menaces accrues liées aux cyberattaques assistées par IA",
+      "articles": [
+       "11193879d5025729",
+       "8270ffa0d3eaf86a",
+       "888326b900ea602f"
+      ],
+      "resume": "La gouverneure de Virginie a déclaré l'état d'urgence suite à une hausse de cyberattaques menées à l'aide d'IA contre les agences d'État. En parallèle, Anthropic a confirmé avoir déjoué des tentatives d'attaques survenues lors du piratage subit par Google, tandis que des rançongiciels gérés par IA font leur apparition.",
+      "points": [
+       {
+        "label": "Décision publique",
+        "texte": "L'État de Virginie (États-Unis) décrète l'état d'urgence face aux menaces IA."
+       },
+       {
+        "label": "Attaques déjouées",
+        "texte": "Anthropic confirme des tentatives de piratage infructueuses contre ses infrastructures."
+       }
+      ],
+      "pourquoi": "L'utilisation de l'IA par des cybercriminels pousse les gouvernements et éditeurs à renforcer d'urgence leurs défenses."
+     }
+    ]
+   },
+   {
+    "id": "recherche",
+    "emoji": "🧬",
+    "label": "Santé, biologie et recherche",
+    "sujets": [
+     {
+      "titre": "Financement massif et IA appliquée à la médecine et aux matériaux",
+      "articles": [
+       "4c776a5dbc16bd6a",
+       "d9657b78e36a3f5d",
+       "906af0ccad1a2d49"
+      ],
+      "resume": "Terray a levé 157 millions de dollars en Série C pour accélérer la découverte de médicaments par IA d'agents. La Fondation pour la Recherche Médicale étudie l'IA pour évaluer la balance bénéfices-risques des traitements contre le cancer chez les patients âgés. Enfin, le MIT utilise l'IA pour simuler des défauts dans les aimants supraconducteurs pour la fusion nucléaire.",
+      "points": [
+       {
+        "label": "Santé et oncologie",
+        "texte": "Recherches ciblées sur les traitements du cancer et le secteur pharmaceutique."
+       },
+       {
+        "label": "Énergie",
+        "texte": "Simulation par IA de matériaux pour améliorer les réacteurs à fusion de taille réduite."
+       }
+      ],
+      "pourquoi": "La recherche scientifique s'appuie de plus en plus sur les agents et modèles d'IA pour accélérer les découvertes médicales et énergétiques."
+     }
+    ]
+   },
+   {
+    "id": "bref",
+    "emoji": "🗞",
+    "label": "En bref",
+    "sujets": [
+     {
+      "titre": "Présentation d'une montre connectée à agent IA par Noise",
+      "articles": [
+       "0953bd16ad01f435"
+      ],
+      "resume": "La marque Noise a dévoilé une montre connectée intégrant un agent IA en amont du CES 2027.",
+      "points": [],
+      "pourquoi": ""
+     },
+     {
+      "titre": "L'intégration de Meta Muse dans l'expérience d'achat",
+      "articles": [
+       "3580575434ba924d",
+       "b5ddf3636a25b481"
+      ],
+      "resume": "Meta poursuit l'utilisation de son agent Muse (sorti en septembre 2026) dans le commerce, bien que des analystes doutent de son impact financier immédiat.",
+      "points": [],
+      "pourquoi": ""
+     },
+     {
+      "titre": "Projet unkernel : Linux dans WebAssembly",
+      "articles": [
+       "7e12399281ecf091"
+      ],
+      "resume": "Le projet open source unkernel permet de compiler un véritable noyau Linux vers WebAssembly.",
+      "points": [],
+      "pourquoi": ""
+     }
+    ]
+   }
+  ],
+  "a_surveiller": [
+   "Présentation détaillée des fonctionnalités de la montre connectée de Noise lors du CES 2027."
+  ]
+ },
+ "articles": {
+  "622eaf60ecea49cd": {
+   "title": "AI Agent Woki Launches on WhatsGPS, Bringing a New Conversational Experience to Fleet Management",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQmNKdVlyUGpmWENIekFkdEFaZ2tHOE5Wd3FpakFPbXRSakY4dGVmN0xxUU9VdVFETkxKRGhZdHoxMVlnSE92QXVGeDVzX3dVS2pnSVpGc0ltSExsUmhmMkFmaWJjZHgzYlRsVjRtZmh6LWkyYzk2Q1lCa1lBMDJFQnFQR1g1aWxsTGxEQm9ZbGt6RkFuekl3Z1ZwVXl5cGNvUENUcTBZX19ibEFMaEJzVkQyRHB1RzBCUDBmMG9xbmVfR053aURkY2oxSU1SQ1NSb0YxdFhHYWloRERONHVNV09kNk5jQQ?oc=5",
+   "publisher": "StreetInsider",
+   "published": "2026-12-31T19:18:06+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": true,
+   "new_agent": true,
+   "survey": false
+  },
+  "099240c890b4f2cb": {
+   "title": "99% of NZ firms hit AI agent errors, IoD survey finds",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNcGREVzRGcFB6MkFHb2lnYmVtb3ZuRVY1SGhMZk4xczFMSF9jX3lJMWROWDNhOWtZU1h4T1JLMDJpMWJpRGNjdktmQ0x0SUNLdFFpR3p3bDcxR1BjUnFaM2ZJZU5haGt5OGVOM0ZER3RyNGdibUgwb3RReGlPWUJsTDdhZ25Xb05YaFlKTGhwSUQ?oc=5",
+   "publisher": "B2B News",
+   "published": "2026-12-31T20:40:20+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "06d2744b232d1cf7": {
+   "title": "Grok 5 ranks first on FrontierRSI AI self-improvement benchmark, Musk confirms",
+   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9aUHBEXzY0Z1BtLVhyWEhXZU1GTnFrcVRTMVJZbVRrWThHaGpnRXRIcTJRa3pEZkFDVTNPQkpja0JkazZscVdlTG9Vc0tJbUFNSldzMVdLZ0Q3WkVMTy1SQnJBdnp3YVJYcHZHSXpXQUh4TUhWWXFn?oc=5",
+   "publisher": "Crypto Briefing",
+   "published": "2026-12-31T22:10:15+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "d00cb33add82f3cb": {
+   "title": "Claude Code Benchmark Finds Custom Authentication in Every FastAPI Test",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNRkRrODFHWDRCcEJzQ0xUYmdpT1NKVmVieG1YdGtBRUZrTVFpV3Y2Q0x2TkF3VG52WjYzMVFRaGV4dVdYZTRTS1lnclVBQ1VyT1VGalpLSUFwMkw0SlRwUXZfd0VWZWZNMG5JelRsdE10dGlOdXZDNTlNT2lGMjVVdmt5RkhZeUJ0ejhDM3Z6NF9FVEFFQjNIcm1CMWhiUi00OWdub2tjcXdQMVB5S0E?oc=5",
+   "publisher": "Windows Forum",
+   "published": "2026-12-31T07:44:33+00:00",
+   "category": "sondage",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": true
+  },
+  "38edab6a01a5fd87": {
+   "title": "Senator John R. Curtis introduces S. 6062: Doctors Not AI Act",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWnZ1Tm1TdWtudjBwNDVqaUNwVDNkck1ZbE1qMUlFZUJDS0RySVh6VFNsZHBERl9qSEZGZTNfTHNKZlpkZmh2eU9FUnZmcFJHWHQ3aGVweVBjbVJ5SlBYMGhoaDQzY0hvYmg3aU5qWktvZ3A2cXBSOUh0aURUS09FVURVNmM5SjBiQUtJUjV6eVV2b0Rxdkc0WEZPNGs?oc=5",
+   "publisher": "Quiver Quantitative",
+   "published": "2026-12-31T15:53:00+00:00",
+   "category": "loi",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d6f77bb89b79fbf9": {
+   "title": "Meta AI Layoff Lawsuit: Judge Won’t Reinstate 25 Workers in Dec 30 Ruling",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObHBaZ3Q0WUNhZ1NwQ2FpM0habV9QQ3RlWS1EbkpDSEpwaW05ZXFlZEpzZExBYlJycnpTQUwtaFFKcmNtcjVMbVYzTkFReDV2UHdKM2EwQnk5YTRuQnUzd2VHdk9GMmR2Qk5TRmV2Z2syWlRWSmhFenVYUDNEeFU2NXdBNzhHNnl1bXhkVDlDS1piMnFzNHdzY1BkdWtCQQ?oc=5",
+   "publisher": "www.mcgoo.com.au",
+   "published": "2026-12-31T21:55:06+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "e8fcf500a137be4e": {
+   "title": "Why Is Anthropic (NASDAQ:ANT) Stock Falling Today? Claude Privacy Lawsuit and 303 Million Share Unlock in Focus",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82UHFYVHpyNTMzTVBvcjJHbnFOUGQyMWNGS01zWHkyclJZTnJmWGdJaHhDbExaNGJsMEtDekxlSXZIelhCakgyZ1pfQWc4RmQwRXcwc3g4SEtlUDc5OVlocEJwTmxMQXpyQlZvUXZ4ZXFYcXRVOGkyRjUxcw?oc=5",
+   "publisher": "Stocks Down Under",
+   "published": "2026-12-31T16:34:28+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "2acfe0844436e316": {
+   "title": "Anthropic Class Action Lawsuit Over Hidden Claude Desktop Device Check",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWXM4dXZSaGVONFRuSjY5WUdDNU1sTjc1RnNtS0FxZmtDMk03dU5PcFZIcHI0c0dsNTJKYkh0ZjB3eU9TNkJqY3RoLXVvcVlTcFFuNjdEbXA5MWtwYTJkNktDNjNLc0FfdU1ZSVI5cWJKbTZxclNRZmdMblJ4U0ZBYzFhbE5uR3E0M0ROTTJPSjM1SnZSYTZTMHdILU02QVliQkZuRXZCU3VwXzdQTFpabWhJdUJCM09IZEFpa1VQYw?oc=5",
+   "publisher": "ClashReport",
+   "published": "2026-12-31T12:04:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "8270ffa0d3eaf86a": {
+   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "publisher": "BleepingComputer",
+   "published": "2026-12-31T16:14:11+00:00",
+   "category": "cyber",
+   "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d00067abeba31e51": {
+   "title": "Your Quote-to-Cash System Is the Worst Place to Learn Agentic AI Security",
+   "link": "https://www.darkreading.com/cybersecurity-operations/quote-to-cash-system-worst-place-learn-agentic-ai-security",
+   "publisher": "Dark Reading",
+   "published": "2026-12-31T14:30:54+00:00",
+   "category": "cyber",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "11193879d5025729": {
+   "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+   "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "publisher": "BleepingComputer",
+   "published": "2026-12-31T20:56:54+00:00",
+   "category": "cyber",
+   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "888326b900ea602f": {
+   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "link": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "publisher": "The Hacker News",
+   "published": "2027-01-01T02:03:26+00:00",
+   "category": "cyber",
+   "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "4c776a5dbc16bd6a": {
+   "title": "Terray Announces $157M Oversubscribed Series C Financing to Advance Agentic AI-Empowered Small Molecule Drug Discovery",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQN1FOUDVFNUw5SVRWbFB1Vm9rcGpBcUVTMlFOa0lQVURZWmlHYUVaSTdxREFMVXlwU0RiSlhwNGF4ZjhHdG1LSXBTeDd4TUszNW0zN2xueHpUU2V6Ri1VeHdqajRheFRXZzlTR1dLZGpNc2MzWUJBazBZNV9aUE5wb2lsb182QzFHM05sVjc1bzNBODBod1BhTTFzTXZMUHFpUTQxbzh3OVlDa21IWHV4bW9RY2tnWm9RX09Hc2xDbXE2dHFmSVEwZ3pfZFlkSXVTdTNkWHhkWldtU2oydFZYZkRoWkNlN1drcFdR?oc=5",
+   "publisher": "AI Insider",
+   "published": "2026-12-31T07:42:11+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "eb5fe23daf17b2b5": {
+   "title": "Microsoft AI Chief Predicts Major Rogue AI Incident, Medical Breakthroughs In 2027",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNRUhZY1F0Mjd5WHhMN0FMdDgyOGVpWHFYTlRlTWhsU0FLdUEwU2FpQW9SdnZCM0w3UTY2VXRSQ2VFTEJfUDF5Yndrd1Jtcmd2N2hTQnhXa2MzY1lqazFtaURiMmFkZHJ0bXpwV1Fxcm5qMEk4TVRwdlFYbHJEbUFtelNRSUM4WTRrUzltdHNmZGVhQXZzY1hlanBBN1JwTlQ2QUZWMWpRN25aektf?oc=5",
+   "publisher": "WE News English",
+   "published": "2026-12-31T04:15:49+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "76b84b81bf50de92": {
+   "title": "2027 : L’IA et la médecine personnalisée se développeront au service de la santé des femmes et des enfants.",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTDlLV09ubXZUWDk2ck5PMkxNM2VqYWZGT1VmeEt4ZjFPaG9kbFlkMXk3Ykhrb2thcGNWaGc3dXpWV2ZVWUZiQVRaM19MeTVtYWNEeURHV05JbkdXTVpaOG5TcGlrdV94RGZLaHl1eXZSZW84ZEg0Qjl4eVJnSldtejIwYmlMeFhYeHRtQTZuVjNEcU56LUE?oc=5",
+   "publisher": "Vietnam.vn",
+   "published": "2027-01-01T04:28:41+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d9657b78e36a3f5d": {
+   "title": "Cancer : évaluer la balance bénéfices-risques des traitements du cancer pour les patients âgés grâce à l'intelligence artificielle",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOdi1ZWUVJeDNOSHJUWWtkb29TekxIMlUwcGVCYVhmT3N2SkoyQ1RENUd2ZFkybGxxNlJlV0doNk1jQ2ZBSHRFeVI5UmFxM3E0dlF2NGhMaGtnZWNzVTN0TDA3aVBqZUt5MmpkNGVoTG53QTJNNG9kaXpXdVFKdTF5ekFlZWhaV2V6TkQ1NnJqU0Q3N3pMa1dPOWlTUXBpUHg4RV9SNFVSSzZvREM0bzhueVFJOUw2TzBYUUU0Q041aWJTTS1ERWg3THlWOXBUamNFcHRFZGZZZGpmNm1XbklRR203SzJZRktIY1RRUE14QlI?oc=5",
+   "publisher": "Fondation pour la Recherche Médicale (FRM)",
+   "published": "2026-12-31T15:05:59+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "0d69908df2ebc3a6": {
+   "title": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
+   "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
+   "publisher": "AWS (machine learning)",
+   "published": "2026-12-31T15:38:20+00:00",
+   "category": "officiel",
+   "summary": "Samsung Account's SRE team runs a multiagent AIOps system on Amazon Bedrock AgentCore to help operate a service used by about 2.1 billion people. In this second post, see how the system is used day to day, how the team's work has shifted toward agentic engineering, and how they're preparing for greater operational autonomy.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "7a8c30dd81d880ab": {
+   "title": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
+   "link": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+   "publisher": "AWS (machine learning)",
+   "published": "2026-12-31T15:38:00+00:00",
+   "category": "officiel",
+   "summary": "The Samsung Account SRE team built an agentic AIOps system on Amazon Bedrock AgentCore to operate a service used by 2.1 billion people. Part 1 covers the multiagent architecture and the foundations for dependable operations: managed runtime, observability, evaluation, and guardrails, with humans in control of higher-risk changes.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "46ef7cd5c1333a8f": {
+   "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research",
+   "link": "https://latent.space/p/ainews-grok-5/",
+   "publisher": "Latent Space",
+   "published": "2027-01-01T02:03:22+00:00",
+   "category": "communaute",
+   "summary": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Would it still win if we dropped the four tasks Claude refused?",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "3c8da843a2a499da": {
+   "title": "Grok 5 and River-1-Base",
+   "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "publisher": "Simon Willison",
+   "published": "2026-12-31T23:33:36+00:00",
+   "category": "communaute",
+   "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmarks rank it highly: On real world SpaceX and Tesla engineering benchmarks, Grok 5 exceeds all…",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "787488f77b6ecc35": {
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "link": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-31T18:30:00+00:00",
+   "category": "actu",
+   "summary": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "852d3a92c5acc845": {
+   "title": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+   "link": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
+   "publisher": "AWS (machine learning)",
+   "published": "2026-12-31T17:56:15+00:00",
+   "category": "officiel",
+   "summary": "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space. AWS Transform recommends the right EBS volume type for each workload during a migration assessment and migrates it onto adaptive volumes.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "a1e8725328a24e73": {
+   "title": "AI is coming up with math that even experts find strange",
+   "link": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+   "publisher": "TechCrunch",
+   "published": "2026-12-31T19:27:58+00:00",
+   "category": "actu",
+   "summary": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "c6effd7a310eec97": {
+   "title": "2026’s biggest power play",
+   "link": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+   "publisher": "The Verge",
+   "published": "2026-12-31T12:00:00+00:00",
+   "category": "actu",
+   "summary": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion project. These plans were more […]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "c530fce9a48a9259": {
+   "title": "Quoting Ben Collins",
+   "link": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+   "publisher": "Simon Willison",
+   "published": "2027-01-01T01:39:12+00:00",
+   "category": "communaute",
+   "summary": "The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day. A lot of people assume people making stuff are constantly getting drowned in compliments. It's…",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "7e12399281ecf091": {
+   "title": "unkernel",
+   "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "publisher": "Simon Willison",
+   "published": "2026-12-31T23:47:39+00:00",
+   "category": "communaute",
+   "summary": "unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that project emulates an entire computer where unkernel offers a smaller and faster mechanism where syscalls are…",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "b0884786322469a2": {
+   "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+   "link": "https://latent.space/p/2026-recap/",
+   "publisher": "Latent Space",
+   "published": "2026-12-31T21:37:40+00:00",
+   "category": "communaute",
+   "summary": "I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it. Was that luck? Gergely Orosz (@GergelyOrosz) (",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "a38234f0a9359eb1": {
+   "title": "NSA names the crypto algos AI has weakened, ruins NYE plans everywhere",
+   "link": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764",
+   "publisher": "The Register (sécurité)",
+   "published": "2026-12-31T17:17:01+00:00",
+   "category": "cyber",
+   "summary": "Sorry, security teams: You've got a lot of work to do",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "906af0ccad1a2d49": {
+   "title": "AI-powered approach could unlock more powerful magnets for fusion energy",
+   "link": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+   "publisher": "MIT News (IA)",
+   "published": "2026-12-31T16:00:00+00:00",
+   "category": "actu",
+   "summary": "MIT researchers developed a way to simulate the effect of microstructural defects in the superconducting magnets that enable smaller fusion reactors.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "0f61609e4849fc30": {
+   "title": "Why demand for code is infinite: How AI creates more developer jobs",
+   "link": "https://stackoverflow.blog/2026/12/31/why-demand-for-code-is-infinite-how-ai-creates-more-developer-jobs/",
+   "publisher": "Stack Overflow (blog)",
+   "published": "2026-12-31T15:00:00+00:00",
+   "category": "sondage",
+   "summary": "Not only is there a future for software development, but we’re on the cusp of enormous demand for code developed by humans.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "48e72d6236434646": {
+   "title": "The Good News: Cybersecurity's Bright Spots in 2026",
+   "link": "https://www.darkreading.com/cybersecurity-operations/good-news-cybersecurity-bright-spots-2026",
+   "publisher": "Dark Reading",
+   "published": "2026-12-31T14:00:00+00:00",
+   "category": "cyber",
+   "summary": "Industry leaders highlight AI-driven patching gains, communitywide collaboration, and a heightened public security conversation as silver linings in a rocky year.",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "9d70af910dd7192a": {
+   "title": "FrostWire lance fw, un client BitTorrent pensé pour les agents IA",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPaVRvb3R6MUQtVFJSaFItSVkteG5nQm1LUGEwTWxGUTBoZ0MyWkFzZ3dqNVZadUQ0RHl5TEpLbS1CV21fQ1FseWZpTHhra1VScVVTdUNYVHo0c3gyb0o2U2NNcXVmQjRzbUVROTFtLWFxc1NzSFpfaDVjTTltZXRQeUtoVlJNRFYyQ3VPSVlfYWlPUQ?oc=5",
+   "publisher": "Pasquale Pillitteri",
+   "published": "2026-12-31T16:33:01+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "0953bd16ad01f435": {
+   "title": "Noise unveils agentic AI smartwatch ahead of CES 2027",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQVU93M19uajE2dFU2WDN4MkJZd1ZtUklwN0pHWnkzNkc4SXNXNDQyaGxGMG8zSkl5aFNHdnVPVWxXWlhiVWhLT2NUVk44T292YTlZWktkb0pHUm82djZVZlhfUlE3YlREbmU3V19xWDZVWnJyUmhYNXRvc01YVTNRUjM2MHZ2aVBOUHV5V0J4NkQ?oc=5",
+   "publisher": "Indian Television Dot Com",
+   "published": "2026-12-31T05:30:52+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "1f2c05957c9b973b": {
+   "title": "Anthropic CTO Apologizes for Claude Privacy Lapses and Launches Audits",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZEFqbmZlUHZXUG9pdTJoREJqWGY0WDJEdTgzRWMtQkZBWmE1bG9KNWV5VzBVWVQ1cnc0N1EySm5xdXZya19LZTV3SlRrWWQ5bEY0TUhReVhSTmJCZTROWFlpU1ZuVWgyT1FNUVBlaHZMdGU0Z29qVGVaRHVCR3FyQThPd0I1NDZGdW5BZkJUM2d0RUJtSWVB?oc=5",
+   "publisher": "Unite.AI",
+   "published": "2027-01-01T03:39:07+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "3580575434ba924d": {
+   "title": "META Stock Rises After Muse AI Launch, But Oppenheimer Says It’s No ‘Game Changer’",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMEJuWElIOW1BSlVyVlBIbXVfdTFUajlWR01DM0RGSmVkNjZHbHA5d2xLbWg2R2NWY013NGVXbFRNNVpCVW0xZ1JxREJaU2RhN1FCNnluWEsyRFZwelJ0U2wzQ0twbndtWTdyNHYtOC1RWjd1cE9kS25FWklNQ2FEZVE0ejFiYmJaZ3RhQV9YOWVZdl8tVFVWVElIc3I5VzN2SGljNUlkV1ExWU5kb3J1XzdseF9MeG1nWkdTM2s0TmFGdHVtOXB6TVppcjh5ZE5RMVg0b3ZHTjdRQQ?oc=5",
+   "publisher": "Stocktwits",
+   "published": "2026-12-31T19:27:24+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "5ccae64757952c80": {
+   "title": "Anthropic déploie dix fois plus d’agents IA que de collaborateurs humains",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMmpieDBGaXNVU2Jyb1BFc01DOUQtTURQei1RbGx0WW1LU19ucjM1MU1vakhlcFl2N3o4VEN1ZUpHRkpvdnQ2ZmFDSlY0YklPLXI3Ynhwa3JXQ25iUm9LblVKOFdfenJVTFJvSUlidVROUmlUWU9CQm5BdFpuVEJsUE5oa3pDMDVyNmFCWExKbm5FVnBXdE9hM0VTV1JtNEtiN2FlbUs2NVAyeWVUNzV2eEI4R3c0Ylp5UC1Tc2dFZEM?oc=5",
+   "publisher": "www.netcost-security.fr",
+   "published": "2026-12-31T16:55:20+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "47fb6da544a5e76b": {
+   "title": "Agents IA en production : les trois grandes erreurs à éviter, selon OpenAI",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSjhlSkVBZmRReUp2cXNDbnhleHVXTzlSaHpLRWU4aXdvZVQ3V2xuZ3VtcW5hZ0h1ZWhiY3NCYUlFSndyd1pDR19NX25RTXh1a1VPNFYySERhbGVFUU1kZGc0d05UNlJYSlUzUHprR1Q2enBad2ZfUzNzbzV3dWp3SjltbkxOSWROQWFoZmRxSWhwRUZMdC15dnI0NW9ScU02V0x5UQ?oc=5",
+   "publisher": "Le Mag IT",
+   "published": "2026-12-31T16:40:35+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "e7b04293868b9232": {
+   "title": "Anthropic stock sinks as CEO prioritizes security and Musk releases Grok 5 beta",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5",
+   "publisher": "Yahoo Finance",
+   "published": "2026-12-31T15:51:17+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "3aa80f39beb63b97": {
+   "title": "Anthropic Soared to Close 2026. Can It Continue in 2027?",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcFFVUDlWSGY1ckpMck4tYVh1TTJPdUpvZnlVaFFza08xTGl5bDBrbWtCRGM0ckFON0VRSGt2b3hjS2NmTjg5dU9xN0hYWVl0NGpiWTJrSUpwR3lSOVBxMTFkSFhfOWt6Z1ZYN3RuWGhGRlBoOW9VZ09aazR6NlZhUHk1XzBpRklxS3BDUzZXSnVzYnFjVmJDakI1TVZ1Zw?oc=5",
+   "publisher": "The Motley Fool",
+   "published": "2026-12-31T15:15:02+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "b5ddf3636a25b481": {
+   "title": "Meta bets on Muse to bring AI agents into everyday shopping",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQc2dfU3Utb0kyWTA2cUJMOWtMSjFXMHJCZmN3VlJZWTdYVGJpQlQ2UHdCR1NEd2ZmZEJqQmJ1RW9RemVQeERvQ2FqQUJ3aUJObDFuSHE2NUY1VndLV1hZbDlXUWljbFZ3cS1GekMxUlRpZzhGQmtpNzZfbFc5bEJPS29CcXFtUQ?oc=5",
+   "publisher": "PRESS Insider",
+   "published": "2026-12-31T14:30:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  }
+ }
+}

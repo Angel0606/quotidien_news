@@ -1,0 +1,292 @@
+{
+ "kind": "themes",
+ "key": "2027-01-01",
+ "generated_at": "2027-01-01T07:30:30+00:00",
+ "model": "gemini-3.5-flash",
+ "content": {
+  "loi": [
+   {
+    "etiquette": "Projet de loi · États-Unis",
+    "titre": "Proposition de loi aux États-Unis sur l'IA dans la médecine",
+    "articles": [
+     "38edab6a01a5fd87"
+    ],
+    "resume": "Le sénateur américain John R. Curtis a introduit le projet de loi S. 6062 intitulé « Doctors Not AI Act ». Cette proposition vise à encadrer l'usage de l'intelligence artificielle dans le secteur médical.",
+    "retenir": "Il faudra suivre le parcours législatif de ce texte pour voir s'il imposera des restrictions strictes aux assistants médicaux basés sur l'IA."
+   },
+   {
+    "etiquette": "Procès · États-Unis",
+    "titre": "Refus de réintégrer les salariés licenciés chez Meta",
+    "articles": [
+     "d6f77bb89b79fbf9"
+    ],
+    "resume": "Un juge américain a refusé de ordonner la réintégration de 25 employés de Meta licenciés. Cette décision s'inscrit dans le cadre d'une action en justice liée aux restructurations de l'entreprise autour de l'IA.",
+    "retenir": "Le jugement confirme le refus de la justice d'intervenir en urgence pour suspendre ces licenciements."
+   },
+   {
+    "etiquette": "Procès · États-Unis",
+    "titre": "Recours collectif contre Anthropic concernant Claude",
+    "articles": [
+     "2acfe0844436e316",
+     "e8fcf500a137be4e"
+    ],
+    "resume": "Anthropic fait face à un recours collectif en justice concernant une vérification masquée des appareils par Claude Desktop. Le dossier porte sur des problématiques de respect de la vie privée des utilisateurs.",
+    "retenir": "L'issue de cette action pourrait forcer Anthropic à clarifier la manière dont ses applications inspectent le matériel des utilisateurs."
+   },
+   {
+    "etiquette": "Projet de loi · États-Unis",
+    "titre": "Soutien d'Anthropic à une régulation sur la sécurité des supercalculateurs",
+    "articles": [
+     "91978e6583a460ab"
+    ],
+    "resume": "Le dirigeant d'Anthropic soutient un projet de loi visant à lier la puissance de calcul dédiée à la recherche en IA à des exigences de sécurité. L'entreprise confirme également avoir été visée par des cyberattaques.",
+    "retenir": "Les grands acteurs de l'IA commencent à appuyer des règles encadrant directement les infrastructures de calcul."
+   }
+  ],
+  "cyber": [
+   {
+    "etiquette": "Protection",
+    "titre": "L'État de Virginie déclare l'état d'urgence cyber",
+    "articles": [
+     "11193879d5025729"
+    ],
+    "resume": "La gouverneure de Virginie a déclaré l'état d'urgence suite à la multiplication des cyberattaques ciblant les agences gouvernementales. Ces attaques sont alimentées et amplifiées par l'utilisation d'outils d'IA.",
+    "retenir": "L'usage de l'IA par les cybercriminels pousse désormais des administrations à déclencher des procédures d'urgence d'État."
+   },
+   {
+    "etiquette": "Arnaque",
+    "titre": "Attaques autonomes et rançongiciels gérés par IA",
+    "articles": [
+     "888326b900ea602f",
+     "4370c708615bc4e1",
+     "fc5254121ab16ff2"
+    ],
+    "resume": "Des cyberattaquants confient désormais la totalité des intrusions à des agents IA autonomes. Ces systèmes exécutent des attaques, testent des failles, s'adaptent et relancent des opérations sans intervention humaine continue.",
+    "retenir": "La rapidité et l'autonomie des attaques par agents réduisent considérablement le temps de réaction des équipes de défense."
+   },
+   {
+    "etiquette": "Protection",
+    "titre": "L'IA affaiblit plusieurs algorithmes de cryptographie",
+    "articles": [
+     "a38234f0a9359eb1"
+    ],
+    "resume": "La NSA a identifié plusieurs algorithmes cryptographiques dont la sécurité se trouve fragilisée par les avancées de l'IA. Les responsables de la sécurité informatique doivent mettre à jour leurs standards d'urgence.",
+    "retenir": "Certains systèmes de chiffrement actuels doivent être remplacés plus rapidement que prévu pour résister aux capacités de l'IA."
+   },
+   {
+    "etiquette": "Faille exploitée",
+    "titre": "Intrusion malveillante dans la bibliothèque AdalFlow",
+    "articles": [
+     "9b7b9b9f1b1d426c"
+    ],
+    "resume": "Neuf versions malveillantes de la bibliothèque Python AdalFlow ont été publiées sur PyPI pour dérober des identifiants. Le programme malveillant a la capacité de persister même après la désinstallation du paquet.",
+    "retenir": "Les développeurs d'applications IA doivent vérifier leurs dépendances pour éviter d'intégrer des paquets piégés."
+   }
+  ],
+  "bio": [
+   {
+    "etiquette": "Médicament",
+    "titre": "Levée de fonds de 157 millions de dollars pour Terray",
+    "articles": [
+     "4c776a5dbc16bd6a"
+    ],
+    "resume": "La société Terray a bouclé une levée de fonds en Série C de 157 millions de dollars. Ces financements serviront à faire progresser sa plateforme d'agents IA dédiée à la découverte de petites molécules médicamenteuses.",
+    "retenir": "Les investissements massifs se confirment pour l'utilisation des agents IA dans la recherche de nouveaux traitements."
+   },
+   {
+    "etiquette": "Étude",
+    "titre": "L'IA pour évaluer la balance bénéfice-risque chez les seniors",
+    "articles": [
+     "d9657b78e36a3f5d"
+    ],
+    "resume": "Des travaux reposent sur l'IA pour évaluer la balance bénéfice-risque des traitements contre le cancer chez les patients âgés. L'objectif est d'adapter précisément les prescriptions à cette population vulnérable.",
+    "retenir": "Cette approche pourrait aider les oncologues à personnaliser les doses et éviter des traitements trop lourds pour les seniors."
+   },
+   {
+    "etiquette": "Hôpitaux",
+    "titre": "Des lunettes connectées à l'IA pour mesurer la paralysie faciale",
+    "articles": [
+     "e5a654f4ebce4831"
+    ],
+    "resume": "Des chercheurs expérimentent des lunettes intelligentes intégrant des algorithmes d'IA pour analyser la paralysie faciale. Le dispositif permet de mesurer plus objectivement les mouvements du visage lors des examens.",
+    "retenir": "Cet outil pourrait faciliter le suivi clinique et la rééducation des patients atteints de troubles moteurs faciaux."
+   },
+   {
+    "etiquette": "Étude",
+    "titre": "Présentation d'outils d'IA pour la santé et la formation à la KSAU-HS",
+    "articles": [
+     "e3087627a4ff6861"
+    ],
+    "resume": "L'université KSAU-HS a dévoilé plusieurs applications concrètes d'intelligence artificielle. Ces technologies sont destinées à améliorer l'enseignement médical et l'organisation des soins de santé.",
+    "retenir": "L'intégration de l'IA se généralise dans le cursus et les infrastructures des universités médicales."
+   }
+  ]
+ },
+ "articles": {
+  "38edab6a01a5fd87": {
+   "title": "Senator John R. Curtis introduces S. 6062: Doctors Not AI Act",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWnZ1Tm1TdWtudjBwNDVqaUNwVDNkck1ZbE1qMUlFZUJDS0RySVh6VFNsZHBERl9qSEZGZTNfTHNKZlpkZmh2eU9FUnZmcFJHWHQ3aGVweVBjbVJ5SlBYMGhoaDQzY0hvYmg3aU5qWktvZ3A2cXBSOUh0aURUS09FVURVNmM5SjBiQUtJUjV6eVV2b0Rxdkc0WEZPNGs?oc=5",
+   "publisher": "Quiver Quantitative",
+   "published": "2026-12-31T15:53:00+00:00",
+   "category": "loi",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d6f77bb89b79fbf9": {
+   "title": "Meta AI Layoff Lawsuit: Judge Won’t Reinstate 25 Workers in Dec 30 Ruling",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxObHBaZ3Q0WUNhZ1NwQ2FpM0habV9QQ3RlWS1EbkpDSEpwaW05ZXFlZEpzZExBYlJycnpTQUwtaFFKcmNtcjVMbVYzTkFReDV2UHdKM2EwQnk5YTRuQnUzd2VHdk9GMmR2Qk5TRmV2Z2syWlRWSmhFenVYUDNEeFU2NXdBNzhHNnl1bXhkVDlDS1piMnFzNHdzY1BkdWtCQQ?oc=5",
+   "publisher": "www.mcgoo.com.au",
+   "published": "2026-12-31T21:55:06+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "e8fcf500a137be4e": {
+   "title": "Why Is Anthropic (NASDAQ:ANT) Stock Falling Today? Claude Privacy Lawsuit and 303 Million Share Unlock in Focus",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82UHFYVHpyNTMzTVBvcjJHbnFOUGQyMWNGS01zWHkyclJZTnJmWGdJaHhDbExaNGJsMEtDekxlSXZIelhCakgyZ1pfQWc4RmQwRXcwc3g4SEtlUDc5OVlocEJwTmxMQXpyQlZvUXZ4ZXFYcXRVOGkyRjUxcw?oc=5",
+   "publisher": "Stocks Down Under",
+   "published": "2026-12-31T16:34:28+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "2acfe0844436e316": {
+   "title": "Anthropic Class Action Lawsuit Over Hidden Claude Desktop Device Check",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQWXM4dXZSaGVONFRuSjY5WUdDNU1sTjc1RnNtS0FxZmtDMk03dU5PcFZIcHI0c0dsNTJKYkh0ZjB3eU9TNkJqY3RoLXVvcVlTcFFuNjdEbXA5MWtwYTJkNktDNjNLc0FfdU1ZSVI5cWJKbTZxclNRZmdMblJ4U0ZBYzFhbE5uR3E0M0ROTTJPSjM1SnZSYTZTMHdILU02QVliQkZuRXZCU3VwXzdQTFpabWhJdUJCM09IZEFpa1VQYw?oc=5",
+   "publisher": "ClashReport",
+   "published": "2026-12-31T12:04:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "91978e6583a460ab": {
+   "title": "Anthropic confirms it was a target too; CEO backs law tying AI research computing to security",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZVBzQldBZUp4eDJieUgxNUVVbFg4MlVfUmdQVGVfRlFsTUVrX1BfZU5vRUh5LUZLSTQ2Sk1LaDRiZDRhbGlPOUQzTUI1bTZCVEtBb0hLV29UV24tSGRtZzRuYS1JR1J2YnZBSlI5alp5ZnROUndCQnBwTmFHSXI1d1prZUU0Y2pqdnh3?oc=5",
+   "publisher": "CASRAI",
+   "published": "2026-12-31T01:08:32+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "11193879d5025729": {
+   "title": "Virginia declares state of emergency over escalating AI cyberattacks",
+   "link": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/",
+   "publisher": "BleepingComputer",
+   "published": "2026-12-31T20:56:54+00:00",
+   "category": "cyber",
+   "summary": "Virginia Governor Abigail Spanberger declared a state of emergency on Thursday in response to escalating cyber threats and ongoing cyberattacks targeting state agencies, fueled by artificial intelligence. [...]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "888326b900ea602f": {
+   "title": "ThreatsDay: FBI Data Breach, Record OpenSSH Fixes, AI-Run Ransomware and 17 More Stories",
+   "link": "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html",
+   "publisher": "The Hacker News",
+   "published": "2027-01-01T02:03:26+00:00",
+   "category": "cyber",
+   "summary": "Some of the software showing up in this week's crime reports is stuff you'd happily pay for. Remote support tools, for one. The people using them to break into networks have little reason to build their own. Even an upgrade meant to make digital wallets safer has ended up costing users millions. AI is making things messier in both directions. Researchers are finding bugs faster, criminals are",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "a38234f0a9359eb1": {
+   "title": "NSA names the crypto algos AI has weakened, ruins NYE plans everywhere",
+   "link": "https://www.theregister.com/security/2026/12/31/nsa-names-the-crypto-algos-ai-has-weakened-ruins-nye-plans-everywhere/5318764",
+   "publisher": "The Register (sécurité)",
+   "published": "2026-12-31T17:17:01+00:00",
+   "category": "cyber",
+   "summary": "Sorry, security teams: You've got a lot of work to do",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "4370c708615bc4e1": {
+   "title": "A Defensive Framework to Mitigate Agentic Attacks",
+   "link": "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html",
+   "publisher": "The Hacker News",
+   "published": "2026-12-29T12:15:11+00:00",
+   "category": "cyber",
+   "summary": "The intrusion attack no longer needs a person Attackers now hand the whole intrusion to software. Agentic offensive frameworks give AI agents a goal and a set of ordinary hacking tools. The agents scan, try, read the result and try again, day and night, with a planner assigning each one its next job. To understand the agentic attacks, imagine an orchestra of Agents each with their expertise and",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "9b7b9b9f1b1d426c": {
+   "title": "Hackers Backdoor 9 AdalFlow Releases on PyPI With Stealer That Can Survive Uninstallation",
+   "link": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+   "publisher": "The Hacker News",
+   "published": "2026-12-28T16:09:24+00:00",
+   "category": "cyber",
+   "summary": "Unknown threat actors managed to push nine malicious versions of a Python library named adalflow over a span of two hours to push a credential stealer, according to findings from StepSecurity. The incident, which took place on December 24, 2026, involved backdoored versions 1.1.5 to 1.1.13 that run a credential stealer targeting artificial intelligence (AI) API keys, cloud credentials, SSH",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "fc5254121ab16ff2": {
+   "title": "What Happens When Security Teams Give AI a Goal Instead of a Task",
+   "link": "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html",
+   "publisher": "The Hacker News",
+   "published": "2026-12-29T03:18:00+00:00",
+   "category": "cyber",
+   "summary": "At 2 a.m., an attacker points AI at a target and lets the campaign run itself. It finds an exposed VPN gateway, tries an exploit, fails, automatically rewrites it, and tries again. Twenty minutes later it's inside, and nobody on the attacking side has touched a keyboard. Defenders have AI too, mostly as agents that take one task at a time: summarize an advisory, write a detection, hunt a hash",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "4c776a5dbc16bd6a": {
+   "title": "Terray Announces $157M Oversubscribed Series C Financing to Advance Agentic AI-Empowered Small Molecule Drug Discovery",
+   "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQN1FOUDVFNUw5SVRWbFB1Vm9rcGpBcUVTMlFOa0lQVURZWmlHYUVaSTdxREFMVXlwU0RiSlhwNGF4ZjhHdG1LSXBTeDd4TUszNW0zN2xueHpUU2V6Ri1VeHdqajRheFRXZzlTR1dLZGpNc2MzWUJBazBZNV9aUE5wb2lsb182QzFHM05sVjc1bzNBODBod1BhTTFzTXZMUHFpUTQxbzh3OVlDa21IWHV4bW9RY2tnWm9RX09Hc2xDbXE2dHFmSVEwZ3pfZFlkSXVTdTNkWHhkWldtU2oydFZYZkRoWkNlN1drcFdR?oc=5",
+   "publisher": "AI Insider",
+   "published": "2026-12-31T07:42:11+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "d9657b78e36a3f5d": {
+   "title": "Cancer : évaluer la balance bénéfices-risques des traitements du cancer pour les patients âgés grâce à l'intelligence artificielle",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOdi1ZWUVJeDNOSHJUWWtkb29TekxIMlUwcGVCYVhmT3N2SkoyQ1RENUd2ZFkybGxxNlJlV0doNk1jQ2ZBSHRFeVI5UmFxM3E0dlF2NGhMaGtnZWNzVTN0TDA3aVBqZUt5MmpkNGVoTG53QTJNNG9kaXpXdVFKdTF5ekFlZWhaV2V6TkQ1NnJqU0Q3N3pMa1dPOWlTUXBpUHg4RV9SNFVSSzZvREM0bzhueVFJOUw2TzBYUUU0Q041aWJTTS1ERWg3THlWOXBUamNFcHRFZGZZZGpmNm1XbklRR203SzJZRktIY1RRUE14QlI?oc=5",
+   "publisher": "Fondation pour la Recherche Médicale (FRM)",
+   "published": "2026-12-31T15:05:59+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "e5a654f4ebce4831": {
+   "title": "Des chercheurs testent des lunettes connectées avec IA pour évaluer la paralysie faciale",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQcUhzSjZRZXZUNW1oTEkyOHcwNkdyVG9pZkliUjNlM05PZlREbDlqOGdpMVd3UjRwdjhqMVJ2WGZFcGgzeGphS1ZIRDZudTB6UUJyal96bDBBajJrd3BrSDBSMjZrUGNtYXFxUmIzVUFpNXVkdkNIQzFLWHdpdnhmelpmaUNlZ0RaOXdQYVVXLXhGVkprbmhLTDRlYmo5QkFlS2hjaWJ3?oc=5",
+   "publisher": "Clubic.com",
+   "published": "2026-12-31T15:00:00+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "e3087627a4ff6861": {
+   "title": "La KSAU-HS présente des applications d’intelligence artificielle pour l’enseignement et les soins de santé",
+   "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9uX19yNVFxUEp2WDRZQkZXeTNVMUl1bUh1WDN5Rk9qc0tXempRa1ZXWjFpSFlzNWpDQldUSURCeFJLcmMwRUVLM2pB?oc=5",
+   "publisher": "وكالة الأنباء السعودية",
+   "published": "2026-12-30T18:14:59+00:00",
+   "category": "bio",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  }
+ }
+}
