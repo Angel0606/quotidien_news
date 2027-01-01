@@ -8,11 +8,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from . import digest, memoire
+from . import affaires, digest, memoire
 from . import store as store_mod
 from .llm import LLM, LLMError
 
-THEMES = {"loi": "lois et régulation de l'IA", "cyber": "cybersécurité et IA", "bio": "santé, biologie et recherche avec l'IA"}
+THEMES = {"loi": "lois et régulation de l'IA", "cyber": "cybersécurité, vie privée et IA", "bio": "santé, biologie et recherche avec l'IA"}
 DAYS = 7
 PER_THEME = 14  # articles transmis à l'IA par thème
 MAX_TOPICS = 4  # sujets affichés par thème, le premier étant développé
@@ -35,9 +35,10 @@ FORMAT = """Format de réponse (JSON) :
 Consignes :
 - Pour chaque thème : 4 sujets différents, du plus important au moins important. Moins s'il n'y a pas assez d'articles sérieux, et une liste vide si aucun ne l'est. Regroupe les articles qui parlent de la même chose.
 - Le premier sujet est mis en avant : choisis-le de préférence parmi les articles marqués "recent", et pas parmi les sujets déjà traités.
+- "affaire_suivie_par" : nombre de médias qui en parlent, signe d'un sujet important. Ne mélange pas deux affaires différentes visant la même entreprise.
 - Écarte la publicité, la bourse, les articles hors sujet et ceux où l'IA est secondaire.
 - "loi" : lois, règlements, procès et décisions d'autorités sur l'IA. L'étiquette donne le stade et le pays ou la région : « Projet de loi · Chine », « En vigueur · UE », « Procès · États-Unis ». N'écris jamais qu'un texte est voté ou en vigueur si l'article ne le dit pas.
-- "cyber" : attaques, failles et protections liées à l'IA. Étiquette : « Piratage », « Faille exploitée », « Arnaque », « Protection »…
+- "cyber" : attaques, failles, protections et atteintes à la vie privée liées à l'IA. Étiquette : « Piratage », « Vie privée », « Faille exploitée », « Arnaque », « Protection »…
 - "bio" : santé, biologie, puis autres sciences. Étiquette : « Étude », « Essai clinique », « Médicament », « Hôpitaux »… Précise si le résultat est préliminaire quand l'article le dit. Une étude sur les défauts des agents n'est pas un sujet de santé."""
 
 
@@ -49,7 +50,13 @@ def _pool(data: dict[str, Any], now: datetime, theme: str, used: set[str]) -> li
         if a.get("theme") == theme and a["id"] not in used and not a.get("stale") and datetime.fromisoformat(a["published"]) >= since
     ]
     fresh = [a for a in found if datetime.fromisoformat(a["published"]) >= now - timedelta(hours=36)]
-    chosen = {a["id"]: a for a in store_mod.ranked(fresh, 3)[: PER_THEME // 2] + store_mod.ranked(found, 4)}
+    # Une affaire se mesure sur tous les articles : ses titres n'ont pas tous un mot du thème.
+    recent = [a for a in data["articles"].values() if datetime.fromisoformat(a["published"]) >= now - timedelta(hours=36)]
+    fresh_ids = {a["id"] for a in fresh}
+    stories = [a for a in affaires.major(recent, per_story=4) if a["id"] in fresh_ids]
+    chosen = {a["id"]: a for a in stories[: PER_THEME // 2]}
+    for a in store_mod.ranked(fresh, 3)[: PER_THEME // 2] + store_mod.ranked(found, 4):
+        chosen.setdefault(a["id"], a)
     return list(chosen.values())[:PER_THEME]
 
 

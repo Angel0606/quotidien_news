@@ -212,10 +212,12 @@ ai_terms:
 # un mot figure dans son titre ; à défaut, dans celui de sa source spécialisée.
 themes:
   loi: [AI Act, regulation, regulations, regulator, regulators, law, laws, lawmakers, legislation, legislature, Congress, Senate, Parliament, draft bill, export control, export controls, court, lawsuit, sues, copyright, GDPR, loi, lois, projet de loi, Parlement, Sénat, règlement, réglementation, régulation, régulateur, RGPD, CNIL, tribunal, justice, "droit d'auteur", procès, interdiction, unfair terms]
-  cyber: [cyberattack, cyberattacks, cybersecurity, cyber, hack, hacks, hacked, hacker, hackers, breach, malware, ransomware, phishing, vulnerability, vulnerabilities, flaw, flaws, exploit, exploits, prompt injection, cyberattaque, cyberattaques, cybersécurité, piratage, pirate, pirates, faille, failles, rançongiciel, hameçonnage]
+  cyber: [cyberattack, cyberattacks, cybersecurity, cyber, hack, hacks, hacked, hacker, hackers, breach, malware, ransomware, phishing, vulnerability, vulnerabilities, flaw, flaws, exploit, exploits, prompt injection, cyberattaque, cyberattaques, cybersécurité, piratage, pirate, pirates, faille, failles, rançongiciel, hameçonnage,
+    # vie privée et données personnelles
+    privacy, spyware, personal data, user data, "users' data", data collection, data sharing, chat titles, conversation titles, vie privée, données personnelles, données des utilisateurs, collecte de données, confidentialité, logiciel espion]
   bio: [protein, proteins, drug, drugs, genomics, genome, gene, biology, biological, clinical, medicine, medical, health, healthcare, patients, disease, cancer, "Alzheimer's", molecule, molecules, molecular, protéine, protéines, médicament, médicaments, génome, biologie, clinique, médecine, médical, médicale, santé, maladie, maladies, molécules, chercheurs, scientists]
 # Expressions trompeuses, ignorées (« lets AI act on… » n'est pas l'AI Act).
-theme_exclude: [AI act on, AI act as, AI act for]
+theme_exclude: [privacy-first, AI act on, AI act as, AI act for]
 
 # Étiquettes affichées sur les articles.
 tags:

@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 from zoneinfo import ZoneInfo
 
+from . import affaires
 from . import store as store_mod
 from .llm import LLM, LLMError
 
@@ -138,11 +139,13 @@ def _payload(a: dict[str, Any]) -> dict[str, Any]:
         item["rubrique_conseillee"] = THEMES[a["theme"]]
     if a.get("also"):
         item["repris_par"] = len(a["also"])
+    if a.get("medias"):
+        item["affaire_suivie_par"] = f"{a['medias']} médias"
     return item
 
 
 def select(articles: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
-    """Lancements et sondages d'abord (c'est le cœur du site), puis le reste par importance."""
+    """Grandes affaires, lancements et sondages d'abord, puis le reste par importance."""
     articles = [a for a in articles if not a.get("stale")]  # « lancement » d'un agent sorti depuis longtemps
     launches = sorted((a for a in articles if a.get("launch")), key=lambda a: a.get("score", 0), reverse=True)
     surveys = [a for a in store_mod.ranked([a for a in articles if a.get("survey")], PER_SOURCE)]
@@ -150,7 +153,7 @@ def select(articles: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:
         a for theme in THEMES for a in store_mod.ranked([a for a in articles if a.get("theme") == theme], 2)[:PER_THEME]
     ]
     chosen: dict[str, dict[str, Any]] = {}
-    for a in launches[:12] + surveys[:6] + themed + store_mod.ranked(articles, PER_SOURCE):
+    for a in affaires.major(articles) + launches[:12] + surveys[:6] + themed + store_mod.ranked(articles, PER_SOURCE):
         if len(chosen) >= limit:
             break
         chosen.setdefault(a["id"], a)
@@ -198,7 +201,8 @@ DIGEST_FORMAT = """Format de réponse (JSON) :
 Consignes :
 - 4 à 6 éléments dans "aujourdhui".
 - 8 à 12 sujets au total. Regroupe dans un même sujet les articles qui parlent de la même chose.
-- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "lois" = lois, règlements, procès et décisions des autorités sur l'IA (précise le pays et si le texte est proposé, voté ou en vigueur) ; "securite" = cyberattaques, failles et dérives liées à l'IA ; "recherche" = santé et biologie d'abord (médicaments, protéines, diagnostic, génétique), puis les autres travaux scientifiques ; une étude sur les failles des agents va dans "securite" (précise si c'est une étude préliminaire ou testée sur des patients, si l'article le dit) ; "prompts" = conseils et méthodes pour mieux écrire ses prompts et mieux utiliser l'IA ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
+- Rubriques : "agents" = lancements et mises à jour d'agents (la plus importante, en premier) ; "choisir" = sondages, études, comparatifs, classements qui aident à choisir un agent ; "acteurs" = stratégie des grandes entreprises ; "lois" = lois, règlements, procès et décisions des autorités sur l'IA (précise le pays et si le texte est proposé, voté ou en vigueur) ; "securite" = cyberattaques, failles, atteintes à la vie privée et dérives liées à l'IA (vente, partage volontaire, erreur et vol de données sont des choses différentes : reprends le mot de l'article) ; "recherche" = santé et biologie d'abord (médicaments, protéines, diagnostic, génétique), puis les autres travaux scientifiques ; une étude sur les failles des agents va dans "securite" (précise si c'est une étude préliminaire ou testée sur des patients, si l'article le dit) ; "prompts" = conseils et méthodes pour mieux écrire ses prompts et mieux utiliser l'IA ; "bref" = le reste (dans "bref" : seulement "titre", "articles" et un "resume" d'une phrase).
+- "affaire_suivie_par" : beaucoup de médias en parlent. Traite les affaires les plus suivies qui concernent l'IA, même sans lancement d'agent, sauf la bourse et les sujets déjà traités sans fait nouveau. Ne mélange pas deux affaires différentes visant la même entreprise.
 - "points" : 2 à 4 points, sauf dans "bref". Mets au moins un sujet dans "lois", "securite" et "recherche" quand un article sérieux le permet. Omets les rubriques vides.
 - "a_surveiller" : 0 à 3 choses annoncées pour les jours ou semaines à venir, seulement si les articles en parlent."""
 
