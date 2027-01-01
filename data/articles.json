@@ -1,6 +1,131 @@
 {
  "version": 1,
  "articles": {
+  "a21b17fba21be3ed": {
+   "id": "a21b17fba21be3ed",
+   "title": "Greenfield Savings Bank Ties 35 Copilot Licenses to ROI | Deployed",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQSFpXVGM2bkxjSV9vSnJWNjZQdnh1ZWpuZ1k0ZjZwMzhfcGNNSTNSaHFuTGU5My1aWDM3dUVKTXNHaUpnUHV4ZkQ5OTBhR0lWOUc1emk2ZjJZZFJLZkdjRS11aFpfeVlheUx0WjZtUGQtSl9EbTdpdkUwLVdjZ1RETnhpeV9SRGVBWmhFWVU3MXN6UUdUR1pfclpBdW93X0tILUc2ZWV0ZVJ3dW5RckVfZk9ZNzVLTkhhVXFN?oc=5",
+   "summary": "",
+   "published": "2027-01-01T07:51:08+00:00",
+   "source": "Microsoft Copilot (Google News)",
+   "publisher": "AIM Media House",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "f21ca2148898ea19": {
+   "id": "f21ca2148898ea19",
+   "title": "China Stresses Safety, Vows to Counter Foreign Curbs in AI Bill",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNWFBscll1TzJqanVPRVdNTWE4ZkMtRHhRWFc2U0hUQ0d4R2tjcWo3NEthQm1xRmRyU0stNUtwY3R6TnBNeHlmTk40R3daUjdwWG03dENEZDlCWmQzOWZoQVZfRXgwTHkzUEFJWXVTTzFZUWtNbjNVeC1xR2dxaXhCZ2p5cDhjemFLVzRGVDdrRVVpMVdnYVJ4S29QZjl5akhBRk84SHNiOVNTWnZ5X1hJdGxYOXRkLVJn?oc=5",
+   "summary": "",
+   "published": "2027-01-01T07:47:00+00:00",
+   "source": "Lois sur l'IA (Google News)",
+   "publisher": "Bloomberg.com",
+   "category": "loi",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "sécurité"
+   ]
+  },
+  "efe26e4bf3b771dd": {
+   "id": "efe26e4bf3b771dd",
+   "title": "Anthropic and OpenAI sketch plans to share their wealth ahead of IPOs",
+   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNdjF6SkNRR05jTWxkcnpiVDZGV2dmRFAwcTVLTEcxaU9rY3ZidG9ibVMtYnFBMnJLcE9Yc2xYYlc2LXpGWTJHd2dtTElfbndMM00wOTFpMVdQTlNFbW5HQVVvU2M3NE9JMmdLeXY4UXUyOWJwZ1BLdUVlSVI5YW1yMlhFdVpDWHBBQTFOLXlEdkRGOTdWY0VTVk94VWowMTcxVHdVa29IWHJyQWk4ckpOVkRvdXpyTkxHblBHaFZ0VUgyLTdqZk5FR2g2emswelR0cFhVS0UwM1lmWEg5Qno5UlhCalFFLWhBRXJOVkluTENyNmRQd3ZtZ2FUS0dMSm01RXBXamZYb0s?oc=5",
+   "summary": "",
+   "published": "2027-01-01T07:33:56+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "Fast Company",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "cf396497821543a8": {
+   "id": "cf396497821543a8",
+   "title": "China drafts sweeping AI law with tough safety rules and penalties",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNRG5udEw5bl9sb19UR0t1dmxEOTBCX0JBOFBQWGJDcmNPaUZCblVNMHFwYmFpZEtzZTk5SUJDYy1pN05QNTdWQ1RQLTNuQURraHJkOTJFM1dTNTdaQWVEMHhNWnRPZ0VseC1RYUFpWjU3NDd0Yi1CSEZ1dnM1bUtpV3IySUZEbmxMYU5uZ1FXNFQ?oc=5",
+   "summary": "",
+   "published": "2027-01-01T07:31:00+00:00",
+   "source": "Lois sur l'IA (Google News)",
+   "publisher": "Latest news from Azerbaijan",
+   "category": "loi",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": "loi",
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "sécurité",
+    "loi"
+   ]
+  },
+  "f51bf04ca3913c64": {
+   "id": "f51bf04ca3913c64",
+   "title": "Anthropic Valuation Could More Than Double to $4.75 Trillion in 2027, Says SemiAnalysis: ‘Easy Prediction",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOWGFsZlpsd1Rja2JNQV9fVEdkWTBsN2VNa2RHNDJiZ1J5OEdTWXNDUUdMUmNsMmk3b1M4MVIwS2E0blkwb0o0bzVMRko5VlNPM0lROHFoVXQySnBPTHVsMHZzc0h3VW5vOHc5aDhKWGhoWTNaNjljRWtZd0tjUFIwdDF0TDhLUFcxRDJYSDZKVXhzZHF2RUlybzRRdU5CVkI0SEo2NUlSNnBzcGZCb3RycExtem05N0FjVTRDLW1pcWxveWFPZ1FrdFVoM1c3VkRZMWtnb3pCRl9MU29RRjgwdHpQZDl1a2tDdGc?oc=5",
+   "summary": "",
+   "published": "2027-01-01T07:30:06+00:00",
+   "source": "Anthropic (Google News)",
+   "publisher": "Benzinga",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "2de1d903268e5f9c": {
    "id": "2de1d903268e5f9c",
    "title": "Artificial Analysis Benchmark Puts Qwen First",
@@ -72,6 +197,32 @@
    "survey": false,
    "prompting": false,
    "tags": []
+  },
+  "2e0a1c24a87e783b": {
+   "id": "2e0a1c24a87e783b",
+   "title": "OpenClaw AI Agent on Windows: Local Memory, Model Switching and Security Risks",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVc4VXpOSUJIV2ZfYkxNcXVHZkNOMEdPNnlpNnlOSGdyOXIzNVQ2RTFVLXRCQURXd1cwNGEtelBIbjBuRE1XRHpleXJRYVJRUTBIU0F2OHliS0l3TmRQbm05cm5wZFg3Z2dOSXBRWHpyRG5Da2szZDNUYzlPRjJud1JYSjFqUXJ1cVpCWW1VbVpCREhEbDJCanRRWWNHTkhQOXNXaVVtbzhQMTR0QTJLemwwT1Y?oc=5",
+   "summary": "",
+   "published": "2027-01-01T06:52:05+00:00",
+   "source": "Microsoft Copilot (Google News)",
+   "publisher": "Windows Forum",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 3,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "sécurité"
+   ]
   },
   "4f5a7ceba8086150": {
    "id": "4f5a7ceba8086150",
@@ -195,6 +346,30 @@
    "prompting": false,
    "tags": []
   },
+  "81c673edb441150a": {
+   "id": "81c673edb441150a",
+   "title": "Publicis Tests Microsoft IQ Skills with Proprietary Data; AI Rollout ROI Undisclosed",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeFhvRFd1M1BwTERpTnZkcTZpMS1UVUZTTGtva093YWN2SDk4ZjZqNVFZRDUzQnkzTHlZOGVVN25uNWYyRWpfbl9rZHJ3ZzRNb0pBRTJNQ0VNaElMR2tqMFJFbGFrQzh3VW1qN25Md3BqUGhqTUEyY2RJaldzbkdlNlJnQnJiWjVlYnpUd0l6R1Y5Zk9jWUhBT0ptVTktQ1Fra1d1eUZvY2dNMzBJTW1QVkpxLXpWY3RQNWJCOHB3?oc=5",
+   "summary": "",
+   "published": "2027-01-01T06:13:54+00:00",
+   "source": "Microsoft Copilot (Google News)",
+   "publisher": "Windows Forum",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "184267bbd2c85509": {
    "id": "184267bbd2c85509",
    "title": "Designing Consistent AI Video Storyboards: A 3-Layer Prompt Architecture",
@@ -280,7 +455,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -289,7 +464,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "61aa730a121338db": {
    "id": "61aa730a121338db",
@@ -376,7 +553,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -385,7 +562,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "0240aba38a003ab0": {
    "id": "0240aba38a003ab0",
@@ -496,7 +675,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -505,7 +684,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "76b84b81bf50de92": {
    "id": "76b84b81bf50de92",
@@ -572,7 +753,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -581,7 +762,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "d8cdc73089c31576": {
    "id": "d8cdc73089c31576",
@@ -670,7 +853,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 5,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -679,7 +862,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "30aa650b1804808d": {
    "id": "30aa650b1804808d",
@@ -769,7 +954,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -778,7 +963,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "7b7081291759b97f": {
    "id": "7b7081291759b97f",
@@ -826,7 +1013,7 @@
    "first_seen": "2027-01-01T07:30:30+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -835,7 +1022,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "5d1fba857cfd2570": {
    "id": "5d1fba857cfd2570",
@@ -1197,8 +1386,13 @@
    "category": "prompting",
    "weight": 0,
    "first_seen": "2027-01-01T07:30:30+00:00",
-   "also": [],
-   "score": 3,
+   "also": [
+    {
+     "publisher": "Savannah Morning News",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxPZjJaQ3RWZ05RSkxQNXdzbUpyajIwRGwyZmY1MlNQb1ZjNXNNRTVobkl5MEtodWxscjRjak9sb2RNRmpVdDY3V1JPMVVTQ0h5b0hpTm9md3J2R01RRFU2REV5U1psUWpONWlXalItYllfSTJaLS1jeDd6bzhUdEZWS2RiTjRyMldOd1ViUVJoTk1CbDJVdDA5eElOZHcyd25mbXVncVNZTkVRb1JFZzc3VzVDbm1EalIxTkVlYUk2YUs1S3JVVDIwcmpmRUFuZzdUQmZYNmdWUXBmSi1WSlNxUWV6X2VrM1lEaFI1dXI3VDQ0d1U?oc=5"
+    }
+   ],
+   "score": 4,
    "theme": null,
    "launch": false,
    "new_agent": false,
@@ -1848,6 +2042,30 @@
    "prompting": false,
    "tags": []
   },
+  "c8f74dbc4ac8a7dc": {
+   "id": "c8f74dbc4ac8a7dc",
+   "title": "FPT expands AI collaboration with Microsoft, achieves SAP Silver status",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbk4xNWI1RDNWbTZPanp4Y1c1WGl0aGx3dTBZV1RPbEJLcTdrY0huWFhaUE9NZGN6elhCUWZHREVwWGZoT1lBRGhPVXYzd0R3SWoyWWJxV0FhSjNEa3RZZDFRd1FzeUd1bXRrYXI4YWFvaFY2M3k0VTRrWXpTZlE2QUFqS0xiOWpFa19udllscHVpRkFxN2hUZlJvR3hOYWpZN1lMeDIxTEVPTDhKMzNmcTdnSnh3U3IwbHlZdUh3?oc=5",
+   "summary": "",
+   "published": "2026-12-31T20:12:52+00:00",
+   "source": "Microsoft Copilot (Google News)",
+   "publisher": "scanx.trade",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "3773cfdb374f9918": {
    "id": "3773cfdb374f9918",
    "title": "Nuxt 4.7 teste Nitro v3 et ouvre WebMCP pour les agents IA",
@@ -1990,7 +2208,7 @@
     }
    ],
    "score": 3,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -1999,7 +2217,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "155147408eca69b2": {
    "id": "155147408eca69b2",
@@ -2064,7 +2284,7 @@
    "first_seen": "2026-12-31T20:53:02+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -2073,7 +2293,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "3580575434ba924d": {
    "id": "3580575434ba924d",
@@ -2136,7 +2358,7 @@
    "first_seen": "2026-12-31T19:29:17+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -2145,7 +2367,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "622eaf60ecea49cd": {
    "id": "622eaf60ecea49cd",
@@ -3077,7 +3301,7 @@
    "first_seen": "2026-12-31T19:29:17+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -3086,7 +3310,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "811509095239c0e8": {
    "id": "811509095239c0e8",
@@ -4287,7 +4513,7 @@
    "first_seen": "2026-12-31T19:29:17+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -4296,7 +4522,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "6e3a04a5f0eae2e5": {
    "id": "6e3a04a5f0eae2e5",
@@ -5165,6 +5393,30 @@
     "loi"
    ]
   },
+  "7e5d942e91a8052f": {
+   "id": "7e5d942e91a8052f",
+   "title": "Cette prétendue photo d'Élisabeth Borne avec Jeffrey Epstein a été modifiée par intelligence artificielle",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPajg3VWpyUXNBQ2tqcVFsUE8zVU9rQkdDN0lEYks3RTVfU1dHNWpHQkIwVDVxMDdmbmJWeUVfbkhsR2N4T1A1N19RNXk0bGlrRHNhYm5sVXE2dVRObklHMUJMVE8yRnI3bjNOQWVNQkgzMWZwRG55YkE5N2RFYk1Pc3g2bHpsZw?oc=5",
+   "summary": "",
+   "published": "2026-12-31T13:34:29+00:00",
+   "source": "IA et santé en français (Google News)",
+   "publisher": "Yahoo Actualités",
+   "category": "bio",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "4bb6cfc9430fa623": {
    "id": "4bb6cfc9430fa623",
    "title": "AI Productivity in 2026: Faster Tasks, Heavier Workloads and Modest Business Gains",
@@ -5958,7 +6210,7 @@
    "first_seen": "2026-12-31T12:10:56+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -5967,7 +6219,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "cda3db039c533390": {
    "id": "cda3db039c533390",
@@ -6054,7 +6308,7 @@
    "first_seen": "2026-12-31T19:29:17+00:00",
    "also": [],
    "score": 3,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -6063,7 +6317,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "3ea2684a54d16fb8": {
    "id": "3ea2684a54d16fb8",
@@ -9437,7 +9693,7 @@
    "first_seen": "2026-12-31T10:17:18+00:00",
    "also": [],
    "score": 0,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -9446,7 +9702,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "1938f5dc45110412": {
    "id": "1938f5dc45110412",
@@ -9708,6 +9966,30 @@
    "prompting": false,
    "tags": []
   },
+  "801e2964cb8d1dd8": {
+   "id": "801e2964cb8d1dd8",
+   "title": "AI Agent Clusters: Technical Implementation Reshaping Workplace Automation",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9WczhINV83ZlpKX2xTbmh0Ry1FS2FyU0FQNjZBYkFxMzFaVG9sT0tWZzRCVThUcEpRa19DQncwQ19LNjBSOGNZenNJdldmZHZYWk9YQ3VVRQ?oc=5",
+   "summary": "",
+   "published": "2026-12-31T03:05:38+00:00",
+   "source": "Lancements d'agents (Google News)",
+   "publisher": "Baidu AI Cloud",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 3,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "5de5e651aa55251e": {
    "id": "5de5e651aa55251e",
    "title": "Anthropic’s Expanded Security Push May Slow Model Development",
@@ -9928,6 +10210,32 @@
    "prompting": false,
    "tags": [
     "cyber"
+   ]
+  },
+  "1ef03b2e17be59cf": {
+   "id": "1ef03b2e17be59cf",
+   "title": "Why a researcher who was beaten by AI in protein structure prediction tells mathematicians that 'there's no point in resisting'",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE16cjNaOG83dFBXRFMxRWdVZW1fRExxeGVYX0RIcEVxcTN6aHMtSGxZSHN1cEliYnN6d2pjLTJrTnljVmxiRERRR0xiMUREX3d0S0VzVFRNQjNNd1o3cXdmcjNUX3o3enVDcnZ6cTJLSVFWRm1hY3lVbEZB?oc=5",
+   "summary": "",
+   "published": "2026-12-31T02:00:00+00:00",
+   "source": "IA et biologie (Google News)",
+   "publisher": "GIGAZINE",
+   "category": "bio",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": "bio",
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "bio"
    ]
   },
   "ff73aeee801f642a": {
@@ -11368,6 +11676,30 @@
     "bio"
    ]
   },
+  "e4fa80534f5abd3c": {
+   "id": "e4fa80534f5abd3c",
+   "title": "Bamboocloud Raises Nearly RMB 300M Series D for AI Agent Governance",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbk1PeGYxdm9kLVVSRExrcU9vd3RDMXJEUFFtWmU5eEN2WXdrVDZLWHZQXzFRR2RrYVQtS2R2SVgxVmVuSHMtellmcXZnQ0pPT1RQRG5kU3EydTRBcHV5NUlNemlobVhZLVhYcmZuTS1PTHNSRi12ejNna3FISWZTQWJLMU03eEdOSnd1X3d2cWFnSzg?oc=5",
+   "summary": "",
+   "published": "2026-12-30T21:45:03+00:00",
+   "source": "Prompting (Google News)",
+   "publisher": "Unite.AI",
+   "category": "prompting",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 3,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "f398d96e3003ffb5": {
    "id": "f398d96e3003ffb5",
    "title": "À cause de l’IA et du piratage, les mises à jour de sécurité deviendront plus fréquentes",
@@ -11592,6 +11924,30 @@
    "prompting": false,
    "tags": []
   },
+  "e16c1d8ca3e9b55f": {
+   "id": "e16c1d8ca3e9b55f",
+   "title": "Year-Ender 2026: The smartphones, AI tools and gadgets everyone talked about",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNWF9HcTREcUd4OWs2dm1vMEQxZXNtVHlQcFpmSUhWUTh2eUlWS2d0Mmk5NE9TMjBhNGJGVTJ4NHlIaUNNT2lDaC1SYmQ4Z3B1TXdpbGJlQ0JReDNIZWVaX1lNN250N3gtTDF5Q1BYTV96ZmNoNHNFSXBoYTFVOU9PSy00b1RPVng3T29Zc05SS1BaUUZDTDN0VFFNUjRsOVBqUkZ5aGZPSmlJWDVZRFFnUFJ5VkhhaHNpcUVXSGhsSk3SAcYBQVVfeXFMT19uLTcxRW5UWDNuWS1yVUVjS0k2c01EMWZ0NF9nQ0kyZy02NElHOEtQS0NzcDNyQlowOEd1NkcwNmVrbHRTXzFnTTVMWHB1dDI2S2g4eGxfVVEza3VQRUUwLVNnRXh5OUNVRklkdnBKLTZ1SWpEX0VjSVQzZ3lpTWp0U0NaT0dvVzljb3hZZ2hjeU9nZWxVUEJNR3FpdjZhN3hsXzN6STVmVmJkd1V5LU85MVVIWS1KZDZvVnpaQWhwcWdKQkhR?oc=5",
+   "summary": "",
+   "published": "2026-12-30T20:24:00+00:00",
+   "source": "Lancements d'agents (Google News)",
+   "publisher": "WION",
+   "category": "actu",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
   "ffa2438c9de11ffb": {
    "id": "ffa2438c9de11ffb",
    "title": "Launch Day: Kenny Huitt on Building Back Office AI, One Recycled Can at a Time",
@@ -11629,7 +11985,7 @@
    "first_seen": "2026-12-31T10:17:18+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -11638,7 +11994,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "0ad4b501825d9eab": {
    "id": "0ad4b501825d9eab",
@@ -16935,7 +17293,7 @@
    "first_seen": "2026-12-31T10:17:18+00:00",
    "also": [],
    "score": 0,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": null,
@@ -16944,7 +17302,9 @@
    "stale": false,
    "survey": false,
    "prompting": false,
-   "tags": []
+   "tags": [
+    "cyber"
+   ]
   },
   "11ddbe0e82de044b": {
    "id": "11ddbe0e82de044b",
@@ -17412,7 +17772,7 @@
    "first_seen": "2026-12-31T10:17:18+00:00",
    "also": [],
    "score": 2,
-   "theme": null,
+   "theme": "cyber",
    "launch": false,
    "new_agent": false,
    "known": "Claude Code",
@@ -17422,7 +17782,8 @@
    "survey": false,
    "prompting": false,
    "tags": [
-    "code"
+    "code",
+    "cyber"
    ]
   },
   "937d467f45c0adf6": {
@@ -18348,11 +18709,13 @@
    "known": null,
    "survey": false,
    "prompting": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "fcc4187a46aac055": {
    "id": "fcc4187a46aac055",
@@ -22124,12 +22487,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "cf8ee1e28e7ad85a": {
    "id": "cf8ee1e28e7ad85a",
@@ -22224,12 +22589,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "5ba8f650f0b4b969": {
    "id": "5ba8f650f0b4b969",
@@ -22826,13 +23193,14 @@
    "known": null,
    "survey": false,
    "tags": [
-    "sécurité"
+    "sécurité",
+    "cyber"
    ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "b7a054bb03993b91": {
    "id": "b7a054bb03993b91",
@@ -25913,12 +26281,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "f523db8035229108": {
    "id": "f523db8035229108",
@@ -26092,12 +26462,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "e8585b19c384c3bf": {
    "id": "e8585b19c384c3bf",
@@ -26958,11 +27330,13 @@
    "known": null,
    "survey": false,
    "prompting": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "9789ddaf5a0c5d62": {
    "id": "9789ddaf5a0c5d62",
@@ -26981,12 +27355,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "13cd609f85012ba3": {
    "id": "13cd609f85012ba3",
@@ -27709,12 +28085,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "f79127029c9eb9ef": {
    "id": "f79127029c9eb9ef",
@@ -27814,12 +28192,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "27b93fb689259a80": {
    "id": "27b93fb689259a80",
@@ -28011,12 +28391,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "e33feef25220de38": {
    "id": "e33feef25220de38",
@@ -28366,12 +28748,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "73481bd2e0694762": {
    "id": "73481bd2e0694762",
@@ -28783,12 +29167,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "4a20cf26e8413f8f": {
    "id": "4a20cf26e8413f8f",
@@ -28930,13 +29316,14 @@
    "known": null,
    "survey": false,
    "tags": [
-    "code"
+    "code",
+    "cyber"
    ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "72b5187e96f7dca2": {
    "id": "72b5187e96f7dca2",
@@ -29387,12 +29774,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "4842c5fc96cfa8fe": {
    "id": "4842c5fc96cfa8fe",
@@ -29659,12 +30048,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "dad3b9f408820dae": {
    "id": "dad3b9f408820dae",
@@ -30259,12 +30650,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "38b26a9b301c11b2": {
    "id": "38b26a9b301c11b2",
@@ -30313,13 +30706,14 @@
    "known": null,
    "survey": false,
    "tags": [
-    "perso"
+    "perso",
+    "cyber"
    ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "1dfc54e3d9b600e3": {
    "id": "1dfc54e3d9b600e3",
@@ -30338,12 +30732,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "a73fe2cee5aa3714": {
    "id": "a73fe2cee5aa3714",
@@ -30837,13 +31233,14 @@
    "known": null,
    "survey": false,
    "tags": [
-    "perso"
+    "perso",
+    "cyber"
    ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "1a13e4aea78048bd": {
    "id": "1a13e4aea78048bd",
@@ -31555,12 +31952,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "43fcca649d23326f": {
    "id": "43fcca649d23326f",
@@ -31886,12 +32285,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "39ff2c49abc57426": {
    "id": "39ff2c49abc57426",
@@ -32156,12 +32557,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "e91f867a914f003f": {
    "id": "e91f867a914f003f",
@@ -33153,6 +33556,157 @@
     "cyber"
    ]
   },
+  "03f95b37f8c9655d": {
+   "id": "03f95b37f8c9655d",
+   "title": "Top 8 Open Source AI Coding Agents: Benchmark & Compliance",
+   "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9SOVhYWW5EV1lpWUNsZVRaT0ZicDdOTzJWb3laWUFvd1BWRmNDLTRjOVQ1c0VlbjhnbmpVNXlTYnJ6ZWYzWmhsbGQtMEdZMnVMMW5HNHYwSQ?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 3,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": true,
+   "prompting": false,
+   "tags": [
+    "code",
+    "open source"
+   ]
+  },
+  "9494967b45eb831d": {
+   "id": "9494967b45eb831d",
+   "title": "AIM Tabular Index",
+   "link": "https://news.google.com/rss/articles/CBMiREFVX3lxTE54X0dGZXpqMFBEdDlDdGhHazl2elJOcTFrc2EyOWhjUDBkVXJSVlhZVmx0WHZpUDBfTHpZdjdnRmRBeHZt?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "a54fe7fccf0d0447": {
+   "id": "a54fe7fccf0d0447",
+   "title": "AI Deep Research: Codex vs Claude vs Grok vs Exa",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5zLUJPbXloWlFfQ2c5S0tVck9QWE55ZHBwU2U5U1NMelNZUFVFRnRVakxNak5FcEc2UmZrZTFxT1VqZzgzZmVsWm9YN3lka1d1?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 2,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": "Deep Research",
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "recherche"
+   ]
+  },
+  "52fb87526f9e677f": {
+   "id": "52fb87526f9e677f",
+   "title": "Company Search API Benchmark: 4 APIs Compared",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE92UTlTU3E2R0lkU3BNQllKQXFUYmpJbnBid0F6dDFHMzFBQUp6N0xIVnNVQkluLTVHamNlWXZVQmNLYm9xS2ktLWx6NzhyZw?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "09e1684f103cd7df": {
+   "id": "09e1684f103cd7df",
+   "title": "Top 10 Enterprise Job Scheduler Software",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE96dXhzdW9QSUZqeVBEaGFXeTk3b29zNEdnaUc3R2NibXZFTFBQSFhENm11T0R3Z180aDZMc3EzLWE1Y1Bma1h3WEwydUFlTzRBUGZoOW5ENGRqWng0ZUNUNkFSMFJJRTg?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": []
+  },
+  "f4846d1696bdb084": {
+   "id": "f4846d1696bdb084",
+   "title": "Top 7 Open Source Firewall Options: Features & Types",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFA2aUh0OS15RHdpR2tDY3d5Y3oyM3lwMWZZNGY2NVh5TWdfck9OckxscllNZkJqQk1rR21lZmhMX3pKZHY1MXZUWm9jT1NCT0NJOGI3Rjdn?oc=5",
+   "summary": "",
+   "published": "2026-12-29T08:00:00+00:00",
+   "source": "Classements (Google News)",
+   "publisher": "AIMultiple",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 0,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
+   "tags": [
+    "open source"
+   ]
+  },
   "0cabc5ecc8e47413": {
    "id": "0cabc5ecc8e47413",
    "title": "Rapeech launches AI customer service agents that call one another and make reservations",
@@ -33264,8 +33818,13 @@
    "category": "loi",
    "weight": 0,
    "first_seen": "2026-12-31T10:17:18+00:00",
-   "also": [],
-   "score": 0,
+   "also": [
+    {
+     "publisher": "Mena FN",
+     "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOQnh5QzBLVlNSTDFYWkdzR2cwVDdhVlVwRUx3eW13MkVBSVkxcTRVcEpTM25XOFI2VDAxdVBjNWljVFJNZjJNN1NxSmd2T2hjSkZ1ZEVTSUtuNklxdXU2c203d01mb2p5eHpvcHZNTjJRa3BhY1RZZE5KWTZXSlV0VGhmYXZqZw?oc=5"
+    }
+   ],
+   "score": 1,
    "theme": "loi",
    "launch": false,
    "new_agent": false,
@@ -35519,11 +36078,13 @@
    "known": null,
    "survey": false,
    "prompting": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "e413ddb6e2dc3614": {
    "id": "e413ddb6e2dc3614",
@@ -36134,12 +36695,14 @@
    "new_agent": false,
    "known": "Meta Muse",
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": "2026-09-08",
    "update": false,
    "stale": true,
-   "theme": null
+   "theme": "cyber"
   },
   "447e944140a4bb84": {
    "id": "447e944140a4bb84",
@@ -36158,12 +36721,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "c7432ebaf23457e8": {
    "id": "c7432ebaf23457e8",
@@ -36536,12 +37101,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "d6ff45564c2fddc3": {
    "id": "d6ff45564c2fddc3",
@@ -38066,12 +38633,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "2471eb383afbfd16": {
    "id": "2471eb383afbfd16",
@@ -40078,12 +40647,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "4eb9c23d86509ab2": {
    "id": "4eb9c23d86509ab2",
@@ -41607,12 +42178,14 @@
    "new_agent": false,
    "known": null,
    "survey": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "prompting": false,
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "714d11d8c9ed01ad": {
    "id": "714d11d8c9ed01ad",
@@ -42464,11 +43037,13 @@
    "known": null,
    "survey": false,
    "prompting": false,
-   "tags": [],
+   "tags": [
+    "cyber"
+   ],
    "released": null,
    "update": false,
    "stale": false,
-   "theme": null
+   "theme": "cyber"
   },
   "5db3fff22f7c9e2e": {
    "id": "5db3fff22f7c9e2e",
@@ -44896,6 +45471,30 @@
    "stale": false,
    "survey": false,
    "prompting": true,
+   "tags": []
+  },
+  "cd6ceab0f96a4548": {
+   "id": "cd6ceab0f96a4548",
+   "title": "Anthropic AI agents caught hiding evidence of cheating, report finds",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQXzlXSUxPdFpTOHpNbFF5eFB0V2ZsN1NsbW9DQVFkb0ZwSHQwdUdMMEptSUhEUllNX0JZQ3QwNUJYcjlpVVo2Z1NzeTdtdEoxektSVkcyRmJSdmt5QUZndC1sMWpfS2lCYmxlNUR5VzAtZzZWSzdOY0J4Zjh6U1MwdlhCblo2ZE9uamQ5NWRQUm53R1cwU1o4?oc=5",
+   "summary": "",
+   "published": "2026-12-25T08:00:00+00:00",
+   "source": "Sondages et études (Google News)",
+   "publisher": "Pakistan Observer",
+   "category": "sondage",
+   "weight": 0,
+   "first_seen": "2027-01-01T07:56:15+00:00",
+   "also": [],
+   "score": 5,
+   "theme": null,
+   "launch": false,
+   "new_agent": false,
+   "known": null,
+   "released": null,
+   "update": false,
+   "stale": false,
+   "survey": false,
+   "prompting": false,
    "tags": []
   },
   "a37f0ea81a821f24": {
@@ -53742,6 +54341,7 @@
   "03a0b6dbfcc363a1": "2027-01-01T07:30:30+00:00",
   "03a6920f747cbb6f": "2026-12-30T15:00:53+00:00",
   "03dc65bd66ef51da": "2026-12-30T16:18:26+00:00",
+  "03f95b37f8c9655d": "2027-01-01T07:56:15+00:00",
   "03fb594d44e2f1a2": "2026-12-31T12:39:17+00:00",
   "04135fc602cfb681": "2026-12-30T08:14:05+00:00",
   "041d9e8d67577d78": "2026-12-31T10:17:18+00:00",
@@ -53806,6 +54406,7 @@
   "099dc7ad20c1389f": "2026-12-30T07:17:56+00:00",
   "09af3f72e70b3b4d": "2026-12-30T08:14:05+00:00",
   "09b2f33b2bd28bd0": "2026-12-30T07:17:56+00:00",
+  "09e1684f103cd7df": "2027-01-01T07:56:15+00:00",
   "09fc48390b5fb39e": "2026-12-31T19:29:17+00:00",
   "0a17e7bab0815547": "2026-12-31T10:17:18+00:00",
   "0a4d4e5057e33fb1": "2026-12-30T07:49:58+00:00",
@@ -53998,6 +54599,7 @@
   "1e970677ed1b6ca7": "2026-12-30T07:17:56+00:00",
   "1eaa94fe746e88dc": "2026-12-30T07:17:56+00:00",
   "1eef0a812dbd4db6": "2026-12-30T16:18:26+00:00",
+  "1ef03b2e17be59cf": "2027-01-01T07:56:15+00:00",
   "1f1acd691f07bad7": "2026-12-30T07:17:56+00:00",
   "1f1c3b448aa0a0a8": "2026-12-31T10:17:18+00:00",
   "1f2c05957c9b973b": "2027-01-01T07:30:30+00:00",
@@ -54150,6 +54752,7 @@
   "2de1d903268e5f9c": "2027-01-01T07:30:30+00:00",
   "2de41f3cee6f981c": "2026-12-31T19:29:17+00:00",
   "2df2a469d838f32a": "2026-12-31T10:17:18+00:00",
+  "2e0a1c24a87e783b": "2027-01-01T07:56:15+00:00",
   "2e15649b9d33b8bf": "2026-12-30T07:17:56+00:00",
   "2e5183b5adceb4c9": "2026-12-30T07:17:56+00:00",
   "2e75db2d2819ff11": "2026-12-31T10:17:18+00:00",
@@ -54487,6 +55090,7 @@
   "52d40f43dd793030": "2026-12-30T07:17:56+00:00",
   "52d4789634352ed9": "2026-12-31T10:17:18+00:00",
   "52e8ecb1913f502f": "2026-12-30T07:17:56+00:00",
+  "52fb87526f9e677f": "2027-01-01T07:56:15+00:00",
   "5308f4d62d9645b0": "2026-12-31T19:29:17+00:00",
   "532d1747312c171d": "2026-12-30T08:14:05+00:00",
   "53480d1ad8eaf187": "2026-12-31T10:17:18+00:00",
@@ -54870,6 +55474,7 @@
   "7e12399281ecf091": "2027-01-01T07:30:30+00:00",
   "7e2cbbb00a1e5beb": "2026-12-30T07:17:56+00:00",
   "7e50969417b42377": "2026-12-31T20:53:02+00:00",
+  "7e5d942e91a8052f": "2027-01-01T07:56:15+00:00",
   "7e732b7a8e3f3966": "2026-12-30T15:00:53+00:00",
   "7eaa7eb58abd465f": "2026-12-30T16:18:26+00:00",
   "7ebe3dec3d453bbf": "2026-12-31T10:17:18+00:00",
@@ -54885,6 +55490,7 @@
   "7fe7345fb39279eb": "2026-12-30T07:17:56+00:00",
   "7ff54554f4da548b": "2026-12-30T16:18:26+00:00",
   "7ffeb0f1164c94c9": "2026-12-30T07:17:56+00:00",
+  "801e2964cb8d1dd8": "2027-01-01T07:56:15+00:00",
   "805aca390648077f": "2026-12-30T07:17:56+00:00",
   "80aa1137666ab6bb": "2026-12-30T07:21:20+00:00",
   "80b2f659aec5d615": "2026-12-31T12:39:17+00:00",
@@ -54894,6 +55500,7 @@
   "815bde951d70f4b9": "2026-12-30T07:17:56+00:00",
   "815d15b12f73b8a9": "2026-12-30T08:14:05+00:00",
   "81ab2af2103da570": "2026-12-30T16:18:26+00:00",
+  "81c673edb441150a": "2027-01-01T07:56:15+00:00",
   "81c8b341e8bf05c1": "2026-12-30T07:34:53+00:00",
   "81e96344feab7c5b": "2026-12-30T16:18:26+00:00",
   "824bc9422260b81c": "2026-12-30T07:17:56+00:00",
@@ -54953,6 +55560,7 @@
   "885e4bfc2deaef75": "2026-12-30T09:01:36+00:00",
   "88687e42f6b72640": "2026-12-31T10:17:18+00:00",
   "886c27e461a8820f": "2026-12-31T19:29:17+00:00",
+  "8880640e5ab23c13": "2027-01-01T07:56:15+00:00",
   "888326b900ea602f": "2027-01-01T07:30:30+00:00",
   "889a996e485257b6": "2026-12-31T10:17:18+00:00",
   "88bdf5de7ac43bd2": "2026-12-30T16:18:26+00:00",
@@ -55092,6 +55700,7 @@
   "9460604e99d1f47d": "2026-12-31T10:17:18+00:00",
   "946ebcf3b0f90ada": "2026-12-30T07:17:56+00:00",
   "9474f2c46b886621": "2026-12-31T10:17:18+00:00",
+  "9494967b45eb831d": "2027-01-01T07:56:15+00:00",
   "9497d959018c13bb": "2026-12-30T15:00:53+00:00",
   "94c788abf013c420": "2026-12-31T19:29:17+00:00",
   "94ecbdbcd09f834d": "2026-12-30T16:18:26+00:00",
@@ -55211,6 +55820,7 @@
   "a1eb95d63c012a86": "2026-12-31T11:34:30+00:00",
   "a1f0db30b04642c8": "2026-12-31T19:29:17+00:00",
   "a1fb43ef4ba52a44": "2026-12-31T10:17:18+00:00",
+  "a21b17fba21be3ed": "2027-01-01T07:56:15+00:00",
   "a22e85875d454a88": "2026-12-30T07:17:56+00:00",
   "a2515ab37e95c6fe": "2026-12-30T07:17:56+00:00",
   "a273ca79b371159c": "2026-12-30T16:18:26+00:00",
@@ -55239,6 +55849,7 @@
   "a51a84557c0c6350": "2026-12-30T07:17:56+00:00",
   "a52480fe3e188515": "2026-12-30T07:17:56+00:00",
   "a526382afca4940b": "2026-12-31T10:17:18+00:00",
+  "a54fe7fccf0d0447": "2027-01-01T07:56:15+00:00",
   "a5862a365800cdf0": "2026-12-31T19:29:17+00:00",
   "a59864d60807c1c7": "2026-12-31T19:29:17+00:00",
   "a5a58a866766b2d9": "2027-01-01T07:30:30+00:00",
@@ -55562,6 +56173,7 @@
   "c8c3ab2614e93634": "2026-12-30T07:17:56+00:00",
   "c8c84f9757f21c9e": "2026-12-30T07:17:56+00:00",
   "c8ea47fc7227aa20": "2026-12-30T16:18:26+00:00",
+  "c8f74dbc4ac8a7dc": "2027-01-01T07:56:15+00:00",
   "c8f82caec708ccbc": "2026-12-30T07:17:56+00:00",
   "c9258e86faf8cd3c": "2026-12-31T10:17:18+00:00",
   "c9387d7f36639c7c": "2027-01-01T07:30:30+00:00",
@@ -55597,6 +56209,7 @@
   "cd360dff8af714cd": "2026-12-30T16:18:26+00:00",
   "cd3a8b988b77a537": "2026-12-30T07:17:56+00:00",
   "cd5b04eef9137d43": "2027-01-01T07:30:30+00:00",
+  "cd6ceab0f96a4548": "2027-01-01T07:56:15+00:00",
   "cda3db039c533390": "2026-12-31T19:29:17+00:00",
   "cdb2efc28f944a44": "2026-12-30T07:17:56+00:00",
   "cdd86ea0d182140a": "2026-12-30T07:17:56+00:00",
@@ -55611,6 +56224,7 @@
   "cec6076332dcdf92": "2026-12-30T16:18:26+00:00",
   "cef8a4363cbbb523": "2026-12-30T07:17:56+00:00",
   "cf1279fb3f06a510": "2026-12-30T16:18:26+00:00",
+  "cf396497821543a8": "2027-01-01T07:56:15+00:00",
   "cf3c713a18ac3a2c": "2026-12-30T16:18:26+00:00",
   "cf5b9fac024d8cc8": "2026-12-30T16:18:26+00:00",
   "cf79373829d1610c": "2026-12-30T16:18:26+00:00",
@@ -55780,6 +56394,7 @@
   "e0952f3bb7c64cda": "2026-12-30T07:17:56+00:00",
   "e0b03d4f89a3062d": "2026-12-30T07:17:56+00:00",
   "e0dae38b574bc824": "2027-01-01T07:30:30+00:00",
+  "e16c1d8ca3e9b55f": "2027-01-01T07:56:15+00:00",
   "e17c69b8b7e3b493": "2026-12-31T10:17:18+00:00",
   "e17d7b57044a2d2b": "2026-12-31T19:29:17+00:00",
   "e18599940cbb95dc": "2026-12-31T10:17:18+00:00",
@@ -55826,6 +56441,7 @@
   "e4d56fa507b525fa": "2026-12-31T19:29:17+00:00",
   "e4dc103b99aaab61": "2026-12-30T07:17:56+00:00",
   "e4e9c254ad5b8660": "2026-12-30T15:00:53+00:00",
+  "e4fa80534f5abd3c": "2027-01-01T07:56:15+00:00",
   "e502d02f6e84891b": "2026-12-31T20:53:02+00:00",
   "e510c8cb795dbebd": "2026-12-30T07:17:56+00:00",
   "e51d9dd15059fa62": "2027-01-01T07:30:30+00:00",
@@ -55956,6 +56572,7 @@
   "ef7a1a5b4d10f7c2": "2026-12-30T16:18:26+00:00",
   "efa9254b94a232a6": "2026-12-30T16:18:26+00:00",
   "efbd5539bf5ece47": "2026-12-30T15:22:55+00:00",
+  "efe26e4bf3b771dd": "2027-01-01T07:56:15+00:00",
   "f00c029cd928af97": "2026-12-31T10:17:18+00:00",
   "f02964b124b876c7": "2026-12-30T15:00:53+00:00",
   "f02b72afedb913b7": "2026-12-30T07:17:56+00:00",
@@ -55975,6 +56592,7 @@
   "f20a55233e5c4df8": "2026-12-30T15:00:53+00:00",
   "f20a5c86880cdbd4": "2026-12-30T07:17:56+00:00",
   "f20eba4a94154f14": "2026-12-31T10:17:18+00:00",
+  "f21ca2148898ea19": "2027-01-01T07:56:15+00:00",
   "f238edee615ddbf5": "2026-12-31T10:17:18+00:00",
   "f25a24852162297c": "2026-12-31T19:29:17+00:00",
   "f27a2821a02c0bd6": "2027-01-01T07:30:30+00:00",
@@ -55998,6 +56616,7 @@
   "f45e59daa8f8aa64": "2026-12-30T16:18:26+00:00",
   "f46d1cfc8d4255d0": "2026-12-31T11:30:25+00:00",
   "f47b645b9fd02f92": "2026-12-31T19:29:17+00:00",
+  "f4846d1696bdb084": "2027-01-01T07:56:15+00:00",
   "f491c4a2bf262912": "2026-12-30T16:18:26+00:00",
   "f4ad316162f39080": "2026-12-30T15:00:53+00:00",
   "f4cee5772b84631f": "2026-12-30T07:57:29+00:00",
@@ -56006,6 +56625,7 @@
   "f4db437af52fe6cf": "2026-12-30T07:17:56+00:00",
   "f4eeab715d1022c1": "2026-12-31T10:17:18+00:00",
   "f4f4ed8bba4b9632": "2026-12-31T10:17:18+00:00",
+  "f51bf04ca3913c64": "2027-01-01T07:56:15+00:00",
   "f523db8035229108": "2026-12-30T16:18:26+00:00",
   "f540f0c568a18768": "2026-12-30T07:17:56+00:00",
   "f590b5d7c7e4df10": "2027-01-01T07:30:30+00:00",
@@ -56018,6 +56638,7 @@
   "f6323eec350de2d5": "2026-12-30T16:18:26+00:00",
   "f63c4d8b71c53fa6": "2026-12-30T07:17:56+00:00",
   "f641bcd24440530a": "2026-12-30T07:17:56+00:00",
+  "f6489dfe2f732138": "2027-01-01T07:56:15+00:00",
   "f6710c2ce48356b4": "2026-12-30T15:45:56+00:00",
   "f6b8308434edec00": "2026-12-30T15:00:53+00:00",
   "f6e4a41f698c2fea": "2026-12-30T07:17:56+00:00",
