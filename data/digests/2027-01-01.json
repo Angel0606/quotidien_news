@@ -1,18 +1,18 @@
 {
  "kind": "digest",
  "key": "2027-01-01",
- "generated_at": "2027-01-01T07:57:20+00:00",
+ "generated_at": "2027-01-01T09:46:53+00:00",
  "window_start": "2026-12-31T11:34:30+00:00",
  "window_end": "2027-01-01T07:57:20+00:00",
  "llm": true,
  "model": "gemini-3.5-flash",
  "content": {
-  "titre": "Anthropic s'excuse pour des fuites de données et Musk coupe l'accès de SpaceX",
-  "chapo": "Anthropic fait face à de vives critiques suite à des erreurs de transmission de données d'utilisateurs et à une fuite supposée concernant son agent Claude. En parallèle, Elon Musk a restreint l'accès aux technologies d'Anthropic chez SpaceX et Tesla.",
+  "titre": "Anthropic a transmis des titres de conversations par erreur ; Musk coupe l'accès à Claude",
+  "chapo": "Anthropic reconnaît avoir envoyé par erreur à son prestataire antifraude Sift des titres de conversations avec Claude, mais pas les conversations complètes. En parallèle, Elon Musk a coupé l'accès aux technologies d'Anthropic chez SpaceX et Tesla.",
   "aujourdhui": [
    {
     "emoji": "🚨",
-    "texte": "Anthropic a envoyé par erreur deux ans de données d'utilisateurs de Claude à une entreprise tierce."
+    "texte": "Anthropic a transmis par erreur des titres de conversations avec Claude à un prestataire antifraude, pendant plus de deux ans."
    },
    {
     "emoji": "🚫",
@@ -183,8 +183,10 @@
     "label": "Cybersécurité et dérives",
     "sujets": [
      {
-      "titre": "Anthropic reconnaît le partage involontaire de données d'utilisateurs",
+      "titre": "Anthropic a transmis par erreur des titres de conversations à un prestataire",
       "articles": [
+       "ff32ade066f6708d",
+       "ae2d3163d150b2ab",
        "b17822f40a40a185",
        "863346cc22b2cfde",
        "2efbd64caef9d3f0",
@@ -193,18 +195,22 @@
        "5d1fba857cfd2570",
        "1f2c05957c9b973b"
       ],
-      "resume": "Anthropic a révélé avoir transmis par erreur deux ans de données d'utilisateurs de Claude à une entreprise tierce nommée Sift. La direction de l'ingénierie et de la technologie a présenté ses excuses et lancé un audit interne des pratiques de données.",
+      "resume": "Anthropic reconnaît avoir envoyé par erreur des données d'utilisateurs de Claude à Sift, son prestataire de lutte contre la fraude. Il s'agit surtout de titres de conversations, de projets et d'artifacts, sur le web et sur ordinateur, de juin 2024 à décembre 2026. Les conversations complètes n'ont pas été transmises, selon Anthropic.",
       "points": [
        {
-        "label": "Erreur d'envoi",
-        "texte": "Deux années d'historique de données ont été partagées involontairement avec la société Sift."
+        "label": "Données concernées",
+        "texte": "Un titre peut reprendre les mots de l'utilisateur. Des adresses de pages et, dans des cas limités, la position du téléphone ont aussi pu être transmises."
        },
        {
-        "label": "Audit et excuses",
-        "texte": "Les responsables d'Anthropic promettent des changements et ont lancé un audit de leurs procédures."
+        "label": "Suites annoncées",
+        "texte": "Les données doivent être supprimées chez Sift, et Anthropic va vérifier les données partagées avec ses autres prestataires."
+       },
+       {
+        "label": "Excuses",
+        "texte": "Le responsable de l'ingénierie, Rahul Patil, s'est excusé d'avoir tardé à prévenir les utilisateurs."
        }
       ],
-      "pourquoi": "Cette fuite involontaire rappelle les risques liés à la gestion des données confidentielles confiées aux chatbots et agents."
+      "pourquoi": "Même sans la conversation entière, un titre peut révéler un sujet personnel : mieux vaut éviter d'écrire des informations sensibles dans un chatbot."
      },
      {
       "titre": "L'État de Virginie déclare l'état d'urgence après des cyberattaques dopées à l'IA",
@@ -289,7 +295,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 21
   },
   "299d0cbd217f5350": {
    "title": "META: Meta AI Chief Apologizes Over Remarks on Humans",
@@ -300,7 +307,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 21
   },
   "b17822f40a40a185": {
    "title": "Anthropic says it 'unintentionally' sent 2 years of user data to outside firm",
@@ -311,7 +319,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 8
   },
   "863346cc22b2cfde": {
    "title": "Anthropic says Claude ‘unintentionally’ sent user data to third party",
@@ -322,7 +331,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 8
   },
   "8270ffa0d3eaf86a": {
    "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
@@ -333,7 +343,8 @@
    "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 7
   },
   "b211cfd83f8c791b": {
    "title": "Anthropic foils hacking attempts as Google reports Gemini code theft",
@@ -344,7 +355,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 7
   },
   "1d40ee8232084770": {
    "title": "SpaceX shut off Anthropic AI access over Grok training use",
@@ -355,7 +367,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 6
   },
   "3b0c467907205748": {
    "title": "Elon Musk Cuts Off Anthropic's AI at SpaceX and Tesla After Grok Training Dispute",
@@ -366,7 +379,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 6
   },
   "2efbd64caef9d3f0": {
    "title": "Anthropic engineering head apologises over Claude privacy lapses, promises changes in 2027",
@@ -377,7 +391,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 5
   },
   "ffe24bc25b0a1661": {
    "title": "Anthropic's Indian-Origin Engineering Head Rahul Patil Apologises Over Claude Privacy. What Happened?",
@@ -388,7 +403,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 5
   },
   "4e4482d8aa7d596e": {
    "title": "Anthropic Audits Data Practices After Sending Claude Data to Sift",
@@ -399,7 +415,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 6
   },
   "5d1fba857cfd2570": {
    "title": "Anthropic Discloses Erroneous Sharing of Claude Data With Sift",
@@ -410,7 +427,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 6
   },
   "b88edae56efb77c8": {
    "title": "Elon Musk blasts NYT report on SpaceX-Anthropic dispute",
@@ -421,7 +439,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 4
   },
   "54802788937a2fc4": {
    "title": "Elon Musk Fires Back at Anthropic Report With Stunning 130 Trillion Claim",
@@ -432,7 +451,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 4
   },
   "691d14353aa82d0d": {
    "title": "Amazon’s Anthropic Stake Is Worth About $535 Billion, More Than Its 2027 Capex. Time to Buy Amazon?",
@@ -443,7 +463,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 4
   },
   "dfa6c83fe098a3bc": {
    "title": "Here’s How Much Amazon’s Anthropic Stake Is Worth Now",
@@ -454,7 +475,8 @@
    "summary": "",
    "launch": false,
    "new_agent": false,
-   "survey": false
+   "survey": false,
+   "medias": 4
   },
   "622eaf60ecea49cd": {
    "title": "AI Agent Woki Launches on WhatsGPS, Bringing a New Conversational Experience to Fleet Management",
@@ -829,6 +851,30 @@
    "launch": false,
    "new_agent": false,
    "survey": false
+  },
+  "ff32ade066f6708d": {
+   "title": "Anthropic acknowledges sending Claude chat titles to fraud-prevention vendor",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkVzbGNuUGhPS2ZKRm9IMHV4OGRpQzZVY24taVRrWlltbnN6VlhUbmhhOXBJVTNyeFNNNTdBMjJadlI0cGIxU0JNd3FCRnF5ZDFLZkc0WEhmUXU2RU9RTkZyeFAtZ2xjeUFQSnh6MEVNZVVOVnRrSEc0UEV3N0hIWWhWdGV3Q0JOcGplMnNNMFJGZkNTR24yOEFLcl9nd20zTHMwdXVzNElBYkM4eTFJ?oc=5",
+   "publisher": "Superpower Daily",
+   "published": "2027-01-01T03:22:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false,
+   "medias": 0
+  },
+  "ae2d3163d150b2ab": {
+   "title": "Anthropic Says It Sent Chat Titles, Other Data To Fraud Vendor Sift",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZWd2elhRdk1kdko3amowb1d1OVRGNHp6Xzhhc2hkUmR2TFMyMy1yeGFmTnBFdTdIQURycWdta3ZudFNMVGJLVDBEMVFRMGNOa3RBcm83aXRUZ3pkSzNuNi1DSkVMUXR4YWxITXRmZ292MUJBU011Ml94MzhyWG0yQzdoVUxvNHoyaVZ0bldubzhLUVhLRWJuM3A0Nm95djRoWlB3dVRteklqOXR5YmlaT096UkE4eWQ1RjBZ?oc=5",
+   "publisher": "Forbes",
+   "published": "2027-01-01T05:05:12+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false,
+   "medias": 0
   }
  }
 }

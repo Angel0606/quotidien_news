@@ -45,14 +45,16 @@
   "cyber": [
    {
     "etiquette": "Vie privée",
-    "titre": "Anthropic reconnaît une fuite de données utilisateur vers un tiers",
+    "titre": "Anthropic a transmis par erreur des titres de conversations avec Claude",
     "articles": [
+     "ff32ade066f6708d",
+     "ae2d3163d150b2ab",
      "863346cc22b2cfde",
      "af1617565d00a497",
      "1f2c05957c9b973b"
     ],
-    "resume": "Anthropic a admis avoir partagé sans le vouloir des données d'utilisateurs de Claude avec une entreprise externe pendant plus de deux ans. La direction a présenté ses excuses et lancé des audits internes.",
-    "retenir": "Des audits sont en cours pour évaluer l'étendue exacte des informations transférées à votre insu."
+    "resume": "Pendant plus de deux ans, Anthropic a envoyé par erreur des titres de conversations, et quelques autres données, à son prestataire antifraude Sift. Les conversations complètes n'ont pas été transmises, selon l'entreprise.",
+    "retenir": "Anthropic annonce la suppression des données chez Sift et un audit de ses autres prestataires. Le nombre d'utilisateurs touchés n'est pas connu."
    },
    {
     "etiquette": "Attaque ciblée",
@@ -335,6 +337,30 @@
    "launch": false,
    "new_agent": false,
    "survey": false
+  },
+  "ff32ade066f6708d": {
+   "title": "Anthropic acknowledges sending Claude chat titles to fraud-prevention vendor",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRkVzbGNuUGhPS2ZKRm9IMHV4OGRpQzZVY24taVRrWlltbnN6VlhUbmhhOXBJVTNyeFNNNTdBMjJadlI0cGIxU0JNd3FCRnF5ZDFLZkc0WEhmUXU2RU9RTkZyeFAtZ2xjeUFQSnh6MEVNZVVOVnRrSEc0UEV3N0hIWWhWdGV3Q0JOcGplMnNNMFJGZkNTR24yOEFLcl9nd20zTHMwdXVzNElBYkM4eTFJ?oc=5",
+   "publisher": "Superpower Daily",
+   "published": "2027-01-01T03:22:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false,
+   "medias": 0
+  },
+  "ae2d3163d150b2ab": {
+   "title": "Anthropic Says It Sent Chat Titles, Other Data To Fraud Vendor Sift",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPZWd2elhRdk1kdko3amowb1d1OVRGNHp6Xzhhc2hkUmR2TFMyMy1yeGFmTnBFdTdIQURycWdta3ZudFNMVGJLVDBEMVFRMGNOa3RBcm83aXRUZ3pkSzNuNi1DSkVMUXR4YWxITXRmZ292MUJBU011Ml94MzhyWG0yQzdoVUxvNHoyaVZ0bldubzhLUVhLRWJuM3A0Nm95djRoWlB3dVRteklqOXR5YmlaT096UkE4eWQ1RjBZ?oc=5",
+   "publisher": "Forbes",
+   "published": "2027-01-01T05:05:12+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false,
+   "medias": 0
   }
  }
 }
