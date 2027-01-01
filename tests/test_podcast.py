@@ -229,3 +229,18 @@ def test_digest_keeps_the_number_of_medias():
     article = make_data()["articles"]
     a = next(iter(article.values()))
     assert digest._snapshot([a | {"medias": 7}])[a["id"]]["medias"] == 7
+
+
+def test_imposed_subject_cannot_be_replaced(tmp_path):
+    def lines(article):
+        return {"repliques": [{"voix": "Achird", "partie": p, "articles": [article], "texte": f"{article} " * 150} for p in ("agents", "loi", "cyber", "bio")]}
+
+    answers = [lines("autre"), lines("x")]
+    llm = FakeLLM(lambda prompt: answers.pop(0))
+    script, _, _ = podcast.make_script(edition(tmp_path), llm, CFG["voices"], selection())
+    assert "Ces sujets imposés manquaient : T" in llm.prompts[1]
+    assert "autre" not in script[0]["text"]
+
+    llm = FakeLLM(lines("x"))
+    podcast.make_script(edition(tmp_path / "b"), llm, CFG["voices"], selection())
+    assert len(llm.prompts) == 1

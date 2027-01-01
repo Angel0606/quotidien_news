@@ -52,7 +52,7 @@ PLAN_THEMES = (
     "Deux parties. D'abord 3 sujets du digest sur les agents IA et les grands acteurs : ce qui sort, ce que ça fait, "
     "ce que ça change. Ensuite la séquence « Lois, cyber et santé », annoncée en une courte phrase, avec exactement un sujet "
     "par thème dans l'ordre loi, cyber, bio, tiré de \"sequence_themes\" : {main} présente le sujet, {second} donne ce qu'il faut "
-    "retenir. Si un thème est vide, {main} dit en une phrase qu'il n'y a rien de marquant. Ne traite pas deux fois le même sujet."
+    "retenir. Ces sujets sont imposés : ne les remplace par aucun autre, même s'ils prolongent un sujet déjà traité. Si un thème est vide, {main} dit en une phrase qu'il n'y a rien de marquant. Ne traite pas deux fois le même sujet."
 )
 # Grandes affaires : sujets en plus les jours chargés, l'épisode s'allonge d'autant.
 BIG_STORIES, BIG_MEDIAS = 2, 6  # au plus 2, suivies chacune par au moins 6 médias
@@ -243,6 +243,13 @@ def _missing_parts(raw: dict[str, Any], expected: set[str]) -> list[str]:
     return sorted(expected - {line.get("partie") for line in lines if isinstance(line, dict) and line.get("texte")})
 
 
+def _missing_subjects(raw: dict[str, Any], required: list[dict[str, Any]]) -> list[str]:
+    """Sujets imposés dont aucune réplique ne cite un article : l'IA les a oubliés ou remplacés."""
+    lines = [line for line in raw.get("repliques") or [] if isinstance(line, dict) and line.get("texte")]
+    cited = {str(i) for line in lines if isinstance(line.get("articles"), list) for i in line["articles"]}
+    return [s["titre"] for s in required if not cited & set(s["articles"])]
+
+
 def _balance(body: list[tuple[str, str]], main: str) -> tuple[int, float]:
     """Nombre de mots, et part dite par la voix principale."""
     words = sum(len(text.split()) for _, text in body)
@@ -319,24 +326,35 @@ def make_script(
     request += memoire.block(already or [])
     expected = (THEME_PARTS if selection else set()) | ({"modele"} if new_model else set()) | ({"affaire"} if big else set())
 
+    required = big + [topics[0] for topics in (selection["content"].values() if selection else []) if topics]
+
     raw = _check_model_lines(llm.chat_json(system, request), subject)
     body = _body(raw, main, second)
     missing = _missing_parts(raw, expected)
-    if missing or not _is_good(body, main):
+    forgotten = _missing_subjects(raw, required)
+    if missing or forgotten or not _is_good(body, main):
         words, share = _balance(body, main)
-        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}, parties manquantes : {', '.join(missing) or 'aucune'}.")
+        print(f"  Script à reprendre : {words} mots, {main} {share:.0%}, parties manquantes : {', '.join(missing) or 'aucune'}, sujets oubliés : {' ; '.join(forgotten) or 'aucun'}.")
         request += (
             f"\n\nTon premier essai faisait {words} mots, dont {share:.0%} pour {main}. "
             f"Il faut {length} mots, dont au moins 66 % pour {main} : développe ses répliques avec les faits fournis."
         )
         if missing:
             request += f" Il manquait la séquence sur : {', '.join(missing)}. Ces séquences sont obligatoires."
+        if forgotten:
+            request += (
+                f" Ces sujets imposés manquaient : {' ; '.join(forgotten)}. Raconte-les à la place de ceux que tu avais "
+                "choisis pour leur partie, et indique leurs identifiants dans \"articles\"."
+            )
         try:
             second_raw = _check_model_lines(llm.chat_json(system, request), subject)
             retry = _body(second_raw, main, second)
-            still = _missing_parts(second_raw, expected)
+            still = _missing_parts(second_raw, expected) + _missing_subjects(second_raw, required)
+            before = len(missing) + len(forgotten)
+            if still:
+                print(f"  ! Manque encore dans le podcast : {' ; '.join(still)}.")
             better = _is_good(retry, main) or _balance(retry, main) > _balance(body, main)
-            if len(still) < len(missing) or (len(still) == len(missing) and better):
+            if len(still) < before or (len(still) == before and better):
                 raw, body = second_raw, retry
         except (PodcastError, LLMError) as exc:
             print(f"  ! Seconde version du script impossible ({exc}) : on garde la première.")
