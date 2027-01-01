@@ -1,5 +1,5 @@
 {
- "fetched_at": "2027-01-01T13:58:39+00:00",
+ "fetched_at": "2027-01-01T18:08:21+00:00",
  "index_version": 5.1,
  "source": "https://artificialanalysis.ai/",
  "models": [
@@ -23,7 +23,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 11.54,
-   "speed": 122,
+   "speed": 121,
    "open_weights": false,
    "rank": 1
   },
@@ -71,7 +71,7 @@
    "price_in": 8,
    "price_out": 40,
    "cost_per_task": 9.33,
-   "speed": 46,
+   "speed": 47,
    "open_weights": false,
    "rank": 3
   },
@@ -94,7 +94,7 @@
    "price_in": 2,
    "price_out": 6,
    "cost_per_task": 2.98,
-   "speed": 151,
+   "speed": 150,
    "open_weights": false,
    "rank": 4
   },
@@ -118,7 +118,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 7.96,
-   "speed": 165,
+   "speed": 166,
    "open_weights": false,
    "rank": 5
   },
@@ -142,7 +142,7 @@
    "price_in": 3,
    "price_out": 15,
    "cost_per_task": 10.79,
-   "speed": 115,
+   "speed": 116,
    "open_weights": false,
    "rank": 6
   },
@@ -190,7 +190,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 8.74,
-   "speed": 77,
+   "speed": 78,
    "open_weights": false,
    "rank": 8
   },
@@ -214,7 +214,7 @@
    "price_in": 1.5,
    "price_out": 7.5,
    "cost_per_task": 3.78,
-   "speed": 226,
+   "speed": 227,
    "open_weights": false,
    "rank": 9
   },
@@ -238,7 +238,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 1.14,
-   "speed": 79,
+   "speed": 80,
    "open_weights": false,
    "rank": 10
   },
@@ -262,7 +262,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 12.24,
-   "speed": 161,
+   "speed": 160,
    "open_weights": false,
    "rank": 11
   },
@@ -286,7 +286,7 @@
    "price_in": 1.5,
    "price_out": 7.5,
    "cost_per_task": 3.72,
-   "speed": 196,
+   "speed": 197,
    "open_weights": false,
    "rank": 12
   },
@@ -358,7 +358,7 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 1.13,
-   "speed": 151,
+   "speed": 153,
    "open_weights": true,
    "rank": 15
   },
@@ -382,7 +382,7 @@
    "price_in": 2,
    "price_out": 10,
    "cost_per_task": 4.55,
-   "speed": 37,
+   "speed": 38,
    "open_weights": true,
    "rank": 16
   },
@@ -430,7 +430,7 @@
    "price_in": 0.35,
    "price_out": 1.4,
    "cost_per_task": 4.58,
-   "speed": 198,
+   "speed": 199,
    "open_weights": false,
    "rank": 18
   },
@@ -454,7 +454,7 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 1.17,
-   "speed": 224,
+   "speed": 225,
    "open_weights": true,
    "rank": 19
   },
@@ -478,7 +478,7 @@
    "price_in": 4,
    "price_out": 20,
    "cost_per_task": 8.32,
-   "speed": 244,
+   "speed": 245,
    "open_weights": false,
    "rank": 20
   },
@@ -526,7 +526,7 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "cost_per_task": 0.92,
-   "speed": 140,
+   "speed": 139,
    "open_weights": false,
    "rank": 22
   },
@@ -550,7 +550,7 @@
    "price_in": 1.4,
    "price_out": 4.4,
    "cost_per_task": 9.25,
-   "speed": 108,
+   "speed": 109,
    "open_weights": true,
    "rank": 23
   },
@@ -574,7 +574,7 @@
    "price_in": 0.21,
    "price_out": 0.6,
    "cost_per_task": 0.97,
-   "speed": 224,
+   "speed": 232,
    "open_weights": false,
    "rank": 24
   },
@@ -598,7 +598,7 @@
    "price_in": 0.07,
    "price_out": 0.35,
    "cost_per_task": 0.0932,
-   "speed": 282,
+   "speed": 280,
    "open_weights": false,
    "rank": 25
   },
@@ -622,7 +622,7 @@
    "price_in": 1,
    "price_out": 2.7,
    "cost_per_task": 1.9,
-   "speed": 166,
+   "speed": 165,
    "open_weights": false,
    "rank": 26
   },
@@ -646,7 +646,7 @@
    "price_in": 1,
    "price_out": 3,
    "cost_per_task": 2.15,
-   "speed": 328,
+   "speed": 327,
    "open_weights": false,
    "rank": 27
   },
@@ -717,7 +717,7 @@
    "price_in": 0.1,
    "price_out": 0.3,
    "cost_per_task": 0.57,
-   "speed": 322,
+   "speed": 327,
    "open_weights": false,
    "rank": 30
   },
@@ -788,7 +788,7 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 0.69,
-   "speed": 278,
+   "speed": 271,
    "open_weights": true,
    "rank": 33
   },
@@ -812,7 +812,7 @@
    "price_in": 0.3,
    "price_out": 1.2,
    "cost_per_task": 2.77,
-   "speed": 189,
+   "speed": 191,
    "open_weights": false,
    "rank": 34
   },
@@ -836,7 +836,7 @@
    "price_in": 0.3,
    "price_out": 0.9,
    "cost_per_task": 6.25,
-   "speed": 108,
+   "speed": 105,
    "open_weights": false,
    "rank": 35
   },
@@ -860,7 +860,7 @@
    "price_in": 0.28,
    "price_out": 1.13,
    "cost_per_task": 0.79,
-   "speed": 213,
+   "speed": 212,
    "open_weights": false,
    "rank": 36
   },
@@ -884,7 +884,7 @@
    "price_in": 0.3,
    "price_out": 1,
    "cost_per_task": 1.39,
-   "speed": 121,
+   "speed": 122,
    "open_weights": false,
    "rank": 37
   },
@@ -908,7 +908,7 @@
    "price_in": 0.43,
    "price_out": 0.87,
    "cost_per_task": 0.32,
-   "speed": 174,
+   "speed": 171,
    "open_weights": false,
    "rank": 38
   },
@@ -956,7 +956,7 @@
    "price_in": 0.1,
    "price_out": 0.5,
    "cost_per_task": 0.27,
-   "speed": 142,
+   "speed": 141,
    "open_weights": false,
    "rank": 40
   },
@@ -980,7 +980,7 @@
    "price_in": 0.7,
    "price_out": 2.1,
    "cost_per_task": 1.79,
-   "speed": 105,
+   "speed": 106,
    "open_weights": false,
    "rank": 41
   },
@@ -1004,7 +1004,7 @@
    "price_in": 0.06,
    "price_out": 0.36,
    "cost_per_task": 0.24,
-   "speed": 97,
+   "speed": 98,
    "open_weights": true,
    "rank": 42
   },
@@ -1028,7 +1028,7 @@
    "price_in": 0.1,
    "price_out": 0.4,
    "cost_per_task": 1.09,
-   "speed": 158,
+   "speed": 155,
    "open_weights": false,
    "rank": 43
   },
@@ -1051,7 +1051,7 @@
    "price_in": 0.07,
    "price_out": 0.28,
    "cost_per_task": 0.0675,
-   "speed": 126,
+   "speed": 125,
    "open_weights": true,
    "rank": 44
   },
@@ -1074,7 +1074,7 @@
    "price_in": 0.15,
    "price_out": 0.5,
    "cost_per_task": 0.72,
-   "speed": 109,
+   "speed": 107,
    "open_weights": false,
    "rank": 45
   },
@@ -1098,7 +1098,7 @@
    "price_in": 0.33,
    "price_out": 1.1,
    "cost_per_task": 0.38,
-   "speed": 369,
+   "speed": 365,
    "open_weights": false,
    "rank": 46
   },
@@ -1122,7 +1122,7 @@
    "price_in": 0.15,
    "price_out": 0.5,
    "cost_per_task": 0.7,
-   "speed": 354,
+   "speed": 358,
    "open_weights": true,
    "rank": 47
   },
@@ -1169,7 +1169,7 @@
    "price_in": 0.32,
    "price_out": 1.35,
    "cost_per_task": 0.17,
-   "speed": 103,
+   "speed": 102,
    "open_weights": false,
    "rank": 49
   },
@@ -1193,7 +1193,7 @@
    "price_in": 0,
    "price_out": 0,
    "cost_per_task": 0,
-   "speed": 258,
+   "speed": 260,
    "open_weights": false,
    "rank": 50
   }
