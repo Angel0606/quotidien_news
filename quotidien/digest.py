@@ -107,6 +107,7 @@ def _snapshot(articles: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             "launch": a.get("launch", False),
             "new_agent": a.get("new_agent", False),
             "survey": a.get("survey", False),
+            "medias": a.get("medias", 0),  # grande affaire : nombre de médias (voir affaires.py)
         }
         for a in articles
     }

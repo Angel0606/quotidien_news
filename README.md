@@ -5,7 +5,7 @@ Un magazine en ligne sur les **agents IA**, rédigé automatiquement chaque mati
 **👉 Lire le site : https://angel0606.github.io/quotidien_news/**
 
 - 📰 **Digest du jour** : une édition rédigée en français (« Aujourd'hui », sommaire, rubriques, « Les points essentiels », « Pourquoi ça compte », sources)
-- 🎧 **Podcast** : le digest en flash audio de trois minutes environ, lu par deux voix de synthèse, avec un flux à ajouter dans une appli de podcasts (`podcast.xml`)
+- 🎧 **Podcast** : le digest en flash audio de trois à quatre minutes selon l'actualité, lu par deux voix de synthèse, avec un flux à ajouter dans une appli de podcasts (`podcast.xml`)
 - 📅 **Revue de la semaine** : les faits marquants, les agents de la semaine, les sondages, la tendance
 - 🏆 **Quel modèle ?** : le classement des modèles d'IA, mis à jour chaque jour d'après [Artificial Analysis](https://artificialanalysis.ai/) (indice d'intelligence, prix, vitesse, meilleurs modèles ouverts, meilleur par domaine), avec une alerte quand un nouveau modèle entre dans le top 10 ; puis le tableau des agents par usage et les sondages
 - ✍️ **Prompting** : les bases qui marchent (exemples avant/après), le prompt qui améliore vos prompts, les guides officiels, une fiche rédigée chaque semaine et l'actu des méthodes

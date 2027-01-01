@@ -3,7 +3,7 @@ enabled: true
 title: Quotidien IA
 description: >-
   Le flash quotidien des agents IA : lancements, études, lois, cybersécurité
-  et santé, en trois minutes environ. Texte et voix générés par une IA à partir des sources citées sur le site.
+  et santé, en trois à quatre minutes. Texte et voix générés par une IA à partir des sources citées sur le site.
 author: Quotidien IA
 
 # Adresse PUBLIQUE écrite dans le flux, que Spotify utilise pour vérifier que le

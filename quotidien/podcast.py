@@ -41,7 +41,7 @@ Règles impératives :
 5. {main} raconte : pour chaque sujet, 3 à 5 phrases complètes (50 à 70 mots) qui disent ce qui se passe, comment ça marche et pour qui. {second} complète en 1 ou 2 phrases courtes (15 à 25 mots) : elle apporte une précision, un chiffre, une réserve ou ce que ça change pour l'auditeur, tirés du digest eux aussi. Pas de bavardage, pas de « absolument » ni de « tout à fait », et ils ne s'appellent jamais par leur nom.
 6. Une réplique de {main} puis une de {second} par sujet. {main} dit au moins les deux tiers du texte.
 7. N'écris ni bonjour, ni date, ni au revoir : ils sont ajoutés automatiquement.
-8. "partie" indique de quoi parle la réplique : "agents", "modele", "loi", "cyber" ou "bio". "articles" reprend les identifiants d'articles du sujet raconté, tels que fournis (liste vide s'il n'y en a pas).
+8. "partie" indique de quoi parle la réplique : "agents", "affaire", "modele", "loi", "cyber" ou "bio". "articles" reprend les identifiants d'articles du sujet raconté, tels que fournis (liste vide s'il n'y en a pas).
 9. Réponds uniquement en JSON : {"repliques": [{"voix": "{main}", "partie": "agents", "articles": ["id"], "texte": "..."}, {"voix": "{second}", "partie": "agents", "articles": ["id"], "texte": "..."}]}"""
 
 PLAN_SIMPLE = (
@@ -53,6 +53,14 @@ PLAN_THEMES = (
     "ce que ça change. Ensuite la séquence « Lois, cyber et santé », annoncée en une courte phrase, avec exactement un sujet "
     "par thème dans l'ordre loi, cyber, bio, tiré de \"sequence_themes\" : {main} présente le sujet, {second} donne ce qu'il faut "
     "retenir. Si un thème est vide, {main} dit en une phrase qu'il n'y a rien de marquant. Ne traite pas deux fois le même sujet."
+)
+# Grandes affaires : sujets en plus les jours chargés, l'épisode s'allonge d'autant.
+BIG_STORIES, BIG_MEDIAS = 2, 6  # au plus 2, suivies chacune par au moins 6 médias
+BIG_WORDS = (80, 95)  # mots ajoutés par affaire (minimum, maximum)
+BIG_RULES = (
+    " En plus des sujets ci-dessus, et sans en retirer aucun, raconte au début de l'épisode chaque sujet de "
+    "\"grandes_affaires\" : une réplique de {main} puis une de {second} par affaire, avec \"partie\": \"affaire\". "
+    "Ces affaires ne comptent pas parmi les sujets du digest demandés : choisis-en d'autres."
 )
 THEME_PARTS = {"loi", "cyber", "bio"}
 # Séquence « Nouveaux modèles »
@@ -77,7 +85,7 @@ MODEL_USE = (
 # Avant cette heure (Paris), on attend le passage suivant plutôt que de faire un épisode sans la séquence.
 WAIT_THEMES_UNTIL = (6, 30)
 
-MIN_WORDS, MAX_WORDS = 150, 1000
+MIN_WORDS, MAX_WORDS = 150, 1200
 # Visé : si le premier jet est trop court ou si la seconde voix domine, on en demande un autre.
 GOOD_WORDS, GOOD_SHARE = 360, 0.6
 # Débit de parole plausible (mots par minute) : en dehors, l'audio est tronqué ou défectueux.
@@ -246,6 +254,19 @@ def _is_good(body: list[tuple[str, str]], main: str) -> bool:
     return words >= GOOD_WORDS and share >= GOOD_SHARE
 
 
+def big_stories(edition: dict[str, Any], selection: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Sujets du digest suivis par beaucoup de médias, hors ceux déjà racontés dans la séquence des thèmes."""
+    leads = {i for topics in (selection or {"content": {}})["content"].values() for t in topics[:1] for i in t["articles"]}
+    snapshot = edition.get("articles", {})
+    found = []
+    for rubrique in edition["content"]["rubriques"]:
+        for s in rubrique["sujets"]:
+            medias = max((snapshot.get(i, {}).get("medias", 0) for i in s["articles"]), default=0)
+            if medias >= BIG_MEDIAS and not leads & set(s["articles"]):
+                found.append((medias, s))
+    return [s for _, s in sorted(found, key=lambda f: f[0], reverse=True)[:BIG_STORIES]]
+
+
 def make_script(
     edition: dict[str, Any],
     llm: LLM,
@@ -260,13 +281,18 @@ def make_script(
     """
     main, second = voices
     new_model = bool(subject) and subject["cas"] == "nouveau"
-    length = "550 à 700" if selection else "450 à 600"
-    longer = "620 à 780" if selection else "520 à 680"
+    big = big_stories(edition, selection)
+
+    def words_range(low: int, high: int) -> str:
+        return f"{low + BIG_WORDS[0] * len(big)} à {high + BIG_WORDS[1] * len(big)}"
+
+    length = words_range(550, 700) if selection else words_range(450, 600)
+    longer = words_range(620, 780) if selection else words_range(520, 680)
     if new_model:
         length = longer
     elif subject:
         length = f"{length} (ou {longer} avec la séquence « Nouveaux modèles »)"
-    plan = PLAN_THEMES if selection else PLAN_SIMPLE
+    plan = (PLAN_THEMES if selection else PLAN_SIMPLE) + (BIG_RULES if big else "")
     if subject:
         plan += " " + MODEL_RULES + (MODEL_NEW if new_model else MODEL_USE)
     system = (
@@ -282,6 +308,8 @@ def make_script(
             for theme, topics in selection["content"].items()
         }
         request += "\n\nsequence_themes :\n" + json.dumps(leads, ensure_ascii=False)
+    if big:
+        request += "\n\ngrandes_affaires :\n" + json.dumps(big, ensure_ascii=False)
     if new_model:
         request += "\n\nnouveau_modele :\n" + json.dumps(subject["fiche"], ensure_ascii=False)
     elif subject:
@@ -289,7 +317,7 @@ def make_script(
             json.dumps(digest._payload(a), ensure_ascii=False) for a in subject["articles"]
         )
     request += memoire.block(already or [])
-    expected = (THEME_PARTS if selection else set()) | ({"modele"} if new_model else set())
+    expected = (THEME_PARTS if selection else set()) | ({"modele"} if new_model else set()) | ({"affaire"} if big else set())
 
     raw = _check_model_lines(llm.chat_json(system, request), subject)
     body = _body(raw, main, second)

@@ -195,3 +195,37 @@ def test_episode_redone_when_digest_rewritten(tmp_path):
         assert make(tmp_path, Voice((200, tone(150))), rewritten) is not None  # voix changée
     finally:
         CFG["voices"] = before
+
+
+def test_busy_days_add_subjects_and_length(tmp_path):
+    ed = edition(tmp_path)
+    parts = ("affaire", "agents", "loi", "cyber", "bio")
+    answer = {"repliques": [{"voix": "Achird", "partie": p, "texte": "mot " * 150} for p in parts]}
+
+    def prompts(ed, chosen):
+        llm = FakeLLM(answer)
+        seen = []
+        chat = llm.chat_json
+        llm.chat_json = lambda system, user: seen.append(system) or chat(system, user)
+        podcast.make_script(ed, llm, CFG["voices"], chosen)
+        return seen[0], llm.prompts[0]
+
+    system, request = prompts(ed, selection())
+    assert "550 à 700 mots" in system and "grandes_affaires" not in system + request  # jour calme
+
+    story = ed["content"]["rubriques"][0]["sujets"][0]
+    ed["articles"][story["articles"][0]]["medias"] = 9
+    system, request = prompts(ed, selection())
+    assert "630 à 795 mots" in system and "{main}" not in system
+    assert story["titre"] in request.split("grandes_affaires :")[1]
+
+    # Déjà racontée dans la séquence Lois, cyber et santé : pas deux fois.
+    chosen = selection()
+    chosen["content"]["cyber"][0]["articles"] = story["articles"]
+    assert podcast.big_stories(ed, chosen) == []
+
+
+def test_digest_keeps_the_number_of_medias():
+    article = make_data()["articles"]
+    a = next(iter(article.values()))
+    assert digest._snapshot([a | {"medias": 7}])[a["id"]]["medias"] == 7
