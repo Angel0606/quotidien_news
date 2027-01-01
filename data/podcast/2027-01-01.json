@@ -1,10 +1,10 @@
 {
  "kind": "podcast",
  "key": "2027-01-01",
- "generated_at": "2027-01-01T07:57:20+00:00",
- "digest_at": "2027-01-01T07:57:20+00:00",
- "title": "Anthropic s'excuse pour des fuites de données et Musk coupe l'accès de SpaceX",
- "description": "Anthropic fait face à de vives critiques suite à des erreurs de transmission de données d'utilisateurs et à une fuite supposée concernant son agent Claude. En parallèle, Elon Musk a restreint l'accès aux technologies d'Anthropic chez SpaceX et Tesla.",
+ "generated_at": "2027-01-01T09:47:26+00:00",
+ "digest_at": "2027-01-01T09:46:53+00:00",
+ "title": "Anthropic a transmis des titres de conversations par erreur ; Musk coupe l'accès à Claude",
+ "description": "Anthropic reconnaît avoir envoyé par erreur à son prestataire antifraude Sift des titres de conversations avec Claude, mais pas les conversations complètes. En parallèle, Elon Musk a coupé l'accès aux technologies d'Anthropic chez SpaceX et Tesla.",
  "voices": [
   "Achird",
   "Aoede"
@@ -12,59 +12,75 @@
  "turns": [
   {
    "voice": "Achird",
-   "text": "Bonjour, et bienvenue dans Quotidien IA. Nous sommes le vendredi premier janvier 2027. Le texte et les voix de cet épisode sont générés par une intelligence artificielle. La plateforme de gestion de flotte WhatsGPS accueille un nouvel outil spécialisé. L'agent IA baptisé Woki y fait son entrée pour transformer l'analyse des données de transport. Les gestionnaires peuvent désormais piloter et interroger les informations de leurs véhicules directement en langage naturel grâce à une interface conversationnelle intégrée."
+   "text": "Bonjour, et bienvenue dans Quotidien IA. Nous sommes le vendredi premier janvier 2027. Le texte et les voix de cet épisode sont générés par une intelligence artificielle. Nous ouvrons cet épisode avec les remous chez Meta. Alexandr Wang, le responsable de l'intelligence artificielle au sein du groupe, a officiellement présenté ses excuses publiques. Cette démarche intervient après une vague de réprobation provoquée par ses déclarations controversées au sujet des humains. Ces prises de position avaient suscité un vif émoi ces derniers jours."
   },
   {
    "voice": "Aoede",
-   "text": "Cette nouveauté illustre la pénétration directe des agents autonomes au cœur des logiciels métiers les plus spécialisés."
+   "text": "Cette mise au point rappelle à quel point chaque prise de parole des dirigeants de la tech pèse sur l'image de leur entreprise."
   },
   {
    "voice": "Achird",
-   "text": "L'adoption des agents autonomes par les entreprises ne se fait pas sans heurt. Une récente étude menée par l'Institut des directeurs en Nouvelle-Zélande montre la fréquence des dysfonctionnements sur le terrain. La quasi-totalité des organisations interrogées dans le pays déclare avoir déjà été confrontée à des erreurs commises par leurs agents IA."
+   "text": "L'autre grande affaire du jour concerne Elon Musk, qui a brutalement coupé l'accès aux technologies d'Anthropic chez SpaceX et Tesla. Les ingénieurs de ces deux entreprises ne peuvent plus employer les outils de cette jeune pousse. À l'origine de cette rupture se trouve un litige majeur lié à l'utilisation de données pour l'entraînement du modèle concurrent Grok."
   },
   {
    "voice": "Aoede",
-   "text": "Quatre-vingt-dix-neuf pour cent des entreprises sondées rapportent des défaillances, ce qui impose une supervision humaine rigoureuse."
+   "text": "Les tensions s'accentuent nettement entre géants de l'intelligence artificielle autour de la protection et du partage de leurs technologies."
   },
   {
    "voice": "Achird",
-   "text": "Tensions au sommet chez les géants technologiques. Elon Musk a brusquement coupé l'accès aux outils d'Anthropic pour l'ensemble des salariés de SpaceX et Tesla. La raison officielle repose sur un différend majeur concernant l'utilisation croissante d'IA tierces pour entraîner le modèle concurrent nommé Grok."
+   "text": "Parlons maintenant des agents autonomes et des applications du quotidien, avec le déploiement de Woki. Cet agent d'intelligence artificielle vient d'être intégré à la plateforme spécialisée WhatsGPS. L'outil est conçu pour les professionnels gérant des parcs automobiles, qui peuvent désormais interagir directement avec leurs données en langage naturel. Il suffit de dialoguer avec l'agent pour suivre et piloter les véhicules."
   },
   {
    "voice": "Aoede",
-   "text": "Les équipes des deux entreprises n'ont plus le droit d'utiliser les services de Claude pour leurs tâches."
+   "text": "C'est une nouvelle preuve de l'arrivée très concrète des interfaces conversationnelles dans les logiciels métiers les plus pointus."
   },
   {
    "voice": "Achird",
-   "text": "Du côté des modèles, SpaceX a lancé Grok 5 le jeudi trente et un décembre deux mille vingt-six. Il se positionne au quatrième rang sur cinquante du classement d'Artificial Analysis. Ce modèle enregistre ses meilleurs résultats dans la finance et la comptabilité où il est cinquième, en stratégie et opérations au même rang, et se place sixième en ingénierie. Son coût est fixé à deux dollars par million de jetons en entrée et six dollars en sortie."
+   "text": "Du côté des performances logicielles, le modèle Grok cinq fait parler de lui. Il s'est hissé à la première place du benchmark FrontierRSI, une grille d'évaluation qui mesure les capacités d'auto-amélioration des systèmes autonomes. Le modèle se démarque notamment dans le travail de connaissance et les tâches de recherche scientifique avancée, selon les données confirmées par Elon Musk."
   },
   {
    "voice": "Aoede",
-   "text": "Selon des données confirmées par Elon Musk, ce système prend la tête du benchmark d'auto-amélioration nommé FrontierRSI."
+   "text": "Ce benchmark permet d'observer comment les modèles les plus avancés progressent pour exécuter des raisonnements et des travaux intellectuels complexes."
   },
   {
    "voice": "Achird",
-   "text": "Passons maintenant à notre séquence consacrée aux lois, à la cybersécurité et à la santé. Une action collective a été déposée aux États-Unis contre Anthropic. La plainte accuse l'application de bureau Claude Desktop d'exécuter des vérifications d'appareils non divulguées via le logiciel Umber Finch, agissant comme un outil de surveillance."
+   "text": "Mais sur le terrain professionnel, l'adoption de ces technologies ne va pas sans heurts. Selon un sondage mené par l'Institut des directeurs en Nouvelle-Zélande, quatre-vingt-dix-neuf pour cent des organisations locales interrogées affirment avoir subi des dysfonctionnements avec leurs agents d'intelligence artificielle. Ces erreurs concernent la quasi-totalité des structures ayant sauté le pas dans le pays."
   },
   {
    "voice": "Aoede",
-   "text": "Les utilisateurs de la version ordinateur sur la période visée pourraient rejoindre ce recours en justice."
+   "text": "Ce résultat marquant souligne la nécessité absolue de contrôler et d'encadrer rigoureusement les agents avant de leur déléguer des tâches critiques."
   },
   {
    "voice": "Achird",
-   "text": "Sur le plan de la sécurité des données, Anthropic a admis un incident critique d'envoi involontaire. L'entreprise a transmis par erreur deux années d'historique de données de ses utilisateurs à une société externe baptisée Sift. La direction a présenté ses excuses officielles."
+   "text": "Nous arrivons à la séquence sur les nouveaux modèles, avec la sortie officielle de Grok cinq par SpaceX, intervenue le jeudi trente-et-un décembre deux mille vingt-six. Selon les mesures indépendantes réalisées par Artificial Analysis, le modèle se positionne quatrième sur cinquante. Il affiche ses capacités les plus notables au cinquième rang pour la finance et la comptabilité, ainsi qu'en stratégie et opérations, et au sixième rang pour l'ingénierie. Côté tarifs, SpaceX facture l'utilisation de Grok cinq à deux dollars par million de jetons en entrée, et six dollars par million de jetons en sortie."
   },
   {
    "voice": "Aoede",
-   "text": "Des audits internes sont lancés pour mesurer la quantité exacte de données transférées à votre insu."
+   "text": "Ce modèle propose ainsi une tarification modérée pour des compétences orientées vers la gestion d'entreprise et les calculs techniques."
   },
   {
    "voice": "Achird",
-   "text": "Dans le domaine de la biotechnologie, l'entreprise Terray a finalisé une importante levée de fonds en Série C de cent cinquante-sept millions de dollars. Ces capitaux serviront à concevoir de nouvelles petites molécules thérapeutiques grâce au déploiement d'agents autonomes."
+   "text": "Place maintenant à notre séquence Lois, cyber et santé. Côté législation, le sénateur américain John Curtis vient de déposer au Sénat des États-Unis une proposition de loi intitulée Doctors Not AI Act. Ce texte porte le numéro d'enregistrement S six mille soixante-deux. Il vise à encadrer strictement la place des algorithmes pour s'assurer que les professionnels de santé humains restent au cœur des décisions médicales."
   },
   {
    "voice": "Aoede",
-   "text": "La découverte automatisée de médicaments par l'intelligence artificielle continue de captiver les investisseurs majeurs. Toutes les sources sont sur le site."
+   "text": "Le texte doit désormais être examiné par les parlementaires pour fixer les limites juridiques de l'assistance médicale automatisée."
+  },
+  {
+   "voice": "Achird",
+   "text": "Sur le front de la cybersécurité, la situation se tend nettement sur la côte est des États-Unis. La gouverneure de l'État de Virginie a officiellement déclaré l'état d'urgence pour protéger les administrations publiques. Cette décision fait suite à une vague d'attaques informatiques sophistiquées ciblant les agences gouvernementales, des offensives directement facilitées et accélérées par des outils d'intelligence artificielle."
+  },
+  {
+   "voice": "Aoede",
+   "text": "C'est une réponse politique et technique exceptionnelle face au détournement croissant des modèles à des fins d'intrusion massive."
+  },
+  {
+   "voice": "Achird",
+   "text": "Pour clore ce tour d'horizon avec la recherche et la santé, l'entreprise Terray réalise une avancée financière majeure. La société a réuni cent cinquante-sept millions de dollars lors d'un tour de table en série C. Cet investissement servira à développer ses agents autonomes spécialisés dans la modélisation et la découverte de nouvelles petites molécules thérapeutiques pour concevoir des médicaments."
+  },
+  {
+   "voice": "Aoede",
+   "text": "Les investissements massifs confirment l'intérêt croissant du secteur pharmaceutique pour l'accélération de la recherche par les agents. Toutes les sources sont sur le site."
   },
   {
    "voice": "Achird",
@@ -76,6 +92,14 @@
    "titre": "Lancement de l'agent IA Woki pour la gestion de flotte",
    "articles": [
     "622eaf60ecea49cd"
+   ]
+  },
+  {
+   "titre": "Grok 5 prend la tête du classement FrontierRSI",
+   "articles": [
+    "06d2744b232d1cf7",
+    "46ef7cd5c1333a8f",
+    "3c8da843a2a499da"
    ]
   },
   {
@@ -94,22 +118,22 @@
    ]
   },
   {
-   "titre": "Action en justice contre Anthropic concernant Claude Desktop",
+   "titre": "Excuses de la direction de Meta après des propos polémiques",
    "articles": [
-    "2acfe0844436e316",
-    "e8fcf500a137be4e"
+    "85c7055622d85950",
+    "299d0cbd217f5350"
    ]
   },
   {
-   "titre": "Anthropic reconnaît le partage involontaire de données d'utilisateurs",
+   "titre": "Proposition de loi « Doctors Not AI Act » aux États-Unis",
    "articles": [
-    "b17822f40a40a185",
-    "863346cc22b2cfde",
-    "2efbd64caef9d3f0",
-    "ffe24bc25b0a1661",
-    "4e4482d8aa7d596e",
-    "5d1fba857cfd2570",
-    "1f2c05957c9b973b"
+    "38edab6a01a5fd87"
+   ]
+  },
+  {
+   "titre": "L'État de Virginie déclare l'état d'urgence après des cyberattaques dopées à l'IA",
+   "articles": [
+    "11193879d5025729"
    ]
   },
   {
@@ -119,17 +143,15 @@
    ]
   },
   {
-   "titre": "Nouvelle action en justice contre Anthropic pour surveillance cachée",
+   "titre": "Proposition de loi américaine pour encadrer l'IA dans le secteur médical",
    "articles": [
-    "2acfe0844436e316"
+    "38edab6a01a5fd87"
    ]
   },
   {
-   "titre": "Anthropic reconnaît une fuite de données utilisateur vers un tiers",
+   "titre": "L'État de Virginie décrète l'état d'urgence face aux cyberattaques assistées par IA",
    "articles": [
-    "863346cc22b2cfde",
-    "af1617565d00a497",
-    "1f2c05957c9b973b"
+    "11193879d5025729"
    ]
   },
   {
@@ -150,8 +172,8 @@
   "articles": []
  },
  "themes_at": "2027-01-01T07:57:20+00:00",
- "duration": 170,
- "size": 2035584,
- "model": "gemini-3.5-flash",
+ "duration": 262,
+ "size": 3144960,
+ "model": "gemini-3.8-flash",
  "voice_model": "gemini-3.8-flash-tts"
 }
