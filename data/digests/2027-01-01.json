@@ -1,34 +1,34 @@
 {
  "kind": "digest",
  "key": "2027-01-01",
- "generated_at": "2027-01-01T07:30:30+00:00",
+ "generated_at": "2027-01-01T07:57:20+00:00",
  "window_start": "2026-12-31T11:34:30+00:00",
- "window_end": "2027-01-01T07:30:30+00:00",
+ "window_end": "2027-01-01T07:57:20+00:00",
  "llm": true,
  "model": "gemini-3.5-flash",
  "content": {
-  "titre": "Lancements d'agents IA, classements et enjeux de sécurité pour 2027",
-  "chapo": "L'année 2027 s'ouvre avec l'arrivée de nouveaux agents spécialisés et la publication de plusieurs classements et études d'impact. La sécurité des systèmes autonomes et les batailles juridiques restent des sujets centraux pour les entreprises.",
+  "titre": "Anthropic s'excuse pour des fuites de données et Musk coupe l'accès de SpaceX",
+  "chapo": "Anthropic fait face à de vives critiques suite à des erreurs de transmission de données d'utilisateurs et à une fuite supposée concernant son agent Claude. En parallèle, Elon Musk a restreint l'accès aux technologies d'Anthropic chez SpaceX et Tesla.",
   "aujourdhui": [
    {
-    "emoji": "🚚",
-    "texte": "Lancement de l'agent Woki sur la plateforme WhatsGPS pour la gestion de flottes."
+    "emoji": "🚨",
+    "texte": "Anthropic a envoyé par erreur deux ans de données d'utilisateurs de Claude à une entreprise tierce."
    },
    {
-    "emoji": "📊",
-    "texte": "Une étude révèle que 99 % des entreprises néo-zélandaises ont rencontré des erreurs d'agents IA."
+    "emoji": "🚫",
+    "texte": "Elon Musk a coupé l'accès aux IA d'Anthropic au sein de SpaceX et Tesla."
    },
    {
-    "emoji": "⚡",
-    "texte": "Grok 5 prend la tête du classement FrontierRSI sur l'auto-amélioration des IA."
+    "emoji": "🏆",
+    "texte": "Grok 5 se classe premier sur le benchmark d'auto-amélioration FrontierRSI."
    },
    {
-    "emoji": "🔒",
-    "texte": "L'État de Virginie déclare l'état d'urgence face à l'augmentation des cyberattaques dopées à l'IA."
+    "emoji": "📱",
+    "texte": "L'agent IA Woki fait son arrivée sur la plateforme de gestion de flotte WhatsGPS."
    },
    {
-    "emoji": "🤝",
-    "texte": "Samsung détaille l'utilisation de multi-agents sur Amazon Bedrock AgentCore pour 2,1 milliards d'utilisateurs."
+    "emoji": "⚠️",
+    "texte": "L'État de Virginie déclare l'état d'urgence face à l'augmentation des cyberattaques alimentées par l'IA."
    }
   ],
   "rubriques": [
@@ -38,36 +38,22 @@
     "label": "Agents : lancements et mises à jour",
     "sujets": [
      {
-      "titre": "Woki, un nouvel agent de conversation pour la gestion de flottes",
+      "titre": "Lancement de l'agent IA Woki pour la gestion de flotte",
       "articles": [
        "622eaf60ecea49cd"
       ],
-      "resume": "L'agent IA Woki a été lancé sur la plateforme WhatsGPS (à confirmer). Il vise à offrir une nouvelle expérience conversationnelle pour le suivi et la gestion de flottes de véhicules.",
+      "resume": "L'agent IA Woki a été lancé sur la plateforme WhatsGPS. Il apporte une nouvelle expérience conversationnelle pour la gestion de flotte automobile.",
       "points": [
        {
-        "label": "Cas d'usage",
-        "texte": "Assister la gestion logistique et le suivi de véhicules via une interface conversationnelle."
+        "label": "Gestion de flotte",
+        "texte": "Woki s'intègre directement à WhatsGPS pour interagir avec les utilisateurs."
        },
        {
-        "label": "Source",
-        "texte": "L'annonce provient d'une source peu connue et reste à confirmer."
+        "label": "Expérience conversationnelle",
+        "texte": "Il permet de piloter les données de flotte via une interface en langage naturel."
        }
       ],
-      "pourquoi": "Cette intégration montre la spécialisation croissante des agents IA dans des outils métiers sectoriels comme la logistique."
-     },
-     {
-      "titre": "FrostWire présente fw, un client BitTorrent pour agents IA",
-      "articles": [
-       "9d70af910dd7192a"
-      ],
-      "resume": "FrostWire a annoncé le lancement de « fw », un client BitTorrent spécifiquement conçu pour être manipulé par des agents autonomes.",
-      "points": [
-       {
-        "label": "Usage machine",
-        "texte": "Permet aux agents d'interagir directement avec le protocole BitTorrent."
-       }
-      ],
-      "pourquoi": "Cela illustre l'apparition d'infrastructures et d'outils logiciels repensés exclusivement pour les agents autonomes."
+      "pourquoi": "Cet outil montre l'intégration croissante des agents IA conversationnels dans les logiciels métiers spécialisés."
      }
     ]
    },
@@ -77,52 +63,38 @@
     "label": "Quel agent choisir ? Sondages, études, classements",
     "sujets": [
      {
-      "titre": "Grok 5 s'impose en tête du classement FrontierRSI",
+      "titre": "Grok 5 prend la tête du classement FrontierRSI",
       "articles": [
        "06d2744b232d1cf7",
        "46ef7cd5c1333a8f",
        "3c8da843a2a499da"
       ],
-      "resume": "Grok 5 est arrivé en première position du benchmark FrontierRSI axé sur l'auto-amélioration de l'IA et le travail de connaissance. Le modèle s'est hissé à la troisième place globale du classement.",
+      "resume": "Grok 5 a atteint la première place du benchmark FrontierRSI mesurant l'auto-amélioration des IA. Il se distingue particulièrement dans le travail de connaissance et la recherche en IA.",
       "points": [
        {
-        "label": "Auto-amélioration",
-        "texte": "Grok 5 occupe la 1re place sur les tests d'auto-amélioration et de recherche IA."
+        "label": "Première place",
+        "texte": "Grok 5 s'impose en tête du benchmark d'auto-amélioration selon les informations confirmées par Elon Musk."
        },
        {
-        "label": "Changement de nom",
-        "texte": "SpaceX Super Intelligence (ex-SpaceXSI) a publié ce modèle en fin d'année."
+        "label": "Domaines phares",
+        "texte": "Le modèle surpasse ses concurrents dans les tâches de recherche et de travail intellectuel."
        }
       ],
-      "pourquoi": "Ces performances fournissent un repère pour évaluer les capacités de raisonnement autonome des derniers modèles."
+      "pourquoi": "Ces résultats aident à évaluer les performances des derniers modèles avancés pour des tâches complexes."
      },
      {
       "titre": "99 % des entreprises néo-zélandaises confrontées à des erreurs d'agents IA",
       "articles": [
        "099240c890b4f2cb"
       ],
-      "resume": "Un sondage réalisé par l'Institute of Directors (IoD) indique que 99 % des entreprises interrogées en Nouvelle-Zélande ont fait face à des erreurs causées par des agents IA.",
+      "resume": "Selon un sondage de l'IoD, la quasi-totalité des entreprises interrogées en Nouvelle-Zélande a rencontré des erreurs lors de l'utilisation d'agents IA.",
       "points": [
        {
-        "label": "Taux d'erreur élevé",
-        "texte": "La quasi-totalité des entreprises sondées rapporte des défaillances liées à l'automatisation par agent."
+        "label": "Erreurs fréquentes",
+        "texte": "99 % des entreprises sondées rapportent avoir subi des dysfonctionnements ou erreurs liés à leurs agents."
        }
       ],
-      "pourquoi": "Ce chiffre rappelle l'importance de mettre en place un contrôle humain rigoureux lors du déploiement d'agents autonomes."
-     },
-     {
-      "titre": "Évaluation de Claude Code sur les tests FastAPI",
-      "articles": [
-       "d00cb33add82f3cb"
-      ],
-      "resume": "Un benchmark sur l'agent de codage Claude Code (sorti en 2025) a identifié la présence d'authentifications personnalisées dans chaque test FastAPI évalué.",
-      "points": [
-       {
-        "label": "Agent de codage",
-        "texte": "L'agent Claude Code continue de faire l'objet de tests de performance sur la génération de code."
-       }
-      ],
-      "pourquoi": "Ces analyses permettent aux développeurs de mieux cerner le comportement des agents lors de la génération de structures d'authentification."
+      "pourquoi": "Ce chiffre rappelle l'importance de vérifier et d'encadrer le travail des agents autonomes en entreprise."
      }
     ]
    },
@@ -132,42 +104,40 @@
     "label": "Les grands acteurs",
     "sujets": [
      {
-      "titre": "Samsung automatise ses opérations pour 2,1 milliards d'utilisateurs avec AWS",
+      "titre": "Elon Musk coupe l'accès d'Anthropic chez SpaceX et Tesla",
       "articles": [
-       "0d69908df2ebc3a6",
-       "7a8c30dd81d880ab"
+       "1d40ee8232084770",
+       "3b0c467907205748",
+       "b88edae56efb77c8",
+       "54802788937a2fc4"
       ],
-      "resume": "L'équipe SRE de Samsung Account utilise un système multi-agents AIOps basé sur Amazon Bedrock AgentCore. Le dispositif gère au quotidien une plateforme comptant environ 2,1 milliards d'utilisateurs avec une supervision humaine.",
+      "resume": "Elon Musk a désactivé l'accès aux technologies d'Anthropic au sein de SpaceX et Tesla. Cette décision fait suite à un différend concernant l'utilisation de données pour l'entraînement du modèle Grok.",
       "points": [
        {
-        "label": "Architecture",
-        "texte": "Système multi-agents gérant les opérations, la surveillance et l'évaluation."
+        "label": "Accès révoqué",
+        "texte": "Les équipes de SpaceX et Tesla ne peuvent plus utiliser les services d'Anthropic."
        },
        {
-        "label": "Échelle",
-        "texte": "Utilisé pour maintenir les services d'un compte mondial à très haute charge."
+        "label": "Conflit d'entraînement",
+        "texte": "Le désaccord porte sur l'utilisation d'IA pour entraîner le modèle concurrent Grok."
        }
       ],
-      "pourquoi": "Un exemple concret montrant comment les très grandes entreprises organisent la transition de leurs équipes vers l'ingénierie dirigée par les agents."
+      "pourquoi": "Cette rupture illustre les tensions croissantes entre les grands acteurs de l'IA sur le partage et la protection de leurs technologies."
      },
      {
-      "titre": "Usage massif des agents en interne chez Anthropic et conseils d'OpenAI",
+      "titre": "Excuses de la direction de Meta après des propos polémiques",
       "articles": [
-       "5ccae64757952c80",
-       "47fb6da544a5e76b"
+       "85c7055622d85950",
+       "299d0cbd217f5350"
       ],
-      "resume": "Anthropic indique déployer dix fois plus d’agents IA que de collaborateurs humains au sein de ses équipes. De son côté, OpenAI a partagé les trois erreurs majeures à éviter lors de la mise en production d'agents.",
+      "resume": "Alexandr Wang, responsable de l'IA chez Meta, a présenté ses excuses suite à des remarques controversées au sujet des humains.",
       "points": [
        {
-        "label": "Rapport agents/humains",
-        "texte": "Anthropic utilise les agents à grande échelle pour ses propres besoins d'ingénierie."
-       },
-       {
-        "label": "Recommandations",
-        "texte": "OpenAI met en garde contre les pièges classiques du passage en production."
+        "label": "Excuses publiques",
+        "texte": "Le dirigeant est revenu sur ses déclarations récentes ayant provoqué une vive réprobation."
        }
       ],
-      "pourquoi": "Ces retours d'expérience apportent des repères utiles aux organisations qui conçoivent leurs propres architectures d'agents."
+      "pourquoi": "Les prises de position des responsables de l'IA restent sous le feu des projecteurs et influencent la perception publique de ces entreprises."
      }
     ]
    },
@@ -177,26 +147,33 @@
     "label": "Lois et régulation",
     "sujets": [
      {
-      "titre": "Propositions de lois et litiges judiciaires autour des acteurs de l'IA aux États-Unis",
+      "titre": "Proposition de loi « Doctors Not AI Act » aux États-Unis",
       "articles": [
-       "38edab6a01a5fd87",
-       "d6f77bb89b79fbf9",
-       "e8fcf500a137be4e",
-       "2acfe0844436e316",
-       "1f2c05957c9b973b"
+       "38edab6a01a5fd87"
       ],
-      "resume": "Aux États-Unis, le sénateur John R. Curtis a introduit le projet de loi « Doctors Not AI Act ». En parallèle, la justice a refusé de réintégrer 25 salariés de Meta, tandis qu'Anthropic fait face à des plaintes en recours collectif concernant la confidentialité de Claude Desktop, ce qui a mené la direction de l'entreprise à s'excuser et ordonner des audits.",
+      "resume": "Le sénateur américain John R. Curtis a introduit le projet de loi S. 6062, intitulé « Doctors Not AI Act », visant à encadrer l'usage de l'IA dans le domaine médical.",
       "points": [
        {
-        "label": "Projet de loi US",
-        "texte": "Proposition du texte S. 6062 (« Doctors Not AI Act ») déposée au Sénat américain."
-       },
-       {
-        "label": "Confidentialité et justice",
-        "texte": "Recours collectif ciblant les vérifications système de l'application Claude Desktop."
+        "label": "Texte proposé",
+        "texte": "Le projet de loi a été déposé au Sénat américain et doit encore être examiné."
        }
       ],
-      "pourquoi": "Le cadre légal et judiciaire entourant l'usage et la confidentialité des agents IA se renforce progressivement."
+      "pourquoi": "Cette initiative législative témoigne de la volonté d'encadrer strictement la place de l'IA face aux professionnels de santé."
+     },
+     {
+      "titre": "Action en justice contre Anthropic concernant Claude Desktop",
+      "articles": [
+       "2acfe0844436e316",
+       "e8fcf500a137be4e"
+      ],
+      "resume": "Anthropic fait l'objet d'une action en justice collective aux États-Unis concernant des vérifications d'appareils non divulguées via l'application Claude Desktop.",
+      "points": [
+       {
+        "label": "Recours collectif",
+        "texte": "La plainte vise le contrôle dissimulé des appareils exécuté par l'application de bureau."
+       }
+      ],
+      "pourquoi": "Les litiges juridiques sur le respect de la vie privée par les logiciels d'IA se multiplient."
      }
     ]
    },
@@ -206,24 +183,46 @@
     "label": "Cybersécurité et dérives",
     "sujets": [
      {
-      "titre": "État d'urgence en Virginie et menaces accrues liées aux cyberattaques assistées par IA",
+      "titre": "Anthropic reconnaît le partage involontaire de données d'utilisateurs",
       "articles": [
-       "11193879d5025729",
-       "8270ffa0d3eaf86a",
-       "888326b900ea602f"
+       "b17822f40a40a185",
+       "863346cc22b2cfde",
+       "2efbd64caef9d3f0",
+       "ffe24bc25b0a1661",
+       "4e4482d8aa7d596e",
+       "5d1fba857cfd2570",
+       "1f2c05957c9b973b"
       ],
-      "resume": "La gouverneure de Virginie a déclaré l'état d'urgence suite à une hausse de cyberattaques menées à l'aide d'IA contre les agences d'État. En parallèle, Anthropic a confirmé avoir déjoué des tentatives d'attaques survenues lors du piratage subit par Google, tandis que des rançongiciels gérés par IA font leur apparition.",
+      "resume": "Anthropic a révélé avoir transmis par erreur deux ans de données d'utilisateurs de Claude à une entreprise tierce nommée Sift. La direction de l'ingénierie et de la technologie a présenté ses excuses et lancé un audit interne des pratiques de données.",
       "points": [
        {
-        "label": "Décision publique",
-        "texte": "L'État de Virginie (États-Unis) décrète l'état d'urgence face aux menaces IA."
+        "label": "Erreur d'envoi",
+        "texte": "Deux années d'historique de données ont été partagées involontairement avec la société Sift."
        },
        {
-        "label": "Attaques déjouées",
-        "texte": "Anthropic confirme des tentatives de piratage infructueuses contre ses infrastructures."
+        "label": "Audit et excuses",
+        "texte": "Les responsables d'Anthropic promettent des changements et ont lancé un audit de leurs procédures."
        }
       ],
-      "pourquoi": "L'utilisation de l'IA par des cybercriminels pousse les gouvernements et éditeurs à renforcer d'urgence leurs défenses."
+      "pourquoi": "Cette fuite involontaire rappelle les risques liés à la gestion des données confidentielles confiées aux chatbots et agents."
+     },
+     {
+      "titre": "L'État de Virginie déclare l'état d'urgence après des cyberattaques dopées à l'IA",
+      "articles": [
+       "11193879d5025729"
+      ],
+      "resume": "La gouverneure de Virginie a décrété l'état d'urgence face à la hausse des attaques informatiques ciblant les agences gouvernementales de l'État, des menaces facilitées par l'usage de l'intelligence artificielle.",
+      "points": [
+       {
+        "label": "Mesure d'urgence",
+        "texte": "L'état d'urgence a été réclamé pour renforcer la protection des agences publiques."
+       },
+       {
+        "label": "Menace IA",
+        "texte": "Les attaques en cours exploitent des capacités d'IA pour cibler les infrastructures."
+       }
+      ],
+      "pourquoi": "Il s'agit d'une prise de décision politique majeure face au détournement de l'IA à des fins de piratage."
      }
     ]
    },
@@ -233,24 +232,22 @@
     "label": "Santé, biologie et recherche",
     "sujets": [
      {
-      "titre": "Financement massif et IA appliquée à la médecine et aux matériaux",
+      "titre": "Terray lève 157 millions de dollars pour la découverte de médicaments par agents IA",
       "articles": [
-       "4c776a5dbc16bd6a",
-       "d9657b78e36a3f5d",
-       "906af0ccad1a2d49"
+       "4c776a5dbc16bd6a"
       ],
-      "resume": "Terray a levé 157 millions de dollars en Série C pour accélérer la découverte de médicaments par IA d'agents. La Fondation pour la Recherche Médicale étudie l'IA pour évaluer la balance bénéfices-risques des traitements contre le cancer chez les patients âgés. Enfin, le MIT utilise l'IA pour simuler des défauts dans les aimants supraconducteurs pour la fusion nucléaire.",
+      "resume": "La société Terray a annoncé un financement de série C de 157 millions de dollars. Ces fonds permettront de faire avancer la découverte de médicaments à petites molécules grâce à des agents IA.",
       "points": [
        {
-        "label": "Santé et oncologie",
-        "texte": "Recherches ciblées sur les traitements du cancer et le secteur pharmaceutique."
+        "label": "Levee de fonds",
+        "texte": "157 millions de dollars ont été réunis auprès d'investisseurs."
        },
        {
-        "label": "Énergie",
-        "texte": "Simulation par IA de matériaux pour améliorer les réacteurs à fusion de taille réduite."
+        "label": "Recherche médicale",
+        "texte": "Les agents IA seront utilisés pour concevoir de nouvelles petites molécules thérapeutiques."
        }
       ],
-      "pourquoi": "La recherche scientifique s'appuie de plus en plus sur les agents et modèles d'IA pour accélérer les découvertes médicales et énergétiques."
+      "pourquoi": "L'utilisation des agents autonomes accélère la recherche biologique et la création de traitements."
      }
     ]
    },
@@ -260,7 +257,7 @@
     "label": "En bref",
     "sujets": [
      {
-      "titre": "Présentation d'une montre connectée à agent IA par Noise",
+      "titre": "Montre connectée à agent IA annoncée par Noise",
       "articles": [
        "0953bd16ad01f435"
       ],
@@ -269,32 +266,196 @@
       "pourquoi": ""
      },
      {
-      "titre": "L'intégration de Meta Muse dans l'expérience d'achat",
+      "titre": "Client BitTorrent adapté aux agents IA par FrostWire",
       "articles": [
-       "3580575434ba924d",
-       "b5ddf3636a25b481"
+       "9d70af910dd7192a"
       ],
-      "resume": "Meta poursuit l'utilisation de son agent Muse (sorti en septembre 2026) dans le commerce, bien que des analystes doutent de son impact financier immédiat.",
-      "points": [],
-      "pourquoi": ""
-     },
-     {
-      "titre": "Projet unkernel : Linux dans WebAssembly",
-      "articles": [
-       "7e12399281ecf091"
-      ],
-      "resume": "Le projet open source unkernel permet de compiler un véritable noyau Linux vers WebAssembly.",
+      "resume": "FrostWire a lancé le client BitTorrent « fw », conçu spécialement pour être utilisé par des agents autonomes.",
       "points": [],
       "pourquoi": ""
      }
     ]
    }
   ],
-  "a_surveiller": [
-   "Présentation détaillée des fonctionnalités de la montre connectée de Noise lors du CES 2027."
-  ]
+  "a_surveiller": []
  },
  "articles": {
+  "85c7055622d85950": {
+   "title": "Meta AI chief Alexandr Wang apologizes for remarks on humans",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMGN0azRYMlh6TE40SlhQdDVCelZmaGdrOFVWWXBCNjhVUjlJMkpzangwNVNmX2Z0SUZxY0hJTXFPV2lWczBCbU9WaWl6UzhMeTVNcjlycDg4S1FBSHNib2J1WDFBRGFfdEhjNUZIWk8yUGd3ZUVXdGRaUHN2Rng3WWpaMHpiLUNYNUE?oc=5",
+   "publisher": "Israel Hayom",
+   "published": "2026-12-31T09:40:33+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "299d0cbd217f5350": {
+   "title": "META: Meta AI Chief Apologizes Over Remarks on Humans",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNV1BHTmVqYXd0UjhXVFhHUXhJZ2NmM2xoSUREel9DTmRQc19nQUM5ZXY5MHl2TnFxMHl2czAyYVRwdThtckp5clFDcHhCVjJxZGZGZ21TV0F3Z2ctQnpyQTAtN0RkVGgtTzlMMDR1ZF84S21MNm5KNVNBVDljUkpNMTBnYnlGNW9vSkZSRUxEaUFvZExoaUE?oc=5",
+   "publisher": "GuruFocus",
+   "published": "2027-01-01T00:05:47+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "b17822f40a40a185": {
+   "title": "Anthropic says it 'unintentionally' sent 2 years of user data to outside firm",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQN1QxMEJjVVpFOHRFQTRCbHNYUDlENzVzWC1fRlBNS1dEY1d2a2xUMEhzaWJvV3l6b0pmcGo4RVVQY2dLNllxbDB5ZDVKRklXemM3cURxR3haNUpBMU5ENmp1LURURE1HQlh0X3UwZkJjMmNOT0VaZDVNaldOQ0EyRU1WaEhtMzVkZUMtMkswZFhxWmZZNXJkdXlaNlg?oc=5",
+   "publisher": "Business Insider",
+   "published": "2027-01-01T04:53:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "863346cc22b2cfde": {
+   "title": "Anthropic says Claude ‘unintentionally’ sent user data to third party",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPOEhKdURQSVQwYzdqSVVtLWFuakp0UmVqRkR1cG0tNkZ3M0R6ejJKaExvbUVsZUE2dWlHS1lkOWU0dkxDMzdKTW1qeUhCQVlNZTVjUTIxVkRPOURQLThQRVFXWjlPdEVKaVExbjBxeWlWOTFZUW9UczJjeDVUaS1SeVhqOWNLY19pNGlnQnJnTkhsemFrV2NWQlZSekVzX0llODVFYkUtcHdCSHpYY3pWdjRSdnlPX1ljSGRnaG1vVHFQUQ?oc=5",
+   "publisher": "Investing.com",
+   "published": "2027-01-01T04:22:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "8270ffa0d3eaf86a": {
+   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
+   "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
+   "publisher": "BleepingComputer",
+   "published": "2026-12-31T16:14:11+00:00",
+   "category": "cyber",
+   "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "b211cfd83f8c791b": {
+   "title": "Anthropic foils hacking attempts as Google reports Gemini code theft",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPREljWVByVUQ0N3dhOC1Bc1VaS1lGUzAwRFlQZ2xsU1VNX3J6eWptb1RCRG51a1JxX3J5N0hfbWlDbDVuY0tVYnFQMTByYTJHTGRfUjdPZF81OUx6RHlaM0x5anAxN3FGTE9mU2llblVaR0ZNSkFJMmJNaDdieWd3MzBHMl8?oc=5",
+   "publisher": "Cybernews",
+   "published": "2026-12-31T10:45:28+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "1d40ee8232084770": {
+   "title": "SpaceX shut off Anthropic AI access over Grok training use",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMUJvUTNpZEhkYWlGcVJWQ1dSbmVtUkVFN0JmbjByN21JTVBoWThqeGxCWWk3N0s3bjEzTDg4RHBkZDZGTVNkdGxheXVGV2hGRHBIbEpLLWZPWGdvUWRyRjJHcUxRU1RVLXMtNV81OWVmc0FYR0dKUTNrU2toRWdZZnYxNHlXd3BTak4wOUs2aXYwcTg1Q2kybUt3eFNrbjZ4RmxEenc2T3ZzYm82M0J2SXJ5aUMwN1cyTUdMWldNLTU?oc=5",
+   "publisher": "qz.com",
+   "published": "2026-12-31T14:37:13+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "3b0c467907205748": {
+   "title": "Elon Musk Cuts Off Anthropic's AI at SpaceX and Tesla After Grok Training Dispute",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOcEQ3U1ZybUdnVUxpWnFJSXpXVjJiMFZaMG9xZGgzMVUtRnYyMGJ1TlJxZ2JBRkpDWS1mcFl1YzhRWmY4aWhic2pWcGNTcW9vZHVhNFV6Ykd4ZFM0Ynp5VkNseG5PY0t6QW5fM1MxbHJ2Ujlybmg1R2tsTDl6ZEdZR3lJbllRdGs2dmV5YXRwS1lJZmozbjA3Um5KaXliNTRmN1lKRFRwbGR2QlFlZ21DTENodmgtS1l2LXRjSExWN0lrOUpEaTU4RjdDMjJyQjMzanFqVm5IalI?oc=5",
+   "publisher": "TradingView",
+   "published": "2026-12-31T15:28:45+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "2efbd64caef9d3f0": {
+   "title": "Anthropic engineering head apologises over Claude privacy lapses, promises changes in 2027",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOUVFZXzhDNFZFaTBjN0dtNW1sVUZFTUJDdnRWZmNvZHRwZTRwN3BLLWlaWmNlaFlqRFBNMkVLSk9PbEdjLXJUVTF0SUxEd0lnNjVZcmV0QUJaMTFmNjJmbHlPckYtXzMwOEhQakJnTXo1clNxbGYwdWJITVdUamNXeDR4RHp2M0NVc2ZhRkZBejlmV2ZKN3FDZUlPandGRmFWZERTWmlIMmdqSk9rOGE0bFRKaTZzQS1jM3FEMXM3cUU1Q2loRXZGMEFLWGV0cHPSAdQBQVVfeXFMTmFValkydW9sYjlzY0JPSkpVZExrZmF4SjA3cGJBNWMtcEZZZnQ2X1pjWVJYLXRDbWgzVklXbUV4blVZQWJQLTZCOWZDTVNSWHZPdnhJMjR3NzRUa00tV285bzBFeHBkU3hvMVBKUWhNamtjR1dDaDB2RWNzOHdxYmNOVGRRWHdNNU9DS1Y2Y0xTTVE0MkRLZURheTUxcUxlRVpoQUZWNVJ3RGNuR3NSUzVFNGFjeU5HUFhqYTRYQ3kwNmNxa1pHVGFOaE13VlBQRTV4Qkk?oc=5",
+   "publisher": "Firstpost",
+   "published": "2027-01-01T03:13:42+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "ffe24bc25b0a1661": {
+   "title": "Anthropic's Indian-Origin Engineering Head Rahul Patil Apologises Over Claude Privacy. What Happened?",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPeTdKQVVWZWZfUVVuMEdyNFdEOTlacGtxcFNaVUhlcTBhbDdrMnh6dWxtVnNXLXBZNEh5M3lyXzM3WGJVckZSUXlYT0NZOHN5OUl6UG1LNWdVUDdtQ3Q0cGUwTXpLTFRNOEo1ekV4NDhocnJXRTNSdVpEMWdHVjl5cTg4c281RExZenVOSDV6NkNQcVpoTzEwakk5a3ZvZlBSZXpWLWlYRlBzNmJKdDdTQTYxX0p3Q1NnVkhaNEpHTk1mb2xEUmdyVFFaWG5BYjZjem9JZ2dGcGRxUdIB4gFBVV95cUxOckM4ODZUM2Q4NVotMkVXWlNTY0FuS3drZjJMcmktbU5GUXlrV1k1d09QcmkzdWVaemQ1bUU2UlloNmIwS3EyT3BDRDA1NHh2eXZhMFBLSFpycmJKMUM0U0RnSmZtaFMyZXJHaER6V0hKVmtPREtyTkFWX2ZXUG5FeExqYml2bXBkclZvQUlPOU5FTVUwREw1UjlfQTlCZy1keGVGSXp4cG9GSEVRaEZMN09qTlJ4RDdGSmZlRDRRc3ZPcHRhUG4xUGVwUkV5Z1JoY3A4dnAxa2thSEt6aWZtcEtR?oc=5",
+   "publisher": "NDTV",
+   "published": "2027-01-01T04:43:37+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "4e4482d8aa7d596e": {
+   "title": "Anthropic Audits Data Practices After Sending Claude Data to Sift",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQczJaM1VDcWRna05aYmRtYjJCc1NMR0pBaE53Y0FxM0UyOVJLTDhxU2Z6YmRWNTNYMGVyRnZqdWp4MGpUeG1GZDlzYTZJelpXRm84RTliczc2WXF6d21KRUVsZlpWa0kzZ1FiTGZ5RGM4X01WN1EzSk4tLTJ0ZlZjRExxc0JKc0toT2c5UXdGRmFkQ01TbkVtOXM1bjVnbWdMZ09tZFExVXFib2E1VmV3Q3BlVXZuUUJIWGI2ZzFlSE8tUQ?oc=5",
+   "publisher": "ClashReport",
+   "published": "2027-01-01T05:41:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "5d1fba857cfd2570": {
+   "title": "Anthropic Discloses Erroneous Sharing of Claude Data With Sift",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRU12ZmMyMG9fc3pKUHRsWW5fa0lQOUxkZGFBUkt3WlhBWkdyalRfNnRrSHU1bl9waGNYRmtRUkZzTUp6eldScHZ1ZUNseWdfNzBrREp1U1QyUGFfcnFvOU5Bc25pVEdnbXhjT3MzQkpIcVlZRmFNZ0FYYnBRNmdUeFUxNEJFc2lIcHhEVQ?oc=5",
+   "publisher": "Unite.AI",
+   "published": "2027-01-01T03:13:01+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "b88edae56efb77c8": {
+   "title": "Elon Musk blasts NYT report on SpaceX-Anthropic dispute",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNNGJLSnh2eEpDSmZBOWl2TGJrdjV2b2ViQkx3S3NoYUdKV29JUkJfdk5yUzNxTjdxSUpTNUVORlluVVE4NVhjUGVFcnJHdkV5LVpEZDRYcW55Q2tNQjljU0RUVWQ1cENrX2RaN0NZUTVlN0RCaXFnY3FJbkZDNWdyVGpqNWVtMkg0aF9JdkpzZldkMjRFU1ZuQWVJOG9obHJxVnluUEZrWndtRDNBLVktNEc5SWZMXzdjck9vakY1VG5rNGRvc2FkV09OSEVTdFhVc2JkeVFaTE1BRHJQaG0zeDg3aHVGMWRfWEZ4UFNDOGpZZ2oxSG9zc2E3LS0?oc=5",
+   "publisher": "The Mary Sue",
+   "published": "2027-01-01T06:15:00+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "54802788937a2fc4": {
+   "title": "Elon Musk Fires Back at Anthropic Report With Stunning 130 Trillion Claim",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOEduZ2pHbDJFVGZKcTNXXzBudXdINHdHMC1hcHh6SmVaa0hoN2xlU0w5azNmeklNV011eVJwLU9DUzlQc2hDLXVpNGxlVGp2dThwQzVFZ0NobjIxZDlhR2RBUUQ0emYyOEZfdTJ3U0NMSXVoOGNXUWM1MGYwS3dHVDVSMjhvOHhOVXFCckpWN2RQNXVFd3NKdU5n?oc=5",
+   "publisher": "Yahoo Finance",
+   "published": "2026-12-31T11:09:47+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "691d14353aa82d0d": {
+   "title": "Amazon’s Anthropic Stake Is Worth About $535 Billion, More Than Its 2027 Capex. Time to Buy Amazon?",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPclUtZzlBVGFwSEpqTWh4bU9wMW9iWFJaamJWdDNnbGNRbFJzSGRkakNQX0pEd0x6WGV1eE9pUWpTaUx5U2JMbktMSTRsVnNlb1pvMDJTb1ZDbktJYWNodXVsYWhKbV9GMzRjSERjbDcwWkhHdFpOTlZfem9ndkE2MzZvU1pkVjIzbEgwTlJGWWY1bjhyMkY1S0NFZ2hEUQ?oc=5",
+   "publisher": "Yahoo Finance",
+   "published": "2026-12-31T11:50:44+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
+  "dfa6c83fe098a3bc": {
+   "title": "Here’s How Much Amazon’s Anthropic Stake Is Worth Now",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNU1F6Z05GV0NMRmNGNW01UHdlNTJ6UXNCdmpoYkx5ZjRvRUxIOTJEVEd1VVE2c2U4akdGT0V4N00ySkRVS2JUMDBPSEZweUctVnNVbWNvUUpZV2ZQa3VKQlZDUEdvdmkwYy13LTJEeEEzdXpkaVd6ZjR5aTRNN2hwWVJjWE9MSTZ1RXlIb0ZoWUxUaTg3U0pabnVGNDM?oc=5",
+   "publisher": "The Motley Fool",
+   "published": "2026-12-31T12:07:01+00:00",
+   "category": "actu",
+   "summary": "",
+   "launch": false,
+   "new_agent": false,
+   "survey": false
+  },
   "622eaf60ecea49cd": {
    "title": "AI Agent Woki Launches on WhatsGPS, Bringing a New Conversational Experience to Fleet Management",
    "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQmNKdVlyUGpmWENIekFkdEFaZ2tHOE5Wd3FpakFPbXRSakY4dGVmN0xxUU9VdVFETkxKRGhZdHoxMVlnSE92QXVGeDVzX3dVS2pnSVpGc0ltSExsUmhmMkFmaWJjZHgzYlRsVjRtZmh6LWkyYzk2Q1lCa1lBMDJFQnFQR1g1aWxsTGxEQm9ZbGt6RkFuekl3Z1ZwVXl5cGNvUENUcTBZX19ibEFMaEJzVkQyRHB1RzBCUDBmMG9xbmVfR053aURkY2oxSU1SQ1NSb0YxdFhHYWloRERONHVNV09kNk5jQQ?oc=5",
@@ -379,17 +540,6 @@
    "published": "2026-12-31T12:04:00+00:00",
    "category": "actu",
    "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "8270ffa0d3eaf86a": {
-   "title": "Anthropic confirms failed cyberattacks amid Google AI breach",
-   "link": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/",
-   "publisher": "BleepingComputer",
-   "published": "2026-12-31T16:14:11+00:00",
-   "category": "cyber",
-   "summary": "Anthropic has confirmed that it was targeted in unsuccessful cyberattacks around the same time hackers breached Google and stole code from two of its Gemini AI models. [...]",
    "launch": false,
    "new_agent": false,
    "survey": false
@@ -674,61 +824,6 @@
    "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQMEJuWElIOW1BSlVyVlBIbXVfdTFUajlWR01DM0RGSmVkNjZHbHA5d2xLbWg2R2NWY013NGVXbFRNNVpCVW0xZ1JxREJaU2RhN1FCNnluWEsyRFZwelJ0U2wzQ0twbndtWTdyNHYtOC1RWjd1cE9kS25FWklNQ2FEZVE0ejFiYmJaZ3RhQV9YOWVZdl8tVFVWVElIc3I5VzN2SGljNUlkV1ExWU5kb3J1XzdseF9MeG1nWkdTM2s0TmFGdHVtOXB6TVppcjh5ZE5RMVg0b3ZHTjdRQQ?oc=5",
    "publisher": "Stocktwits",
    "published": "2026-12-31T19:27:24+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "5ccae64757952c80": {
-   "title": "Anthropic déploie dix fois plus d’agents IA que de collaborateurs humains",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOMmpieDBGaXNVU2Jyb1BFc01DOUQtTURQei1RbGx0WW1LU19ucjM1MU1vakhlcFl2N3o4VEN1ZUpHRkpvdnQ2ZmFDSlY0YklPLXI3Ynhwa3JXQ25iUm9LblVKOFdfenJVTFJvSUlidVROUmlUWU9CQm5BdFpuVEJsUE5oa3pDMDVyNmFCWExKbm5FVnBXdE9hM0VTV1JtNEtiN2FlbUs2NVAyeWVUNzV2eEI4R3c0Ylp5UC1Tc2dFZEM?oc=5",
-   "publisher": "www.netcost-security.fr",
-   "published": "2026-12-31T16:55:20+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "47fb6da544a5e76b": {
-   "title": "Agents IA en production : les trois grandes erreurs à éviter, selon OpenAI",
-   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOSjhlSkVBZmRReUp2cXNDbnhleHVXTzlSaHpLRWU4aXdvZVQ3V2xuZ3VtcW5hZ0h1ZWhiY3NCYUlFSndyd1pDR19NX25RTXh1a1VPNFYySERhbGVFUU1kZGc0d05UNlJYSlUzUHprR1Q2enBad2ZfUzNzbzV3dWp3SjltbkxOSWROQWFoZmRxSWhwRUZMdC15dnI0NW9ScU02V0x5UQ?oc=5",
-   "publisher": "Le Mag IT",
-   "published": "2026-12-31T16:40:35+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "e7b04293868b9232": {
-   "title": "Anthropic stock sinks as CEO prioritizes security and Musk releases Grok 5 beta",
-   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPcVAwVklhZm1yN3c2cmRBbEE2d1ZYOXFTSXdRSVN4Yy1KemsySExoeUpWMkpIV3ZEOWtTbnNJX1hYdF9kQlduVV8xNENrMjBHM2lGUzJNQzNJTFlIQXBYLU5TMm9YbXpVTTJnTHYtZ0hoemVpaTZTQk9FZjItMzJrX3k5SzhKQUlUdDFjam1Ja25TaE9uWjdERFBHYjhMaWlwYW12eU1NUXlUeHNYYVVvSXducDdlTHdqZnFfMHpMdTNnZ2VUa2VLbFdtT1BVRVpsU1BTSVd3?oc=5",
-   "publisher": "Yahoo Finance",
-   "published": "2026-12-31T15:51:17+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "3aa80f39beb63b97": {
-   "title": "Anthropic Soared to Close 2026. Can It Continue in 2027?",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQcFFVUDlWSGY1ckpMck4tYVh1TTJPdUpvZnlVaFFza08xTGl5bDBrbWtCRGM0ckFON0VRSGt2b3hjS2NmTjg5dU9xN0hYWVl0NGpiWTJrSUpwR3lSOVBxMTFkSFhfOWt6Z1ZYN3RuWGhGRlBoOW9VZ09aazR6NlZhUHk1XzBpRklxS3BDUzZXSnVzYnFjVmJDakI1TVZ1Zw?oc=5",
-   "publisher": "The Motley Fool",
-   "published": "2026-12-31T15:15:02+00:00",
-   "category": "actu",
-   "summary": "",
-   "launch": false,
-   "new_agent": false,
-   "survey": false
-  },
-  "b5ddf3636a25b481": {
-   "title": "Meta bets on Muse to bring AI agents into everyday shopping",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQc2dfU3Utb0kyWTA2cUJMOWtMSjFXMHJCZmN3VlJZWTdYVGJpQlQ2UHdCR1NEd2ZmZEJqQmJ1RW9RemVQeERvQ2FqQUJ3aUJObDFuSHE2NUY1VndLV1hZbDlXUWljbFZ3cS1GekMxUlRpZzhGQmtpNzZfbFc5bEJPS29CcXFtUQ?oc=5",
-   "publisher": "PRESS Insider",
-   "published": "2026-12-31T14:30:00+00:00",
    "category": "actu",
    "summary": "",
    "launch": false,
